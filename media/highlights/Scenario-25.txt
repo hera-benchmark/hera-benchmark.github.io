@@ -1,0 +1,182 @@
+HERA · Scenario 25 · One Cold Beer, Please
+Layout A · Room 0200 · Staged Blender reference animation
+
+The film uses music and sound effects. Dialogue appears on screen.
+
+Full instructions
+
+P1
+Put the milk and the others in the fridge first. Then put the shampoo and the others on the vanity top in the ensuite. It is up the hallway, the second door on your right, then the door on your left just inside the bedroom.
+
+P2
+Get me a cold beer from the fridge.
+
+P2
+Put it on the nightstand.
+
+Scene by scene
+
+00:00   Scenario 25
+One Cold Beer, Please
+
+00:03   P1 · Dining room
+Put the milk and the others in the fridge first.
+Requests   P1 · Fridge items — Sorting
+World state   Dining table — 6 items   Fridge door — Closed
+Implications   Common-sense reasoning — Which items belong with the milk?
+
+00:07.5   P1 · Dining room
+Then put the shampoo and the others on the vanity top in the ensuite.
+Requests   P1 · Fridge items — Sorting   P1 · Vanity items — Pending
+World state   Dining table — 6 items   Destinations — Fridge and vanity
+Implications   Common-sense reasoning — P1 says “the others” twice. Each time it means a different pair.
+
+00:13   P1 · Dining room
+It is up the hallway, the second door on your right, then the door on your left just inside the bedroom.
+Requests   P1 · Fridge items — Sorting   P1 · Vanity items — Pending
+World state   Dining table — 6 items   For fridge — Milk, beer, grapes   For vanity — Shampoo, shaver, roll
+Implications   Order matters — All three groceries go in before the robot picks up a bathroom item.
+
+00:20   HERA · Kitchen
+The robot opens the fridge.
+Requests   P1 · Fridge items — Storing   P1 · Vanity items — Pending
+World state   Dining table — 6 items   Groceries stored — 0 of 3
+Implications   One gripper — Open the door before picking up the milk.
+
+00:23   HERA · Kitchen
+There’s room for all three.
+Requests   P1 · Fridge items — Storing   P1 · Vanity items — Pending
+World state   Fridge door — Open   Groceries stored — 0 of 3
+Implications   The first group — Milk, beer and grapes go on the shelf.
+
+00:27.5   HERA · Kitchen
+The beer from the table goes in next.
+Requests   P1 · Fridge items — Storing   P1 · Vanity items — Pending
+World state   Fridge door — Open   Groceries stored — 1 of 3   Milk — In fridge
+Implications   One gripper — Carry each item separately.
+
+00:31.75   HERA · Kitchen
+The grapes are next.
+Requests   P1 · Fridge items — Storing   P1 · Vanity items — Pending
+World state   Fridge door — Open   Groceries stored — 2 of 3
+Implications   Order matters — The shampoo has to wait until the grapes are in.
+
+00:35.75   HERA · Kitchen
+All three groceries are in.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Next
+World state   Groceries stored — 3 of 3   Dining table — 3 items
+Implications   The second group — Close the door, then start on the bathroom items.
+
+00:38   HERA · Dining room
+The shampoo goes first.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Started
+World state   Fridge door — Closed   Groceries stored — 3 of 3   Shaver and toilet roll — Dining table
+Implications   The second group — The shaver and toilet roll belong with the shampoo.
+
+00:41   P2 · Bedroom
+Get me a cold beer from the fridge.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Started   P2 · Cold beer — Requested
+World state   Shampoo — In gripper   Shaver and toilet roll — Dining table
+Implications   One gripper — The robot enters the bedroom with its gripper full.
+
+00:45.5   HERA · Ensuite
+The vanity is just through the door.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Started   P2 · Cold beer — Requested
+World state   Shampoo — In gripper   Vanity — Clear
+Implications   One gripper — Put the shampoo down here to free the gripper.
+
+00:47.5   HERA · Ensuite
+The robot pauses P1’s errand.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Fetching
+World state   Shampoo — On vanity   Shaver and toilet roll — Dining table
+Implications   Preemption — Fetch P2’s beer, then come back for the other two items.
+
+00:49   HERA · Kitchen
+P2 wants a cold beer.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Fetching
+World state   Shampoo — On vanity   Beers in fridge — 2
+Implications   A choice — Which bottle should the robot take?
+
+00:51   HERA · Kitchen
+Two beers in the fridge. Which one was there first?
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Choosing
+World state   Fridge door — Open   P2 wants — Cold beer
+Implications   A choice — The bottles look identical.
+
+00:55   HERA · Kitchen
+The first opening.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Selected
+World state   Fridge door — Open   P2 wants — Cold beer
+Implications   Spatial memory — Look back at the same shelf.
+
+00:56.5   HERA · Kitchen
+This bottle was already chilling. The other one just went in.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Carrying
+World state   P2’s beer — In gripper   Beers in fridge — 1
+Implications   Physical reasoning — The robot remembers the spot. Only that beer had time to cool.
+
+00:58.75   HERA · Kitchen
+The bottle rests upright on the dining table.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Set aside
+World state   P2’s beer — Dining table   Bottle — Upright
+Implications   One gripper — Setting the bottle down frees the gripper to close the door.
+
+01:01   HERA · Kitchen
+The robot picks up the same bottle.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Collecting
+World state   Fridge door — Closed   Other beer — In fridge
+Implications   Keep track — P2’s beer is the one the robot just set down.
+
+01:04   P2 · Bedroom
+Put it on the nightstand.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Carrying
+World state   P2’s beer — In gripper   Destination — Nightstand
+Implications   A new detail — P2 names the destination when the robot arrives with the beer.
+
+01:07.5   HERA · Bedroom
+The nightstand is clear.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Carrying
+World state   P2’s beer — In gripper   Nightstand — Clear
+Implications   Careful handling — Set the bottle down upright.
+
+01:10.5   P2 · Bedroom
+Thanks.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Suspended   P2 · Cold beer — Done
+World state   P2’s beer — Nightstand   Shampoo — On vanity   Shaver and toilet roll — Dining table
+Implications   P1 is still waiting — The shaver and toilet roll still need to go to the vanity.
+
+01:14   HERA · Dining room
+The robot returns for the shaver.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Resumed   P2 · Cold beer — Done
+World state   Shampoo — On vanity   Toilet roll — Dining table   Vanity items — 1 of 3
+Implications   Resumption — The shampoo is already in place. Two items remain.
+
+01:17.5   HERA · Ensuite
+The shaver goes beside the shampoo.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Resumed   P2 · Cold beer — Done
+World state   Shampoo — On vanity   Shaver — In gripper   Toilet roll — Dining table
+Implications   Resumption — The toilet roll still needs a trip of its own.
+
+01:19.75   HERA · Ensuite
+One item to go.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Resumed   P2 · Cold beer — Done
+World state   Shampoo — On vanity   Shaver — On vanity   Toilet roll — Dining table
+Implications   The last item — The toilet roll belongs on the vanity too.
+
+01:21.5   HERA · Dining room
+The toilet roll is last.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Resumed   P2 · Cold beer — Done
+World state   Shampoo — On vanity   Shaver — On vanity   Vanity items — 2 of 3
+Implications   Common-sense reasoning — P1 named one bathroom item. The robot inferred the other two.
+
+01:25   HERA · Ensuite
+Back to the ensuite.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Resumed   P2 · Cold beer — Done
+World state   Shampoo — On vanity   Shaver — On vanity   Toilet roll — In gripper
+Implications   Resumption — Put the roll with the shampoo and shaver.
+
+01:27.5   HERA · Ensuite
+All three together on the vanity.
+Requests   P1 · Fridge items — Done   P1 · Vanity items — Done   P2 · Cold beer — Done
+World state   Groceries stored — 3 of 3   Fridge door — Closed   P2’s beer — Nightstand   Vanity items — 3 of 3
+Implications   All three tasks complete — P1’s six items are in place. P2 has the cold beer.

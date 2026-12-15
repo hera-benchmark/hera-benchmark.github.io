@@ -1,0 +1,221 @@
+/* Direction 2. The aligned profile shares the matrix's column sizes. */
+#workload {
+  --bar-open:#8eb5d0;
+  --bar-linked:#b98c55;
+  --bar-revisions:#657598;
+  --bar-facts:#796984;
+  --pin-a:#7da4c4;
+  --pin-b:#bf8652;
+  --line-grid:#254265;
+  --panel-inset:#0c2343;
+  margin-top:70px;
+}
+#workload .workload-note, #workload .compare-prose {
+  margin:8px 0 28px;
+  max-width:780px;
+  font-size:14px;
+  line-height:20px;
+  color:var(--muted);
+}
+#workload .workload-scroll {overflow-x:auto}
+#workload .empty-profile {display:none; font-size:14px; color:var(--muted)}
+#workload .workload-chart {
+  display:grid;
+  grid-template-columns:var(--sd-grid);
+  min-width:var(--sd-min);
+  font-variant-numeric:tabular-nums;
+}
+#workload .workload-labels, #workload .workload-column {
+  display:grid;
+  grid-template-rows:24px repeat(4,76px) 36px;
+  row-gap:24px;
+  padding:0 0 8px;
+  margin:0;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--line-grid);
+}
+#workload .workload-number {
+  font-size:12px;
+  line-height:22px;
+  color:var(--muted);
+  border-bottom:1px solid var(--line-grid);
+}
+#workload .workload-label {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border-bottom:1px solid var(--line-grid);
+  padding-right:12px;
+  font-size:14px;
+  line-height:17px;
+}
+#workload .workload-label:last-child {border:0}
+#workload .workload-label small {
+  font-size:12px;
+  line-height:14px;
+  color:var(--muted);
+  margin-top:2px;
+}
+#workload .workload-column.is-pinned-a .workload-number {color:var(--pin-a); border-bottom:2px solid}
+#workload .workload-column.is-pinned-b .workload-number {color:var(--pin-b); border-bottom:2px solid}
+#workload .workload-column :is(.workload-number,.bar-val,.bar-fill,.pressure-mark) {transition:opacity 180ms ease}
+#workload .workload-column.is-dim:not(.is-col-hover,:hover,:focus-visible) :is(.workload-number,.bar-val,.bar-fill,.pressure-mark) {opacity:.21}
+#workload .workload-column:is(.is-col-hover,:hover,:focus-visible) {background:rgba(255,255,255,.06)}
+#workload .workload-column:focus-visible {outline-offset:-2px}
+#workload .bar-cell, #workload .pressure-cell {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  padding:0 2px;
+}
+#workload .bar-cell {
+  border-bottom:1px solid var(--line-grid);
+  background:linear-gradient(transparent 50%,rgba(36,45,57,.65) 50% calc(50% + 1px),transparent calc(50% + 1px));
+}
+#workload .bar-val {font-size:11px; line-height:12px; margin-bottom:3px}
+#workload .bar-fill {width:100%; max-width:12px}
+#workload .pressure-cell {justify-content:center}
+#workload .pressure-mark {width:8px; height:8px; border-radius:2px}
+#workload .p0 {border:1px solid var(--muted)}
+#workload .p1 {background:var(--bar-open)}
+#workload .p2 {background:var(--bar-linked)}
+#workload .p3 {background:#c38153; box-shadow:3px 0 0 -1px var(--navy), 5px 0 0 -1px #c38153}
+#workload .pressure-legend {
+  margin-top:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px 18px;
+  flex-wrap:wrap;
+  font-size:12px;
+  line-height:16px;
+  color:var(--muted);
+}
+#workload .pressure-legend>span {display:inline-flex; align-items:center; gap:8px}
+#workload #workload-help {margin-top:16px; text-align:center; font-size:13px; color:var(--muted)}
+
+/* A shared count scale for the two selected scenarios. */
+#workload #workload-comparison {margin-top:60px}
+#workload #compare-question {margin:0; font-size:18px; line-height:24px; font-weight:400}
+#workload .compare-layout {
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:40px;
+  align-items:start;
+}
+#workload figure[hidden]+div {grid-column:1/-1}
+#workload .compare-still-wrap {
+  height:220px;
+  border-radius:5px;
+  background:var(--panel-inset);
+  overflow:hidden;
+}
+#workload .compare-still-wrap img {
+  width:100%; height:100%; object-fit:cover;
+  display:block;
+  transition:transform 250ms ease;
+}
+#workload .compare-still-wrap:hover img {transform:scale(1.02)}
+#workload figcaption {margin-top:10px; font-size:12px; line-height:16px; color:var(--muted)}
+#workload .compare-header {
+  display:flex;
+  align-items:center;
+  gap:12px 20px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+#workload .pin-badge {
+  max-width:100%;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  line-height:16px;
+}
+#workload .pin-badge, #workload .compare-bar, #workload .compare-pressure-box {--pin:var(--pin-a)}
+#workload :is(.pin-badge,.compare-bar,.compare-pressure-box):nth-child(2) {--pin:var(--pin-b)}
+#workload .pin-swatch {flex:none; width:10px; height:10px; border-radius:2px; background:var(--pin)}
+#workload .pin-select {
+  min-width:0;
+  background:var(--panel-inset);
+  border:1px solid #252b36;
+  border-radius:4px;
+  padding:5px 8px;
+}
+#workload .compare-metrics {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  border-bottom:1px solid var(--line-grid);
+  padding-bottom:16px;
+}
+#workload .compare-pair {
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:6px;
+  height:120px;
+  border-bottom:1px solid var(--line-grid);
+}
+#workload .compare-bar {
+  width:34px;
+  background:var(--pin);
+  color:#0c111b;
+  text-align:center;
+  font-size:14px;
+  line-height:17px;
+  font-variant-numeric:tabular-nums;
+}
+#workload .compare-bar span {display:block; transform:translateY(4px)}
+#workload .compare-bar.short span {transform:translateY(-20px); color:var(--ink)}
+#workload .compare-metric-label {margin-top:8px; font-size:12px; line-height:14px; text-align:center}
+#workload .compare-pressure-row {
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  font-size:13px;
+  line-height:18px;
+}
+#workload .compare-pressure-box {
+  padding:10px 12px;
+  background:var(--panel-inset);
+  border-left:2px solid var(--pin);
+}
+#workload .compare-pressure-box span {display:block; font-size:12px; color:var(--muted); margin-bottom:2px}
+@media (max-width:1000px) {
+  #workload .compare-layout {grid-template-columns:220px minmax(0,1fr); gap:20px}
+  #workload .compare-still-wrap {height:170px}
+}
+@media (max-width:740px) {
+  #workload .compare-layout {grid-template-columns:minmax(0,1fr)}
+  #workload .compare-still-wrap {height:200px}
+  #workload .compare-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #workload .compare-pressure-row {grid-template-columns:1fr}
+  #workload .pin-badge {width:100%}
+  #workload .pin-select {font-size:16px; width:100%; min-height:44px}
+  #workload .pressure-legend {justify-content:flex-start}
+  #workload #workload-help {text-align:left}
+}
+/* On phones the matrix becomes a list. Keep just its matching scenarios here. */
+@media (max-width:700px) {
+  #workload .workload-scroll {--label-width:124px; scroll-padding-left:var(--label-width)}
+  #workload .workload-labels, #workload .workload-column {grid-template-rows:24px repeat(4,76px) 48px}
+  #workload .workload-chart {
+    grid-template-columns:var(--label-width) repeat(var(--workload-count),minmax(32px,1fr));
+    min-width:calc(var(--label-width) + 32px * var(--workload-count));
+  }
+  #workload .workload-labels {
+    position:sticky; left:0; z-index:1; background:var(--navy);
+  }
+  #workload .workload-label {font-size:13px; padding-right:5px}
+  #workload .workload-label small {font-size:11px; line-height:13px}
+  #workload .workload-column.is-dim,
+  #workload .no-matches :is(.workload-scroll,.pressure-legend,#workload-help) {display:none}
+  #workload .no-matches .empty-profile {display:block}
+}
+@media (pointer:coarse) {
+  #workload #workload-help span {display:none}
+}

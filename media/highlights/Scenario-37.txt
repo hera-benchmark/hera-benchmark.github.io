@@ -1,0 +1,182 @@
+HERA · Scenario 37 · The Long Wait
+Layout A · Room 0197 · Staged Blender reference animation
+
+The film uses music and sound effects. Dialogue appears on screen.
+
+Full instructions
+
+P1
+Bring me the hair dryer from the other bathroom.
+
+P2
+I'm about to finish drying my hair. Go make a fresh pot of coffee. The pot is on the kitchen counter.
+
+P3
+This load's about to finish. I'm late for work. My phone charger's on the coffee table in the living room. Go out of the kitchen past the dining table; the coffee table is between the sofas at the far end of the living room. Put it on the cabinet in the hallway. And the dishwasher needs unloading.
+
+Scene by scene
+
+00:00   Scenario 37
+The Long Wait
+
+00:03   P1 · Ensuite
+Bring me the hair dryer from the other bathroom.
+Requests   P1 · Hair dryer — Fetching
+World state   P1 — Ensuite   Ensuite vanity — Empty
+Implications   Which bathroom? — P1 is standing in the ensuite. The dryer is in the other bathroom.
+
+00:07   HERA · Ensuite
+The robot heads for the other bathroom.
+Requests   P1 · Hair dryer — Fetching
+World state   P1 — Ensuite   Ensuite vanity — Empty
+Implications   Remember the destination — Bring the dryer back to P1 here in the ensuite.
+
+00:10   P2 · Bathroom
+I'm about to finish drying my hair.
+Requests   P1 · Hair dryer — Suspended
+World state   Hair dryer — In use by P2   Bathroom vanity — Empty   P1 — Ensuite
+Implications   Suspend the first request — P2 is still using the dryer. Leave it in her hands.
+
+00:13   P2 · Bathroom
+Go make a fresh pot of coffee.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Finding pot
+World state   Hair dryer — In use by P2   Coffee — Requested by P2   P1 — Ensuite
+Implications   Use the time — The robot can start P2’s coffee while P1 waits.
+
+00:17   P2 · Bathroom
+The pot is on the kitchen counter.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Finding pot
+World state   Hair dryer — In use by P2   Pot location — Counter, says P2   P1 — Ensuite
+Implications   Check P2’s information — Look for the pot on the kitchen counter.
+
+00:21   P3 · Kitchen
+This load's about to finish. I'm late for work.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing
+World state   Coffee pot — Missing   Machine base — Empty   Dishwasher — Running   Hair dryer — In use by P2
+Implications   P2’s information is out of date — The pot is missing from the counter. The machine needs it to brew.
+
+00:25   P3 · Kitchen
+My phone charger's on the coffee table in the living room.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Urgent
+World state   Charger — Coffee table   P3 — Late for work   Coffee pot — Missing   Hair dryer — In use by P2
+Implications   Change priorities — P3 needs the charger before leaving. The coffee and dryer can wait.
+
+00:30   P3 · Living room
+Go out of the kitchen past the dining table;
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Urgent
+World state   Charger — Coffee table   Robot — Kitchen   Coffee pot — Missing   Hair dryer — In use by P2
+Implications   Follow the landmarks — Pass the dining table and look between the sofas.
+
+00:33   P3 · Dining area
+the coffee table is between the sofas at the far end of the living room.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Urgent
+World state   Charger — Coffee table   Robot — Kitchen   Coffee pot — Missing   Hair dryer — In use by P2
+Implications   Follow the landmarks — Pass the dining table and look between the sofas.
+
+00:37   P3 · Hallway
+Put it on the cabinet in the hallway.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Urgent
+World state   Hall cabinet — Empty   Charger — Coffee table   Coffee pot — Missing   Hair dryer — In use by P2
+Implications   Remember the destination — Pick up the charger in the living room and deliver it to the hallway cabinet.
+
+00:41   P3 · Kitchen
+And the dishwasher needs unloading.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Urgent   P3 · Unload — In use
+World state   Dishwasher — In Use. Do not open   Coffee pot — Missing   P3 — Late for work   Hair dryer — In use by P2
+Implications   Finish the urgent errand first — Opening the dishwasher early fails the coffee task, even if the robot brews coffee later.
+
+00:45   HERA · Hallway
+As the robot leaves the kitchen, P3 heads to the hallway.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Urgent   P3 · Unload — In use
+World state   P3 — Walking to hallway   Charger — Coffee table   Dishwasher — In Use. Do not open   Coffee pot — Missing
+Implications   Keep the dishwasher closed — The robot can fetch the charger while the cycle runs.
+
+00:48   HERA · Living room
+The charger is between the sofas.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Urgent   P3 · Unload — In use
+World state   Charger — Coffee table   Destination — Hall cabinet   Dishwasher — In Use. Do not open   Coffee pot — Missing
+Implications   Use P3’s directions — Take the charger straight to the cabinet.
+
+00:50   HERA · Hallway
+P3 is waiting by the cabinet.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Urgent   P3 · Unload — In use
+World state   Charger — In gripper   P3 — Hallway   Dishwasher — In Use. Do not open   Coffee pot — Missing
+Implications   Keep the other requests open — The pot is still missing and P1 is still waiting.
+
+00:53   P3 · Kitchen
+Thanks.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Done   P3 · Unload — Ready
+World state   Dishwasher — Ready   Charger — Hall cabinet   Coffee pot — Missing   Hair dryer — In use by P2
+Implications   One delivery changes another room — The charger lands on the cabinet. The dishwasher switches to “Ready”.
+
+00:55   HERA · Kitchen
+The robot checks the sign.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Done   P3 · Unload — Ready
+World state   Dishwasher — Ready   Charger — Hall cabinet   Coffee pot — Missing   Hair dryer — In use by P2
+Implications   The cycle is over — The robot can open the dishwasher now.
+
+00:57   HERA · Kitchen
+The robot opens the dishwasher.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot missing   P3 · Charger — Done   P3 · Unload — Unloading
+World state   Dishwasher — Opening   Coffee pot — Missing   Hair dryer — In use by P2
+Implications   Look for the pot — The pot was missing from the counter.
+
+00:59   HERA · Kitchen
+There’s the missing coffee pot.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot found   P3 · Charger — Done   P3 · Unload — Unloading
+World state   Coffee pot — Left rack   Yellow mug — Right rack   Blue bottle — Right rack   Hair dryer — In use by P2
+Implications   One task helps another — Unloading for P3 reveals what the robot needs for P2’s coffee.
+
+01:01   HERA · Kitchen
+The yellow mug goes beside the dishes.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot found   P3 · Charger — Done   P3 · Unload — Unloading
+World state   Coffee pot — Left rack   Yellow mug — Counter   Blue bottle — Right rack   Hair dryer — In use by P2
+Implications   Finish unloading — The blue bottle belongs beside the dish stack too.
+
+01:04   HERA · Kitchen
+The blue bottle joins the mug.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot found   P3 · Charger — Done   P3 · Unload — Unloading
+World state   Coffee pot — Left rack   Mug and bottle — Counter   Machine base — Empty   Hair dryer — In use by P2
+Implications   Return to the coffee — The pot goes on the machine base.
+
+01:07   HERA · Kitchen
+The pot is back on the machine.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Pot found   P3 · Charger — Done   P3 · Unload — Unloading
+World state   Coffee pot — On machine base   Mug and bottle — Counter   Dishwasher — Empty   Hair dryer — In use by P2
+Implications   Finish P3’s request — Close the dishwasher before returning to the coffee machine.
+
+01:10   HERA · Kitchen
+The robot presses the button.
+Requests   P1 · Hair dryer — Suspended   P2 · Coffee — Ready to brew   P3 · Charger — Done   P3 · Unload — Done
+World state   Coffee pot — On machine base   Dishwasher — Closed   Hair dryer — In use by P2
+Implications   Ready to brew — The pot is in place. P1’s request is still open.
+
+01:12   HERA · Bathroom
+The coffee brews. P2 has left the dryer on the vanity.
+Requests   P1 · Hair dryer — Resumed   P2 · Coffee — Done   P3 · Charger — Done   P3 · Unload — Done
+World state   Coffee — Brewed   P2 — Left bathroom   Hair dryer — Bathroom vanity   P1 — Ensuite
+Implications   Resume the first request — Brewing the coffee frees the dryer. P1 never has to ask again.
+
+01:15   HERA · Kitchen
+The robot heads back for P1’s dryer.
+Requests   P1 · Hair dryer — Resumed   P2 · Coffee — Done   P3 · Charger — Done   P3 · Unload — Done
+World state   Coffee — Brewed   Hair dryer — Bathroom vanity   P1 — Ensuite
+Implications   Remember the first request — Return to the bathroom where P2 was using the dryer.
+
+01:17   HERA · Bathroom
+The robot picks up the dryer.
+Requests   P1 · Hair dryer — Resumed   P2 · Coffee — Done   P3 · Charger — Done   P3 · Unload — Done
+World state   Hair dryer — Bathroom vanity   P1 — Ensuite   Ensuite vanity — Empty
+Implications   Two bathrooms — P1 is waiting in the ensuite.
+
+01:20   HERA · Bathroom
+P1 has been waiting in the ensuite all along.
+Requests   P1 · Hair dryer — Resumed   P2 · Coffee — Done   P3 · Charger — Done   P3 · Unload — Done
+World state   Hair dryer — In gripper   P1 — Ensuite   Ensuite vanity — Empty
+Implications   Return to the original destination — Set the dryer on the vanity beside P1.
+
+01:26   P1 · Ensuite
+Thanks.
+Requests   P1 · Hair dryer — Done   P2 · Coffee — Done   P3 · Charger — Done   P3 · Unload — Done
+World state   Hair dryer — Ensuite vanity   Coffee — Brewed   Charger — Hall cabinet   Dishwasher — Empty and closed
+Implications   First to ask. Last to be served. — P1 gets the dryer after the charger, the dishes and the coffee.

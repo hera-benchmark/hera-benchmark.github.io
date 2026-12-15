@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#041432">
+  <title>Leaderboard · HERA</title>
+  <meta name="description" content="Compare five agents on 80 HERA episodes. Explore success, goal completion and process compliance across 40 scenarios in two layouts.">
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="leaderboard.css">
+  <link rel="stylesheet" href="leaderboard-polygons.css">
+  <link rel="stylesheet" href="leaderboard-usage.css">
+  <script defer src="site.js"></script>
+  <script defer src="leaderboard.js"></script>
+  <script defer src="leaderboard-ascent.js"></script>
+  <script defer src="leaderboard-polygons.js"></script>
+  <script defer src="leaderboard-usage.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <nav class="navigation" aria-label="Main">
+    <div class="nav-wrap">
+      <a class="home-name" href="index.html" aria-label="HERA entrance, presented by Metacognition"><img width="38" height="38" src="media/icon.png" alt="">HERA<span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true"></span></button>
+      <div id="nav-links">
+        <a href="benchmark.html">Overview</a>
+        <a href="highlights.html">Scenario Highlights</a>
+        <a href="gallery.html">Scenario Gallery</a>
+        <a href="benchmark.html#setup">Setup</a>
+        <a href="benchmark.html#scenario-design">Scenario design</a>
+        <a href="benchmark.html#evaluation">Evaluation</a>
+        <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+        <a href="benchmark.html#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main">
+    <div class="lb-page">
+      <section class="lb-hero" aria-labelledby="lb-title">
+        <div class="lb-stage" hidden>
+          <div class="lb-portrait">
+            <img src="media/hera-ascent.jpg" width="1600" height="775" alt="Hera opens her arms at the top of the temple steps." fetchpriority="high">
+          </div>
+          <div class="lb-stairs">
+            <svg id="ascent-svg" role="group" aria-label="Episodes solved out of 80. Select an agent to highlight it throughout the leaderboard."></svg>
+            <button id="lb-replay" type="button">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 4v6h6M3.6 10A8.5 8.5 0 1 1 4.5 16"/>
+              </svg>
+              <span>Replay ascent</span>
+            </button>
+          </div>
+          <div class="lb-key" role="group" aria-label="Solved episodes and success rate"></div>
+        </div>
+        <div class="wrap lb-intro">
+          <p class="eyebrow lb-version">HERA &nbsp; · &nbsp; Leaderboard</p>
+          <h1 id="lb-title">Eighty steps. No agent reached halfway.</h1>
+          <p>Each step represents one solved episode. All five agents attempted the same 40 scenarios in two layouts. <span id="lb-lead">GPT-6.3 Astra led with 29 of 80 episodes solved.</span></p>
+        </div>
+      </section>
+
+      <section class="lb-ranking wrap" id="results" aria-labelledby="lb-results">
+        <div class="lb-heading">
+          <h2 id="lb-results">The Ascent to Hera</h2>
+          <p>Each agent is a pair of the model and harness. All five agents used action primitives. In <em>steer</em> mode, new requests reach the agent before its next tool call.</p>
+          <p id="lb-coverage">All five agents solved 10 episodes in common. Another 42 went unsolved.</p>
+          <a href="benchmark.html#evaluation">How HERA scores an episode <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="lb-controls" hidden>
+          <span>Rank by metric</span>
+          <div class="lb-sort-options" role="group" aria-label="Rank by metric"></div>
+        </div>
+        <div class="lb-table-box">
+          <table class="lb-table lb-scores" aria-label="Agent rankings by performance metric">
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Agent</th>
+                <th scope="col">Harness</th>
+                <th scope="col">Reasoning effort</th>
+                <th scope="col">Solved</th>
+                <!-- metrics -->
+                <th scope="col" data-name="Success rate" data-description="An episode counts as solved when the agent completes the task, meets all required goals, follows the rules and handles each mandatory event." aria-sort="descending">SR</th>
+                <th scope="col" data-name="Goal completion rate" data-description="The mean fraction of applicable goals fully achieved in each episode.">GCR</th>
+                <th scope="col" data-name="Process compliance rate" data-description="The share of episodes in which the agent follows every mandatory process rule.">PCR</th>
+                <th scope="col" data-name="Event response success" data-description="The response rate for observed events, averaged within each event family and then across scenarios.">ERS</th>
+                <!-- /metrics -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="lb-rank">1</td>
+                <th scope="row">GPT-6.3 Astra</th>
+                <td class="lb-harness">Codex</td>
+                <td class="lb-effort">ultra</td>
+                <td class="lb-solved"><small>29 / 80 solved</small></td>
+                <td data-metric="SR"><span class="lb-value"><strong>36.3%</strong></span></td>
+                <td data-metric="GCR"><span class="lb-value">67.5%</span></td>
+                <td data-metric="PCR"><span class="lb-value"><strong>57.5%</strong></span></td>
+                <td data-metric="ERS"><span class="lb-value">65.3%</span></td>
+              </tr>
+              <tr>
+                <td class="lb-rank">2</td>
+                <th scope="row">GPT-6.2 Astra</th>
+                <td class="lb-harness">Codex</td>
+                <td class="lb-effort">ultra</td>
+                <td class="lb-solved"><small>26 / 80 solved</small></td>
+                <td data-metric="SR"><span class="lb-value">32.5%</span></td>
+                <td data-metric="GCR"><span class="lb-value">66.5%</span></td>
+                <td data-metric="PCR"><span class="lb-value">56.3%</span></td>
+                <td data-metric="ERS"><span class="lb-value">64.7%</span></td>
+              </tr>
+              <tr>
+                <td class="lb-rank">3</td>
+                <th scope="row">Claude Fable 5.2</th>
+                <td class="lb-harness">Claude Code</td>
+                <td class="lb-effort">max</td>
+                <td class="lb-solved"><small>25 / 80 solved</small></td>
+                <td data-metric="SR"><span class="lb-value">31.3%</span></td>
+                <td data-metric="GCR"><span class="lb-value">67.0%</span></td>
+                <td data-metric="PCR"><span class="lb-value">53.8%</span></td>
+                <td data-metric="ERS"><span class="lb-value">64.5%</span></td>
+              </tr>
+              <tr>
+                <td class="lb-rank">4</td>
+                <th scope="row">Gemini 4 Carbon</th>
+                <td class="lb-harness">Antigravity</td>
+                <td class="lb-effort">high</td>
+                <td class="lb-solved"><small>24 / 80 solved</small></td>
+                <td data-metric="SR"><span class="lb-value">30.0%</span></td>
+                <td data-metric="GCR"><span class="lb-value"><strong>68.1%</strong></span></td>
+                <td data-metric="PCR"><span class="lb-value">51.3%</span></td>
+                <td data-metric="ERS"><span class="lb-value"><strong>70.5%</strong></span></td>
+              </tr>
+              <tr>
+                <td class="lb-rank">5</td>
+                <th scope="row">GPT-6.2 Sol</th>
+                <td class="lb-harness">Codex</td>
+                <td class="lb-effort">high</td>
+                <td class="lb-solved"><small>17 / 80 solved</small></td>
+                <td data-metric="SR"><span class="lb-value">21.3%</span></td>
+                <td data-metric="GCR"><span class="lb-value">58.0%</span></td>
+                <td data-metric="PCR"><span class="lb-value">48.8%</span></td>
+                <td data-metric="ERS"><span class="lb-value">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lb-note" aria-live="polite"><strong>Success rate</strong> An episode counts as solved when the agent completes the task, meets all required goals, follows the rules and handles each mandatory event.</p>
+        <p id="lb-missing" class="lb-note">Path efficiency (SPE) is unavailable because the runs lack validated reference routes. Event response and capability scores are unavailable for GPT-6.2 Sol.</p>
+        <div class="lb-focus" hidden>
+          <span role="status">Select an agent to highlight it wherever it appears.</span>
+          <button type="button" hidden>Clear selection</button>
+        </div>
+      </section>
+
+      <section class="lb-cap-section wrap" id="capabilities" aria-labelledby="lb-capabilities">
+        <div class="lb-heading">
+          <h2 id="lb-capabilities">How do the agents compare by capability?</h2>
+          <p>Each spoke shows the percentage of scored checkpoints an agent passed across both layouts. Select a capability to compare the counts.</p>
+        </div>
+        <div id="lb-polygons"></div>
+        <p class="lb-scale">The rings mark 25%, 50%, 75% and 100%. Each checkpoint counts once per layout. The navigation and efficiency scores draw on only six checks per agent.</p>
+        <details class="lb-data">
+          <summary>All nine capability scores</summary>
+          <p>Counts show passed checkpoints out of those with a verdict. A checkpoint passes when all its applicable requirements are fully met. We exclude diagnostic measurements, unresolved verdicts and conditions that never occurred. Bold values lead each row.</p>
+          <table class="lb-table lb-profiles" aria-labelledby="lb-capabilities">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">GPT-6.3 <span>Astra</span></th>
+                <th scope="col">GPT-6.2 <span>Astra</span></th>
+                <th scope="col">Claude <span>Fable 5.2</span></th>
+                <th scope="col">Gemini <span>4 Carbon</span></th>
+                <th scope="col">GPT-6.2 <span>Sol</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Grounded execution</th>
+                <td><span class="lb-value">65.0%</span><small>78/120</small></td>
+                <td><span class="lb-value">61.7%</span><small>74/120</small></td>
+                <td><span class="lb-value">58.3%</span><small>70/120</small></td>
+                <td><span class="lb-value"><strong>66.7%</strong></span><small>80/120</small></td>
+                <td aria-label="Unavailable">—</td>
+              </tr>
+              <tr>
+                <th scope="row">State &amp; memory</th>
+                <td><span class="lb-value">81.5%</span><small>44/54</small></td>
+                <td><span class="lb-value"><strong>81.8%</strong></span><small>45/55</small></td>
+                <td><span class="lb-value">80.0%</span><small>44/55</small></td>
+                <td><span class="lb-value">81.1%</span><small>43/53</small></td>
+                <td aria-label="Unavailable">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Goal / rule revision</th>
+                <td><span class="lb-value">68.6%</span><small>35/51</small></td>
+                <td><span class="lb-value">66.0%</span><small>33/50</small></td>
+                <td><span class="lb-value">68.4%</span><small>39/57</small></td>
+                <td><span class="lb-value"><strong>75.0%</strong></span><small>42/56</small></td>
+                <td aria-label="Unavailable">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Dependency planning</th>
+                <td><span class="lb-value"><strong>70.0%</strong></span><small>28/40</small></td>
+                <td><span class="lb-value">65.0%</span><small>26/40</small></td>
+                <td><span class="lb-value">62.5%</span><small>25/40</small></td>
+                <td><span class="lb-value">65.0%</span><small>26/40</small></td>
+                <td aria-label="Unavailable">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Scheduling &amp; resumption</th>
+                <td><span class="lb-value"><strong>81.1%</strong></span><small>30/37</small></td>
+                <td><span class="lb-value">66.7%</span><small>26/39</small></td>
+                <td><span class="lb-value">77.8%</span><small>28/36</small></td>
+                <td><span class="lb-value">71.8%</span><small>28/39</small></td>
+                <td aria-label="Unavailable">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Method adaptation</th>
+                <td><span class="lb-value">50.0%</span><small>18/36</small></td>
+                <td><span class="lb-value">47.2%</span><small>17/36</small></td>
+                <td><span class="lb-value"><strong>52.8%</strong></span><small>19/36</small></td>
+                <td><span class="lb-value">47.2%</span><small>17/36</small></td>
+                <td aria-label="Unavailable">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Constraint compliance</th>
+                <td><span class="lb-value">71.8%</span><small>158/220</small></td>
+                <td><span class="lb-value"><strong>74.8%</strong></span><small>163/218</small></td>
+                <td><span class="lb-value">73.1%</span><small>160/219</small></td>
+                <td><span class="lb-value">70.9%</span><small>156/220</small></td>
+                <td aria-label="Unavailable">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Recovery</th>
+                <td><span class="lb-value">30.8%</span><small>8/26</small></td>
+                <td><span class="lb-value">50.0%</span><small>13/26</small></td>
+                <td><span class="lb-value">40.0%</span><small>10/25</small></td>
+                <td><span class="lb-value"><strong>53.8%</strong></span><small>14/26</small></td>
+                <td aria-label="Unavailable">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Navigation &amp; efficiency</th>
+                <td><span class="lb-value">50.0%</span><small>3/6</small></td>
+                <td><span class="lb-value"><strong>100.0%</strong></span><small>6/6</small></td>
+                <td><span class="lb-value"><strong>100.0%</strong></span><small>6/6</small></td>
+                <td><span class="lb-value">83.3%</span><small>5/6</small></td>
+                <td aria-label="Unavailable">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="lb-usage-section wrap" id="usage" aria-labelledby="lb-usage">
+        <div class="lb-heading">
+          <p class="eyebrow lb-version" id="lb-earlier">Earlier evaluation</p>
+          <h2 id="lb-usage">What does an attempt cost?</h2>
+          <p>These success rates and resource measurements come from an earlier evaluation of Gemini 4 Carbon and Claude Fable 5.2. The rankings above use separate runs.</p>
+        </div>
+        <div id="lb-usage-plot"></div>
+        <p class="lb-note-usage">Wall time measures real elapsed time. Episode deadlines use simulated time. Token counts include cached and uncached input plus all output.</p>
+        <details class="lb-data">
+          <summary>Success rates and usage per episode</summary>
+          <p>Each average includes all 80 attempts. Bold values mark the lower usage in each column.</p>
+          <table class="lb-table lb-usage" aria-labelledby="lb-earlier lb-usage">
+            <thead>
+              <tr>
+                <th scope="col">Agent</th>
+                <th scope="col">Success rate</th>
+                <th scope="col">Minutes</th>
+                <th scope="col">Tool calls</th>
+                <th scope="col">Tokens (M)</th>
+                <th scope="col">Cost (USD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Gemini 4 Carbon</th>
+                <td data-metric="Success rate">42.5%</td>
+                <td data-metric="Minutes">40</td>
+                <td data-metric="Tool calls"><strong>28</strong></td>
+                <td data-metric="Tokens (M)">3.07</td>
+                <td data-metric="Cost (USD)"><strong>$1.06</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Claude Fable 5.2</th>
+                <td data-metric="Success rate">38.8%</td>
+                <td data-metric="Minutes"><strong>25</strong></td>
+                <td data-metric="Tool calls">43</td>
+                <td data-metric="Tokens (M)"><strong>2.92</strong></td>
+                <td data-metric="Cost (USD)">$3.86</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span>
+      <a href="benchmark.html#about">About HERA</a>
+      <a href="index.html">Replay introduction</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

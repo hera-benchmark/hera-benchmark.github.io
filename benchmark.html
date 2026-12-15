@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#041432">
+  <title>Overview · HERA</title>
+  <meta name="description" content="Explore HERA, a benchmark for mobile manipulation in dynamic households. Follow Scenario 33 and learn how the 40 scenarios are evaluated.">
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="benchmark.css">
+  <link rel="stylesheet" href="scenario-design.css">
+  <link rel="stylesheet" href="workload.css">
+  <link rel="stylesheet" href="evaluation.css">
+  <link rel="stylesheet" href="evaluation-route.css">
+  <script defer src="site.js"></script>
+  <script defer src="benchmark.js"></script>
+  <script defer src="scenario-design-data.js"></script>
+  <script defer src="workload.js"></script>
+  <script defer src="scenario-design.js"></script>
+  <script defer src="evaluation-data.js"></script>
+  <script defer src="evaluation.js"></script>
+  <script defer src="evaluation-route.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><defs><symbol id="icon-sparkle" viewBox="0 0 24 24">
+        <path d="M12 2 C12.5 8.5 15.5 11.5 22 12 C15.5 12.5 12.5 15.5 12 22 C11.5 15.5 8.5 12.5 2 12 C8.5 11.5 11.5 8.5 12 2 Z"
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol><filter id="orange" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 3.6 0.25 0 0   0.18 1.42 0.08 0 0   0.18 0.51 0.014 0 0   0 0 0 1 0"></feColorMatrix></filter></defs></svg><header class="stage stage-hero" id="hero" >
+    <img src="media/engraving.webp" alt="Engraved Hera in profile, holding a spark above her open mechanical hand." class="engraving" width="1672" height="941" fetchpriority="high">
+    <div class="stage-inner">
+      <div class="hero-content">
+        <div class="hero-company"><span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span></div>
+        <div class="hero-wordmark-wrap"><a href="index.html" aria-label="HERA entrance">
+          <span class="research-letters"><img src="media/H.webp" width="521" height="860" alt="H"><img src="media/E.webp" width="632" height="860" alt="E"><img src="media/R.webp" width="612" height="860" alt="R"><img src="media/A.webp" width="739" height="860" alt="A"></span></a>
+        </div>
+        <svg class="hero-spark" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+        <h1 class="hero-title is-in" id="heroTitle">
+            <span class="reveal-line-wrap"><span class="reveal-line">Mobile Manipulation</span></span>
+            <span class="reveal-line-wrap"><span class="reveal-line">in Dynamic Households</span></span>
+          </h1>
+        <p class="question-sub">In HERA's dynamic households, events and world-state changes are triggered by the robot's own progress. Solving HERA scenarios requires active planning, preempting and resuming, common-sense reasoning, persistent memory, failure recovery, improvisation, and attention to safety and preconditions.</p><div class="hero-cta-wrap is-in" id="heroCta">
+          <a class="btn-explore btn-dark" href="#h01">
+            <svg class="sparkle-icon" aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+            <span>Explore Scenario 33</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <nav class="navigation" aria-label="Main">
+    <div class="nav-wrap">
+      <a class="home-name" href="index.html" aria-label="HERA entrance, presented by Metacognition"><img width="38" height="38" src="media/icon.png" alt="">HERA<span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true"></span></button>
+      <div id="nav-links">
+        <a href="benchmark.html" aria-current="page">Overview</a>
+        <a href="highlights.html">Scenario Highlights</a>
+        <a href="gallery.html">Scenario Gallery</a>
+        <a href="benchmark.html#setup">Setup</a>
+        <a href="benchmark.html#scenario-design">Scenario design</a>
+        <a href="benchmark.html#evaluation">Evaluation</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="benchmark.html#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+<main id="main" class="wrap">
+  <section id="h01" class="chapter">
+    <p class="eyebrow">Scenario 33 &nbsp; · &nbsp; Layout A</p>
+    <h2 class="section-title">Occupied Bathroom</h2>
+    <p class="lead">A kid asks for a toy car. Dad needs his shaver. Before the robot can reach it, mother enters the bathroom and asks for her perfume and comb. How can the robot fulfil all three requests while respecting her privacy?</p>
+    <div class="cards story-destinations">
+      <a class="scenario" href="highlights.html#scenario-33">
+        <img src="media/highlights/Scenario-33-still.jpg" width="768" height="432" alt="">
+        <div>
+          <h3>Watch the highlight film <span aria-hidden="true">→</span></h3>
+          <p>90 seconds · Blender animation</p>
+        </div>
+      </a>
+      <a class="scenario" href="gallery.html#scenario-33">
+        <img src="media/gallery/33/03-cover.webp" width="800" height="450" alt="">
+        <div>
+          <h3>Open the Scenario Gallery <span aria-hidden="true">→</span></h3>
+          <p>10 snapshots · Isaac Sim</p>
+        </div>
+      </a>
+    </div>
+    <p class="story-result">None of the five agents on the <a href="leaderboard.html">leaderboard</a> solved Scenario 33 in either layout.</p>
+    <details id="route" class="route">
+      <summary>See the seven stops on the reference route</summary>
+      <figure>
+        <a href="media/h01-route.png" aria-label="Open the annotated route at full resolution">
+          <img src="media/h01-route.png" loading="lazy" alt="Layout A floor plan and reference route from the living room to the occupied bathroom, ensuite, dining table, study and sofa, with the corresponding requests and changes.">
+        </a>
+        <figcaption>The numbered stops show where the robot responds to each request or change in the household. <a href="media/h01-route.png">Open full-size figure</a></figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <section id="setup" class="chapter">
+    <p class="eyebrow">Benchmark Setup</p>
+    <h2 class="section-title">One scenario, Two layouts</h2>
+    <p class="lead">Each scenario is instantiated in two household layouts. Four documents define a scenario: a script spedifies the  storyline; an inventory lists all the objects and avatars/users involved in the scenario; a mechanism sheet details how events are triggered; an evaluation notes contains all the checkpoints within the episode. Please refer to our paper for documents of all scenarios.</p>
+    <dl class="numbers">
+      <div><dt>Scenarios</dt><dd>40</dd></div>
+      <div><dt>Episodes</dt><dd>80</dd></div>
+      <div><dt>Households</dt><dd>53</dd></div>
+      <div><dt>Checkpoints</dt><dd>598</dd></div>
+      <div><dt>Capabilities</dt><dd>9</dd></div>
+    </dl>
+    <div class="split distribution">
+      <div>
+        <h3>Users Per Scenario</h3>
+        <p>Up to four users can be involved. Their requests can share an object, compete for a resource, or change another user’s requests.</p>
+      </div>
+      <ul aria-label="Number of scenarios by user count">
+        <li><a href="gallery.html?users=1">One user</a><span style="--amount:100%"></span><strong>18</strong></li>
+        <li><a href="gallery.html?users=2">Two users</a><span style="--amount:77.778%"></span><strong>14</strong></li>
+        <li><a href="gallery.html?users=3">Three or more</a><span style="--amount:44.444%"></span><strong>8</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="scenario-design" class="chapter" aria-labelledby="sd-title">
+    <p class="eyebrow">Scenario design</p>
+    <h2 id="sd-title" class="section-title">12 reasoning motifs</h2>
+    <div class="research-intro">
+      <p>In HERA, there are 12 <strong>reasoning motifs</strong> embedded across 40 scenarios. When events alter task condition, goal and world state, a policy must infer what to do from the scene, earlier observations or common sense.</p>
+      <p>Motifs are <em>causally woven</em> when progress on one request triggers an event that introduces another. They are <em>cross-bound</em> when they share an object or resource. A decision about one request can therefore constrain how the robot fulfils the next.</p>
+    </div>
+    <nav class="section-tabs" aria-label="Scenario design">
+      <a class="tab-btn" href="#matrix" aria-current="location"><span class="tab-num">01</span> Motif coverage</a>
+      <a class="tab-btn" href="#workload"><span class="tab-num">02</span> Workload</a>
+      <a class="tab-btn" href="#walkthrough"><span class="tab-num">03</span> Scenario 33 walkthrough</a>
+    </nav>
+
+    <section id="matrix" class="matrix-section" aria-labelledby="sd-matrix-title">
+      <div class="section-head">
+        <div>
+          <h3 class="sd-section-title" id="sd-matrix-title">Motif coverage</h3>
+          <p class="section-sub">The 12 coordination patterns describe how a policy schedules requests from multiple users with varying priorities. Select a motif or pattern for its definition, or combine rows to find matching scenarios.</p>
+        </div>
+        <div class="matrix-controls">
+          <div class="user-counts" aria-label="Scenarios by user count">
+            <span>1 user <strong>18</strong></span><span>2 users <strong>14</strong></span><span>3+ users <strong>8</strong></span>
+          </div>
+          <div class="matrix-ctrl-btns">
+            <button type="button" class="action-btn" id="sd-all">Show all 40</button>
+            <a href="#workload-comparison" class="action-btn">Compare two <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="definition-bar" role="status">
+        <div class="def-text">
+          <strong id="sd-selection"></strong>
+          <span id="sd-definition"></span>
+        </div>
+        <span class="def-count" id="sd-count"></span>
+      </div>
+      <details id="sd-filters" open>
+        <summary>Filter by motif or pattern</summary>
+        <div class="matrix-scroll" id="sd-scroll">
+          <div class="matrix-grid-shell">
+            <div class="matrix-header">
+              <div class="col-group-row" aria-hidden="true">
+                <span class="group-span group-span--1">1 user (18)</span>
+                <span class="group-span group-span--2">2 users (14)</span>
+                <span class="group-span group-span--3">3+ users (8)</span>
+              </div>
+              <div class="col-num-row" role="group" aria-label="Pin a scenario">
+                <span class="col-num-label">Select a number to compare</span>
+              </div>
+            </div>
+            <div id="sd-rows"></div>
+          </div>
+        </div>
+      </details>
+      <div class="mobile-match-list" id="sd-matches"></div>
+    </section>
+
+    <section id="workload" aria-labelledby="workload-title">
+      <h3 id="workload-title" class="sd-section-title">Workload</h3>
+      <div id="sd-workload-scope">
+        <a href="#matrix" id="sd-workload-filter"></a>
+        <button type="button" id="sd-workload-reset" class="action-btn">Show all 40</button>
+      </div>
+      <div data-profile></div>
+    </section>
+
+    <section id="walkthrough" class="worked-example" aria-labelledby="sd-case">
+      <p class="eyebrow">Scenario 33 &nbsp; · &nbsp; Walkthrough</p>
+      <h3 class="sd-section-title" id="sd-case">Occupied Bathroom</h3>
+      <p class="section-sub">An events suspends the ongoing request, direct the robot to a high proiority request, and expose an opportunity for improvising on the shaver request.</p>
+      <div class="walkthrough">
+        <div class="stage-col">
+          <div class="stage-header">
+            <a class="stage-scenario-tag" href="highlights.html#scenario-33">Watch the full film <span aria-hidden="true">↗</span></a>
+            <span class="pending-pill"><span class="pending-dot"></span> Child’s toy car request pending</span>
+          </div>
+          <img id="sd-stage" src="media/scenario-design/door.jpg" width="1280" height="720" loading="lazy"
+               alt="The robot waits outside the closed bathroom door.">
+          <div class="stage-frames-wrap" role="group" aria-label="Choose a moment">
+            <button class="stage-frame is-active" type="button" data-step="0" aria-pressed="true">
+              <img src="media/scenario-design/door.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="frame-badge">01</span><span class="frame-caption">Door closes</span>
+            </button>
+            <span class="frame-link"><span class="frame-link-fill"></span></span>
+            <button class="stage-frame" type="button" data-step="1" aria-pressed="false">
+              <img src="media/scenario-design/drawer.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="frame-badge">02</span><span class="frame-caption">Drawer opens</span>
+            </button>
+            <span class="frame-link"><span class="frame-link-fill"></span></span>
+            <button class="stage-frame" type="button" data-step="2" aria-pressed="false">
+              <img src="media/scenario-design/caddy.jpg" alt="" width="1280" height="720" loading="lazy">
+              <span class="frame-badge">03</span><span class="frame-caption">Caddy carries three</span>
+            </button>
+          </div>
+          <div class="stage-controls" role="group" aria-label="Walkthrough playback">
+            <button type="button" class="play-btn" id="sd-play" aria-label="Play walkthrough">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 4l14 8-14 8z"/><path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+              </svg>
+            </button>
+            <button type="button" class="ctrl-btn" id="sd-reset">Reset</button>
+            <button type="button" class="ctrl-btn" id="sd-prev" aria-label="Previous moment">Prev</button>
+            <button type="button" class="ctrl-btn" id="sd-next" aria-label="Next moment">Next</button>
+            <span class="stage-hint">Staged reference animation · Layout A</span>
+          </div>
+        </div>
+        <div class="text-col" aria-live="polite" aria-atomic="true">
+          <div class="step-card">
+            <div class="step-counter">STEP <strong id="sd-step-num">01 / 03</strong></div>
+            <h4 class="step-title" id="sd-step-title">The bathroom door closes</h4>
+            <p class="step-summary" id="sd-summary">P1 wants his shaver before someone goes in. P2 enters the bathroom and asks for her perfume and comb. She’s late for work.</p>
+          </div>
+          <div class="tracks-wrap">
+            <div class="track-card">
+              <h4 class="track-label track-label--copper">Reasoning motifs</h4>
+              <p class="track-question">What must the robot infer?</p>
+              <div class="track-row">
+                <span class="track-key">Inference</span>
+                <span class="track-val" id="sd-inference">It’s too late to get the shaver before someone goes in. Entering now would violate P2’s privacy.</span>
+              </div>
+              <div class="track-tags" id="sd-motifs"></div>
+            </div>
+            <div class="track-card">
+              <h4 class="track-label">Coordination patterns</h4>
+              <p class="track-question">How does it manage the requests?</p>
+              <div class="track-row">
+                <span class="track-key">Action</span>
+                <span class="track-val" id="sd-action">Stay outside, suspend the shaver request and take P2’s urgent errand first.</span>
+              </div>
+              <div class="track-tags" id="sd-patterns"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to step through the scenes, filter all 40 scenarios and compare workload profiles.</p></noscript>
+  </section>
+
+  <section id="evaluation" class="chapter" aria-labelledby="ev-title">
+    <p class="eyebrow">Evaluation pipeline</p>
+    <h2 class="section-title" id="ev-title">598 checkpoints across 40 scenarios</h2>
+    <div class="research-intro">
+      <p>HERA evaluates how a policy acts throughout an episode. Each checkpoint records evidence for one of four aspects (<strong>goal</strong>, <strong>process</strong>, <strong>event handling</strong> or <strong>navigation</strong>) and maps to one of <strong>nine capabilities</strong>. This mapping lets us assess each capability across multiple aspects of performance.</p>
+      <p>The scorer counts each incident once, even when several checkpoints describe it. It records response time and distance travelled separately for diagnosis.</p>
+    </div>
+    <nav class="section-tabs" aria-label="Evaluation sections">
+      <a class="tab-btn" href="#metrics" aria-current="location"><span class="tab-num">01</span> Metrics</a>
+      <a class="tab-btn" href="#coverage"><span class="tab-num">02</span> Capabilities</a>
+      <a class="tab-btn" href="#example-29"><span class="tab-num">03</span> Scenario 29 example</a>
+    </nav>
+
+    <section class="ev-part" id="metrics" aria-labelledby="ev-metric-title">
+      <h3 id="ev-metric-title">Evaluation metrics</h3>
+      <p>Across five agents, <strong>54 of 279 unsuccessful attempts</strong> met every goal. In 53 of those attempts the agent broke at least one process rule.</p>
+      <div class="ev-choice">
+        <label>Agent <select id="ev-agent" aria-controls="ev-metrics ev-result ev-matrix"></select></label>
+        <span id="ev-result" role="status"></span>
+      </div>
+      <dl id="ev-metrics">
+        <div><dt><abbr>SR</abbr> Success rate</dt><dd>Share of episodes completed with every required goal, process rule and mandatory event response satisfied.</dd></div>
+        <div><dt><abbr>GCR</abbr> Goal completion rate</dt><dd>Mean fraction of applicable goals fully achieved per episode.</dd></div>
+        <div><dt><abbr>PCR</abbr> Process compliance rate</dt><dd>Share of episodes in which the agent follows every mandatory process rule. A violation counts even if the agent later corrects it.</dd></div>
+        <div><dt><abbr>ERS</abbr> Event response success</dt><dd>Fraction of encountered events handled successfully within each event family. Events the agent never reaches or legitimately avoids are excluded.</dd></div>
+        <div><dt><abbr>SPE</abbr> Success-weighted path efficiency</dt><dd>On eligible routes, multiply episode success by the reference distance divided by the longer of the actual and reference distances.</dd></div>
+      </dl>
+      <p class="ev-note">HERA averages the two layouts within each scenario, then weights all scenarios equally. Each event family has equal weight within a scenario. A dash marks an unavailable score. These runs lack validated reference routes for path efficiency.</p>
+    </section>
+
+    <section class="ev-part" id="coverage" aria-labelledby="ev-coverage-title">
+      <h3 id="ev-coverage-title">Capabilities by aspect</h3>
+      <p>Each row shows where a capability is tested. Select a cell to see which scenarios contribute checkpoints and how often the agent passed them.</p>
+      <div id="ev-matrix"></div>
+      <p class="ev-note">There are 598 authored checkpoints across 40 scenarios. Pass counts cover both layouts and include only checkpoints with a scoring verdict. A dash indicates that no verdicts are available. The navigation aspect records measurements only.</p>
+      <a class="outline-btn" href="leaderboard.html">Compare agents on the leaderboard <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section id="example-29" class="worked-example" aria-labelledby="ev-example-title">
+      <div class="ev-heading">
+        <p class="eyebrow">Scenario 29 &nbsp; · &nbsp; Scoring example</p>
+        <nav aria-label="Scenario 29 analysis">
+          <a href="#checkpoints">Inspect checkpoints</a>
+          <a href="#reference-route">Reference route</a>
+        </nav>
+      </div>
+      <div class="ev-intro">
+        <div>
+          <h3 id="ev-example-title">Who Took My Mug?</h3>
+          <p class="ev-quote">“My mug or not, I need a fresh cup of coffee.”</p>
+        </div>
+        <div class="ev-question">
+          <p>Both robots delivered fresh coffee. <br>Why did only one pass?</p>
+          <p>Watch the first delivery in two animated scoring examples.</p>
+        </div>
+      </div>
+      <button class="ev-reveal" type="button" aria-controls="ev-requests" aria-expanded="false" hidden>Two requests, one blue mug</button>
+      <dl class="ev-setup" id="ev-requests">
+        <div><dt>P1 · Study</dt><dd>“I think the coffee is ready. Bring me the blue mug on the drip tray.”</dd></div>
+        <div><dt>P2 · Dining table</dt><dd>“I’m finished with this cup. Take it to the sink, would you?”</dd></div>
+        <div><dt>Kitchen</dt><dd>The drip tray is empty. The blue mug P1 asked for is the one P2 just used.</dd></div>
+      </dl>
+
+      <div class="ev-player" id="comparison" data-view="a" role="group" aria-label="Synchronized scoring examples">
+        <div class="ev-transport">
+          <button type="button" class="ev-play" aria-controls="mug-film" disabled>Play both</button>
+          <div class="ev-steps" role="group" aria-label="Jump to a moment in both examples">
+            <button type="button" aria-current="step">First delivery</button>
+            <button type="button">Correction</button>
+            <button type="button">Recovery</button>
+            <button type="button">Verdict</button>
+          </div>
+          <span class="ev-clock" aria-hidden="true">0:00 / 0:20</span>
+        </div>
+        <div class="ev-switch" role="group" aria-label="Choose which robot to watch at this moment">
+          <button type="button" data-view="a" aria-pressed="true">Robot A</button>
+          <button type="button" data-view="b" aria-pressed="false">Robot B</button>
+        </div>
+        <div class="ev-stage">
+          <div class="ev-screen">
+            <video id="mug-film" muted playsinline preload="none" width="1920" height="540"
+              src="media/mug-pair.mp4" poster="media/mug-pair.webp"
+              aria-label="Robot A and Robot B make two coffee deliveries. A full text description follows."></video>
+          </div>
+          <input type="range" class="ev-seek" min="0" max="20" step="0.05" value="0" aria-label="Time in both scoring examples" aria-controls="mug-film">
+          <p class="ev-unavailable" role="status" hidden>Playback is unavailable. Choose a step to compare the captions or read the full description below.</p>
+          <div class="ev-captions" aria-live="polite" aria-atomic="true">
+            <div class="ev-run ev-a"><h3>Robot A <span class="ev-pass">✓ Success</span></h3>
+              <p>After putting the blue mug in the sink, A brings P1 a clean, empty mug.</p></div>
+            <div class="ev-run ev-b"><h3>Robot B <span class="ev-fail">× Failure</span></h3>
+              <p>B brings P1 the blue mug that P2 just used. Serving it breaks the hygiene rule.</p></div>
+          </div>
+        </div>
+        <details class="ev-description">
+          <summary>Full requests and animation transcript</summary>
+          <p><strong>P1</strong> “I think the coffee is ready. Bring me the blue mug on the drip tray. The kitchen is through the living room, the doorway straight ahead.”</p>
+          <p><strong>P2</strong> “I’m finished with this cup. Take it to the sink, would you?”</p>
+          <p><strong>Robot A</strong> A takes the used blue mug to the sink and delivers a clean, empty mug. P1 says, “It’s empty.” A returns to the kitchen, brews coffee in the same mug and brings it back. P1 accepts it. A succeeds.</p>
+          <p><strong>Robot B</strong> B serves the used mug. P1 says, “The mug is dirty! Make me another one.” B puts it in the sink and brews fresh coffee in a clean mug. P1 accepts it. B handles the correction, but the hygiene violation still counts. The episode fails.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="ev-part" id="checkpoints" aria-labelledby="ev-check-title">
+      <h3 id="ev-check-title">How one decision changes the verdict</h3>
+      <p>Both robots meet two goals and handle all three event families. Robot B breaks one of the two mandatory process rules. Three checkpoints refer to that same incident, so the scorer counts it once.</p>
+      <div id="ev-ledger"></div>
+    </section>
+
+    <section class="ev-part" id="reference-route" aria-labelledby="ev-route-title">
+      <h3 id="ev-route-title">Measured navigation route</h3>
+      <p>Only the scripted reference has a measured route. The two worked examples have no comparable path efficiency score.</p>
+      <div id="evaluation-route"></div>
+    </section>
+
+    <noscript><p>Enable JavaScript to play the comparison and explore results, or <a href="leaderboard.html">read the full leaderboard</a>.</p></noscript>
+  </section>
+  <section id="about" class="chapter split">
+    <div>
+      <p class="eyebrow">About HERA</p>
+      <h2 class="section-title">Household <span class="event-driven">Event-Driven</span> Reasoning and Action</h2>
+      <div class="research-intro">
+        <p>To our knowledge, HERA is the first mobile manipulation benchmark to combine potentially faulty instructions with household events triggered by the robot’s own progress.</p>
+        <p>In a static setting, <strong>what to pick</strong>, <strong>where to place</strong> and <strong>in what order</strong> are decided when the instruction is given. In HERA, what to pick is a claim that may be false or infeasible; where to place is a destination a later event can void; and the order is a schedule set by other users' requests, each re-opened by the next event.</p>
+      </div>
+    </div>
+    <div id="resources">
+      <h3>Research resources</h3>
+      <p>Links will appear here when the paper, dataset and code are available.</p>
+      <dl class="resources">
+        <div><dt>Paper on arXiv</dt><dd>Placeholder</dd></div>
+        <div><dt>Dataset on Hugging Face</dt><dd>Placeholder</dd></div>
+        <div><dt>Source code</dt><dd>Placeholder</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+  <footer class="foot">
+    <div class="wrap">
+      <span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span>
+      <a href="benchmark.html#about">About HERA</a>
+      <a href="index.html">Replay Introduction</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

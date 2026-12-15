@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#041432">
+  <title>HERA — Household Event-Driven Reasoning and Action</title>
+  <meta name="description" content="Metacognition presents HERA, a mobile manipulation benchmark for dynamic households. Explore 40 scenarios with interactive storyboards.">
+  <link rel="icon" href="media/icon.png">
+  <link rel="preload" as="image" href="media/sculpture.webp">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="entrance.css">
+  <script src="entrance.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="orange" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.3 3.6 0.25 0 0   0.18 1.42 0.08 0 0   0.18 0.51 0.014 0 0   0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <main class="entrance">
+    <button type="button" id="skip" hidden>Skip intro</button>
+    <div class="portrait" aria-hidden="true">
+      <img src="media/sculpture.webp" alt="" width="1672" height="941" fetchpriority="high">
+      <svg viewBox="0 0 1672 941" fill="none" class="filament">
+        <path d="M755 646 778 636 803 637 823 623 844 618 852 609 870 610 878 604 894 607 913 623 944 626"/>
+        <path d="M802 635 826 629 841 638 856 620 874 631 895 619 911 626"/>
+      </svg>
+    </div>
+    <div class="scene">
+      <div class="glow"></div>
+      <p class="presenter"><span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span>
+        <span class="presentation">presents the <span class="benchmark-name"><span class="term"><b>H</b>ousehold</span> <span class="term"><b>E</b>vent-Driven</span> <span class="term"><b>R</b>easoning</span> and <span class="term"><b>A</b>ction</span> benchmark.</span></span>
+      </p>
+      <img src="media/rays.png" width="478" height="478" alt="" class="rays">
+      <h1 aria-label="HERA">
+        <span aria-hidden="true" data-letter="H"><img alt="" src="media/H.webp" width="521" height="860"></span>
+        <span aria-hidden="true" data-letter="E"><img alt="" src="media/E.webp" width="632" height="860"></span>
+        <span aria-hidden="true" data-letter="R"><img alt="" src="media/R.webp" width="612" height="860"></span>
+        <span aria-hidden="true" data-letter="A"><img alt="" src="media/A.webp" width="739" height="860"></span>
+      </h1>
+      <nav aria-label="Benchmark">
+        <a href="benchmark.html">Overview</a>
+        <a href="highlights.html">Highlights</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="benchmark.html#setup">Setup</a>
+        <a href="benchmark.html#resources">Data</a>
+        <a href="benchmark.html#about">About</a>
+      </nav>
+      <p class="tagline">In a dynamic household,<br>all events come to you.</p>
+      <a class="explore" href="benchmark.html">Explore HERA</a>
+    </div>
+  </main>
+</body>
+</html>

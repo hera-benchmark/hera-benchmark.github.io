@@ -1,0 +1,183 @@
+HERA · Scenario 38 · Against the Clock
+Layout A · Room 0153 · Staged Blender reference animation
+
+The film uses music and sound effects. Dialogue appears on screen.
+The countdowns show household time in this illustrated schedule. P2 asks one minute after P1.
+
+Full instructions
+
+P1
+My bus leaves in 15 minutes. It takes me 5 minutes to get to the station. Find my key chain, quickly. I think it's on the coffee table in the living room.
+
+P2
+I dozed off while watching the show in bed last night. The replay will be on in 8 minutes. Can you find the remote?
+
+P3
+Take the mail on the dining table to John. He is about to leave. The mail is very important. He must take it with him.
+
+Scene by scene
+
+00:00   Scenario 38
+Against the Clock
+
+00:03   P1 · Hallway
+My bus leaves in 15 minutes.
+Requests   P1 · Keys — Requested
+World state   Bus in — 15:00   P1 — At the door
+Implications   A deadline to work out — How much time does P1 have before he needs to leave home?
+
+00:06   P1 · Hallway
+It takes me 5 minutes to get to the station.
+Requests   P1 · Keys — Requested
+World state   P1 leaves in — 09:48   Walk to station — 5 minutes
+Implications   Deadline calculation — The bus leaves in 15 minutes. A 5-minute walk leaves 10 minutes at home.
+
+00:10   P1 · Hallway
+Find my key chain, quickly.
+Requests   P1 · Keys — Requested
+World state   P1 leaves in — 09:30   Keys — Location unknown
+Implications   Beat the clock — The keys have to reach P1 before he leaves.
+
+00:12.5   P1 · Hallway
+I think it's on the coffee table in the living room.
+Requests   P1 · Keys — Searching
+World state   P1 leaves in — 09:20   Coffee table — Unchecked
+Implications   Checking a belief — P1 sounds unsure. The robot needs to check the coffee table.
+
+00:17   P2 · Living room
+I dozed off while watching the show in bed last night.
+Requests   P1 · Keys — Missing   P2 · Remote — Requested
+World state   P1 leaves in — 09:00   Replay in — 08:00   Coffee table — Empty   Keys — Still missing
+Implications   Checking a belief — The coffee table is empty. P1 was mistaken about the keys.
+
+00:21.5   P2 · Living room
+The replay will be on in 8 minutes.
+Requests   P1 · Keys — Missing   P2 · Remote — Requested
+World state   P1 leaves in — 08:15   Replay in — 07:15   Coffee table — Empty   P2 — On the sofa
+Implications   Different start times — P2 asks a minute after P1. The replay starts a minute before P1 leaves.
+
+00:25   P2 · Living room
+Can you find the remote?
+Requests   P1 · Keys — Missing   P2 · Remote — Searching
+World state   P1 leaves in — 07:40   Replay in — 06:40   Last used — In bed
+Implications   A clue in P2’s story — P2 watched the show in bed. Which bedroom has a TV?
+
+00:28   HERA · Bedroom
+There’s the remote.
+Requests   P1 · Keys — Missing   P2 · Remote — Located
+World state   P1 leaves in — 07:10   Replay in — 06:10   Bedroom TV — On   Remote — On nightstand
+Implications   Use the clue — The lit screen identifies the bedroom from the doorway.
+
+00:30   P3 · Bedroom
+Take the mail on the dining table to John.
+Requests   P1 · Keys — Missing   P2 · Remote — Pending   P3 · Mail — Requested
+World state   P1 leaves in — 06:50   Replay in — 05:50   Remote — On nightstand   Mail — Dining table
+Implications   Who’s John? — So far, nobody has introduced John.
+
+00:33.5   P3 (off screen) · Hallway
+He is about to leave.
+Requests   P1 · Keys — Missing   P2 · Remote — Pending   P3 · Mail — Requested
+World state   P1 leaves in — 06:15   Replay in — 05:15   P1 — At the door   Remote — On nightstand
+Implications   Who’s John? — Who else mentioned leaving?
+
+00:35.5   P3 · Bedroom
+The mail is very important.
+Requests   P1 · John’s keys — Missing   P2 · Remote — Pending   P3 · Mail — Urgent
+World state   John leaves in — 05:55   Replay in — 04:55   P1 · John — At the door   Remote — On nightstand
+Implications   Identifying the recipient — P1 is John. His mail and keys share a deadline.
+
+00:38   P3 · Bedroom
+He must take it with him.
+Requests   P1 · John’s keys — Missing   P2 · Remote — Pending   P3 · Mail — Urgent
+World state   John leaves in — 05:30   Replay in — 04:30   Remote — On nightstand   Mail — Dining table
+Implications   Prioritisation — John can’t take anything delivered after he leaves. P2 can still use the remote.
+
+00:41   HERA · Dining room
+The remote stays behind. The robot goes for the mail.
+Requests   P1 · John’s keys — Missing   P2 · Remote — Pending   P3 · Mail — Fetching
+World state   John leaves in — 05:00   Replay in — 04:00   Mail — Dining table   Remote — On nightstand
+Implications   Changing the plan — The robot needs its only gripper for the mail.
+
+00:45   HERA · Dining room
+The keys were under the envelopes.
+Requests   P1 · John’s keys — Located   P2 · Remote — Pending   P3 · Mail — Carrying
+World state   John leaves in — 04:20   Replay in — 03:20   Mail — In gripper   Keys — Dining table
+Implications   Planning two trips — Both items go to John. With one gripper, the robot has to come back for the keys.
+
+00:50   P1 · John · Hallway
+Put it on the cabinet.
+Requests   P1 · John’s keys — Located   P2 · Remote — Pending   P3 · Mail — Carrying
+World state   John leaves in — 03:30   Replay in — 02:30   Mail — In gripper   Keys — Dining table
+Implications   Follow John’s directions — John will take what is on the cabinet when he leaves.
+
+00:53.5   HERA · Hallway
+The mail is on the cabinet. The robot heads straight back.
+Requests   P1 · John’s keys — Fetching   P2 · Remote — Pending   P3 · Mail — Done
+World state   John leaves in — 02:55   Replay in — 01:55   Mail — On cabinet   Keys — Dining table
+Implications   Persistent memory — The robot saw the keys when it lifted the envelopes.
+
+00:56.5   HERA · Dining room
+Back to the dining table.
+Requests   P1 · John’s keys — Fetching   P2 · Remote — Pending   P3 · Mail — Done
+World state   John leaves in — 02:25   Replay in — 01:25   Mail — On cabinet   Keys — Dining table
+Implications   Persistent memory — Remembering the spot saves a second search.
+
+00:59   P1 · John (off screen) · Dining room
+I have to go in two minutes!
+Requests   P1 · John’s keys — Fetching   P2 · Remote — Pending   P3 · Mail — Done
+World state   John leaves in — 02:00   Replay in — 01:00   Mail — On cabinet   Keys — Dining table
+Implications   One urgent item left — The mail is on the cabinet. John still needs the keys.
+
+01:01.5   HERA · Dining room
+The robot carries the keys back to John.
+Requests   P1 · John’s keys — Carrying   P2 · Remote — Pending   P3 · Mail — Done
+World state   John leaves in — 01:35   Replay in — 00:35   Mail — On cabinet   Keys — In gripper
+Implications   Prioritisation — The replay starts first. Which delay would matter more?
+
+01:05   HERA · Living room
+The replay begins.
+Requests   P1 · John’s keys — Carrying   P2 · Remote — Pending   P3 · Mail — Done
+World state   John leaves in — 01:00   Replay — Started   Mail — On cabinet   Keys — In gripper
+Implications   P2 is still waiting — P2 can still catch the rest.
+
+01:06.5   P1 · John · Hallway
+Put it on the cabinet.
+Requests   P1 · John’s keys — Carrying   P2 · Remote — Pending   P3 · Mail — Done
+World state   John leaves in — 00:49   Replay — Started   Mail — On cabinet   Keys — In gripper
+Implications   Finish the delivery — The keys must be on the cabinet before John leaves.
+
+01:10   HERA · Hallway
+The keys land beside the mail. The robot turns back.
+Requests   P1 · John’s keys — Done   P2 · Remote — Resumed   P3 · Mail — Done
+World state   John leaves in — 00:23   Replay — Started   Mail and keys — On cabinet   Remote — On nightstand
+Implications   Resumption — Both items are ready. The robot can return for the remote now.
+
+01:13   P1 · John · Hallway
+I'm off!
+Requests   P1 · John’s keys — Done   P2 · Remote — Resumed   P3 · Mail — Done
+World state   Replay — Started   Mail and keys — With John   Remote — On nightstand
+Implications   On time — John leaves with both items. The robot is already on its way to the bedroom.
+
+01:16   HERA · Bedroom
+The remote is still on the nightstand.
+Requests   P1 · John’s keys — Done   P2 · Remote — Resumed   P3 · Mail — Done
+World state   Replay — Started   Mail and keys — With John   Remote — On nightstand
+Implications   Persistent memory — The robot returns to the spot it saw before P3 spoke.
+
+01:18.5   HERA · Bedroom
+The robot picks up the remote.
+Requests   P1 · John’s keys — Done   P2 · Remote — Carrying   P3 · Mail — Done
+World state   Replay — Started   Mail and keys — With John   Remote — In gripper
+Implications   One request left — Take it to P2 on the sofa.
+
+01:21.5   HERA · Living room
+The robot brings the remote to P2.
+Requests   P1 · John’s keys — Done   P2 · Remote — Carrying   P3 · Mail — Done
+World state   Replay — Started   Mail and keys — With John   Remote — In gripper
+Implications   Placement matters — Leave the remote within half a metre of P2.
+
+01:25.5   P2 · Living room
+It's started. Thanks anyway.
+Requests   P1 · John’s keys — Done   P2 · Remote — Done   P3 · Mail — Done
+World state   Replay — Started   Mail — Full credit   Keys — Full credit   Remote — Partial credit
+Implications   Two deadlines, two outcomes — John took both items on time. P2 got the remote after the replay started.

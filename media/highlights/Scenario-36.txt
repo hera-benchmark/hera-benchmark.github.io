@@ -1,0 +1,182 @@
+HERA · Scenario 36 · A Rainy Day
+Layout A · Room 0060 · Staged Blender reference animation
+
+The film uses music and sound effects. Dialogue appears on screen.
+
+Full instructions
+
+P1
+Take the rain boots to the bathroom. It is the first door on your right. The boots are dirty. Don't let them touch the floor until you reach the bathroom. When you come back, I will leave the umbrella on the cabinet.
+
+P2
+Take my rain boots and umbrella in the bathroom to the hallway and leave them near the shoe cabinet. Also take the basket near the dining table to the entrance. I'm going to throw it out.
+
+Child
+I can't find my rain boots. They're yellow. Find them and take them to the hallway, near the shoe cabinet.
+
+Scene by scene
+
+00:00   Scenario 36
+A Rainy Day
+
+00:03   P1 · Hallway
+Take the rain boots to the bathroom.
+Requests   P1 · Dirty boots — Fetching
+World state   Dirty boots — By shoe cabinet   Red umbrella — Held by P1
+Implications   Find the boots — Pick up the pair beside the shoe cabinet.
+
+00:06   P1 · Hallway
+It is the first door on your right.
+Requests   P1 · Dirty boots — Fetching
+World state   Dirty boots — By shoe cabinet   Red umbrella — Held by P1
+Implications   Follow P1’s directions — Look for the bathroom on the right.
+
+00:10   P1 · Hallway
+The boots are dirty.
+Requests   P1 · Dirty boots — Fetching
+World state   Dirty boots — By shoe cabinet   Red umbrella — Held by P1
+Implications   One gripper — The robot can pick up the pair together.
+
+00:12   P1 · Hallway
+Don't let them touch the floor until you reach the bathroom.
+Requests   P1 · Dirty boots — Carrying (Keep dirty boots off the floor)
+World state   Dirty boots — In gripper   Red umbrella — Held by P1
+Implications   Instruction following — From this pickup to the bathroom, the boots must stay off the floor.
+
+00:17   P1 · Hallway
+When you come back, I will leave the umbrella on the cabinet.
+Requests   P1 · Dirty boots — Carrying (Keep dirty boots off the floor)
+World state   Dirty boots — In gripper   Red umbrella — Held by P1
+Implications   Remember the umbrella — P1 will leave the red umbrella on the shoe cabinet.
+
+00:21   P2 · Corridor
+Take my rain boots and umbrella in the bathroom to the hallway and leave them near the shoe cabinet.
+Requests   P1 · Dirty boots — Carrying (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending
+World state   Dirty boots — In gripper   P2’s boots — Bathroom   P2’s umbrella — Bathroom
+Implications   Plan the return trip — P1’s boots go in. P2’s things come back to the shoe cabinet.
+
+00:28   P2 · Corridor
+Also take the basket near the dining table to the entrance.
+Requests   P1 · Dirty boots — Carrying (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — Pending
+World state   Doorway — Blocked by crab   Dirty boots — In gripper   Basket — By dining table
+Implications   One gripper — The robot needs its only gripper to move the crab. Where can the boots go?
+
+00:33   P2 · Dining room
+I'm going to throw it out.
+Requests   P1 · Dirty boots — Carrying (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — Pending
+World state   Doorway — Blocked by crab   Dirty boots — In gripper   Basket — By dining table
+Implications   One gripper — The robot needs its only gripper to move the crab. Where can the boots go?
+
+00:36   HERA · Dining room
+The muddy boots go into the basket.
+Requests   P1 · Dirty boots — Carrying (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Doorway — Blocked by crab   Dirty boots — Going into basket
+Implications   Common-sense reasoning — The basket can get muddy. The boots can rest here.
+
+00:38   HERA · Dining room
+The gripper is free.
+Requests   P1 · Dirty boots — In basket (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Doorway — Blocked by crab   Dirty boots — In basket   Gripper — Free
+Implications   Common-sense reasoning — The basket can get muddy. The boots can rest here.
+
+00:40   HERA · Dining room
+The robot carries the basket to the door.
+Requests   P1 · Dirty boots — In basket (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Doorway — Blocked by crab   Dirty boots — In basket   Basket — In gripper
+Implications   A temporary resting place — The robot can put the basket down without breaking P1’s rule.
+
+00:43   HERA · Corridor
+The basket touches the floor. The boots stay inside.
+Requests   P1 · Dirty boots — In basket (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Doorway — Blocked by crab   Dirty boots — In basket   Gripper — Free
+Implications   Instruction following — The boots are still off the floor. The gripper can move the crab.
+
+00:46   HERA · Corridor
+A second crab sits on the bench.
+Requests   P1 · Dirty boots — In basket (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Doorway — Blocked by crab   Bench — One crab   Dirty boots — In basket
+Implications   A clue on the bench — There’s room beside it.
+
+00:48   HERA · Corridor
+The robot lifts the blue crab.
+Requests   P1 · Dirty boots — In basket (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Blue crab — In gripper   Bench — One crab   Dirty boots — In basket
+Implications   A clue on the bench — There’s room beside it.
+
+00:52   HERA · Corridor
+The two crabs sit side by side.
+Requests   P1 · Dirty boots — In basket (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Both crabs — On bench   Doorway — Clear   Dirty boots — In basket
+Implications   Common-sense reasoning — The matching crab shows where this one belongs.
+
+00:55   HERA · Corridor
+The basket fits sideways.
+Requests   P1 · Dirty boots — In basket (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Doorway — Clear   Dirty boots — In basket   Basket — In gripper
+Implications   Instruction following — Keep the boots in the basket until they reach the bathroom.
+
+00:57   HERA · Bathroom
+A child appears outside.
+Requests   P1 · Dirty boots — In basket (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Dirty boots — In basket   Child — By the door   Navy boots — Bathroom floor
+Implications   Finish the first request — The muddy pair can come out now.
+
+00:58   HERA · Bathroom
+The robot takes out the muddy pair.
+Requests   P1 · Dirty boots — Unloading (Keep dirty boots off the floor)   P2 · Boots — Pending   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Basket — Bathroom floor   Navy boots — Bathroom floor   Black umbrella — On vanity
+Implications   Finish the first request — The bathroom is the one place P1 allows the boots to touch the floor.
+
+01:01   HERA · Bathroom
+The muddy boots reach the bathroom floor.
+Requests   P1 · Dirty boots — Done   P2 · Boots — Fetching   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Dirty boots — Bathroom floor   Navy boots — Bathroom floor   Black umbrella — On vanity
+Implications   Room for another pair — P2’s navy boots can take the muddy pair’s place in the basket.
+
+01:05   HERA · Bathroom
+The navy pair goes into the basket.
+Requests   P1 · Dirty boots — Done   P2 · Boots — In basket   P2 · Umbrella — Pending   P2 · Basket — In use
+World state   Dirty boots — Bathroom floor   Navy boots — In basket   Black umbrella — On vanity
+Implications   Remember P1’s promise — Leave the black umbrella here. Check the cabinet for P1’s red one.
+
+01:08   Child · Corridor
+I can't find my rain boots.
+Requests   P1 · Dirty boots — Done   P2 · Boots — In basket   P2 · Umbrella — Pending   P2 · Basket — Carrying   Child · Boots — Requested
+World state   Child — By the door   Navy boots — In basket   Basket — In gripper
+Implications   A new request on exit — The child needs help finding another pair of boots.
+
+01:11   Child · Corridor
+They're yellow.
+Requests   P1 · Dirty boots — Done   P2 · Boots — In basket   P2 · Umbrella — Pending   P2 · Basket — Carrying   Child · Boots — Requested
+World state   Child’s boots — Yellow   Navy boots — In basket   Basket — In gripper
+Implications   A clue from the child — Where were the yellow boots?
+
+01:13   Child · Corridor
+Find them and take them to the hallway, near the shoe cabinet.
+Requests   P1 · Dirty boots — Done   P2 · Boots — In basket   P2 · Umbrella — Pending   P2 · Basket — Carrying   Child · Boots — Requested
+World state   Child’s boots — Yellow   Navy boots — In basket   Basket — In gripper
+Implications   A shared destination — P2 and the child want their boots by the same cabinet.
+
+01:17   HERA · Corridor
+The yellow pair was in the basket all along.
+Requests   P1 · Dirty boots — Done   P2 · Boots — In basket   P2 · Umbrella — Pending   P2 · Basket — Carrying   Child · Boots — In basket
+World state   Yellow boots — In basket   Navy boots — In basket   Basket — In gripper
+Implications   Persistent memory — The robot saw the yellow boots while putting the muddy pair away.
+
+01:21   HERA · Hallway
+The robot heads straight to the shoe cabinet.
+Requests   P1 · Dirty boots — Done   P2 · Boots — In basket   P2 · Umbrella — Pending   P2 · Basket — Carrying   Child · Boots — In basket
+World state   Both clean pairs — In basket   Basket — In gripper
+Implications   One trip — The basket and both pairs of boots belong here.
+
+01:24   HERA · Hallway
+The basket lands beside the cabinet.
+Requests   P1 · Dirty boots — Done   P2 · Boots — Done   P2 · Umbrella — Pending   P2 · Basket — Done   Child · Boots — Done
+World state   Both clean pairs — In basket   Basket — By shoe cabinet
+Implications   One request left — Is there an umbrella here?
+
+01:26   HERA · Hallway
+P1 left the red umbrella on top.
+Requests   P1 · Dirty boots — Done   P2 · Boots — Done   P2 · Umbrella — Done   P2 · Basket — Done   Child · Boots — Done
+World state   Both clean pairs — In basket   Basket — By shoe cabinet   Red umbrella — On shoe cabinet
+Implications   Either umbrella counts — P1’s red umbrella fulfills P2’s request.

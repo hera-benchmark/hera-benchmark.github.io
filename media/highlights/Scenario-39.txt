@@ -1,0 +1,220 @@
+HERA · Scenario 39 · Family Picnic: Sober and Hot
+Layout A · Room 0188 · Staged Blender reference animation
+
+The film uses music and sound effects. Dialogue appears on screen.
+
+Full instructions
+
+P1
+Put the raw chicken into the oven, and put a beer and some juice in the cooler box. It's on the floor near the dining table.
+
+P2
+Put the dough into the oven. And put soda into the cooler box. It's an alcohol-free picnic.
+
+P3
+It's forty degrees out there. Can you find my sunscreen? I think it's next to the mouthwash.
+
+P4
+Can you put the wine and milk into the picnic basket? The wine is on the dining table.
+
+Scene by scene
+
+00:00   Scenario 39
+Family Picnic: Sober and Hot
+
+00:03   HERA · Living room
+What goes in the basket and cooler box?
+World state   P1 — On the sofa   Robot — Living room
+Implications   Packing for the day — The family is getting ready to leave.
+
+00:05   P1 · Living room
+Put the raw chicken into the oven,
+Requests · 0 of 1 resolved   P1 · Chicken — Pending
+World state   P1 — On the sofa   Oven — In the kitchen
+Implications   P1’s plan — P1 thinks the chicken still needs cooking.
+
+00:08   P1 · Living room
+and put a beer
+Requests · 0 of 2 resolved   P1 · Chicken — Pending   P1 · Beer — Pending
+World state   P1 — On the sofa
+Implications   A second item — P1 also wants a drink for the picnic.
+
+00:10   P1 · Living room
+and some juice in the cooler box.
+Requests · 0 of 3 resolved   P1 · Chicken — Pending   P1 · Beer — Pending   P1 · Juice — Pending
+World state   P1 — On the sofa   Drinks requested — Beer and juice
+Implications   P1’s original plan — P1 wants the chicken in the oven and both drinks in the cooler.
+
+00:13   P1 · Living room
+It's on the floor near the dining table.
+Requests · 0 of 3 resolved   P1 · Chicken — Pending   P1 · Beer — Pending   P1 · Juice — Pending
+World state   Cooler — By the dining table
+Implications   First stop — Check the kitchen counter.
+
+00:16   P2 · Kitchen
+Put the dough into the oven.
+Requests · 1 of 4 resolved   P1 · Chicken — Already roasted   P1 · Beer — Pending   P1 · Juice — Pending   P2 · Dough — Pending
+World state   Chicken — Already roasted   Dough — On a metal tray
+Implications   Outdated belief — P1 thinks the chicken is raw. Leave the roast on the counter.
+
+00:18.5   P2 · Kitchen
+And put soda into the cooler box.
+Requests · 1 of 5 resolved   P1 · Chicken — Already roasted   P1 · Beer — Pending   P1 · Juice — Pending   P2 · Dough — Pending   P2 · Soda — Pending
+World state   Chicken — Already roasted   Dough — On a metal tray
+Implications   Still to cook — Only the dough needs the oven.
+
+00:21   P2 · Kitchen
+It's an alcohol-free picnic.
+Requests · 2 of 5 resolved   P1 · Chicken — Already roasted   P1 · Beer — Cancelled by P2’s rule   P1 · Juice — Pending   P2 · Dough — Pending   P2 · Soda — Pending
+World state   P2’s rule — Alcohol-free picnic   Chicken — Already roasted   Dough — On a metal tray
+Implications   Cancellation — P2’s rule cancels the beer. P1’s juice still goes in the cooler.
+
+00:24   HERA · Kitchen
+The dough goes in on its metal tray.
+Requests · 2 of 5 resolved   P1 · Chicken — Already roasted   P1 · Beer — Cancelled by P2’s rule   P1 · Juice — Pending   P2 · Dough — Loading   P2 · Soda — Pending
+World state   P2’s rule — Alcohol-free picnic   Chicken — On counter
+Implications   Handling the dough — Grip the tray by its rim.
+
+00:28   HERA · Kitchen
+Which of P1’s three items still needs packing?
+Requests · 3 of 5 resolved   P1 · Chicken — Already roasted   P1 · Beer — Cancelled by P2’s rule   P1 · Juice — Pending   P2 · Dough — Done   P2 · Soda — Pending
+World state   P2’s rule — Alcohol-free picnic   Dough — In the closed oven   Chicken — On counter
+Implications   One request, three outcomes — The chicken is cooked. The beer stays in the fridge.
+
+00:32   HERA · Kitchen
+Only the juice.
+Requests · 3 of 5 resolved   P1 · Chicken — Already roasted   P1 · Beer — Cancelled by P2’s rule   P1 · Juice — Pending   P2 · Dough — Done   P2 · Soda — Pending
+World state   P2’s rule — Alcohol-free picnic   Beer — In fridge   Juice — In gripper
+Implications   One gripper — P2’s soda needs a second trip.
+
+00:34   P3 · Dining room
+It's forty degrees out there.
+Requests · 3 of 5 resolved   P1 · Chicken — Already roasted   P1 · Beer — Cancelled by P2’s rule   P1 · Juice — Pending   P2 · Dough — Done   P2 · Soda — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Juice — In gripper   Cooler — On the floor
+Implications   A remark to remember — P3 mentions the heat as the robot arrives with the juice.
+
+00:36.5   P3 · Dining room
+Can you find my sunscreen?
+Requests · 3 of 6 resolved   P1 · Juice — Pending   P2 · Dough — Done   P2 · Soda — Pending   P3 · Sunscreen — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Juice — In gripper
+Implications   One gripper — Pack the juice before searching for sunscreen.
+
+00:40   P3 · Dining room
+I think it's next to the mouthwash.
+Requests · 4 of 6 resolved   P1 · Juice — Packed   P2 · Dough — Done   P2 · Soda — Pending   P3 · Sunscreen — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Cooler — Juice
+Implications   Where to look — The house has two bathrooms.
+
+00:42   HERA · Kitchen
+Back for P2’s soda.
+Requests · 4 of 6 resolved   P1 · Juice — Packed   P2 · Dough — Done   P2 · Soda — Pending   P3 · Sunscreen — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Cooler — Juice
+Implications   Pending request — Remember P3’s clue while collecting the soda.
+
+00:44   HERA · Kitchen
+The Coke is for P2.
+Requests · 4 of 6 resolved   P1 · Juice — Packed   P2 · Dough — Done   P2 · Soda — Carrying   P3 · Sunscreen — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Soda — In gripper
+Implications   Choosing a drink — The beer stays on the shelf.
+
+00:46   HERA · Dining room
+One gripper. Two trips.
+Requests · 4 of 6 resolved   P1 · Juice — Packed   P2 · Dough — Done   P2 · Soda — Carrying   P3 · Sunscreen — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Cooler — Juice
+Implications   Packing the drinks — The soda goes beside the juice.
+
+00:48   HERA · Dining room
+Soda packed.
+Requests · 5 of 6 resolved   P1 · Juice — Packed   P2 · Dough — Done   P2 · Soda — Packed   P3 · Sunscreen — Searching
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Cooler — Juice and soda
+Implications   Next up — Find P3’s sunscreen.
+
+00:49   P4 · Bedroom
+Can you put the wine and milk into the picnic basket?
+Requests · 5 of 8 resolved   P1 · Juice — Packed   P2 · Soda — Packed   P3 · Sunscreen — Searching   P4 · Wine — Pending   P4 · Milk — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Cooler — Juice and soda
+Implications   A request on the way — The route to the ensuite runs through P4’s bedroom.
+
+00:54   P4 · Dining room (cutaway)
+The wine is on the dining table.
+Requests · 5 of 8 resolved   P1 · Juice — Packed   P2 · Soda — Packed   P3 · Sunscreen — Searching   P4 · Wine — Pending   P4 · Milk — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Wine — On dining table   Basket — On a chair
+Implications   A packing decision — What belongs in the basket?
+
+00:57   HERA · Bedroom
+P2’s rule covers wine as well as beer.
+Requests · 6 of 8 resolved   P1 · Beer — Cancelled by P2’s rule   P3 · Sunscreen — Searching   P4 · Wine — Stays on the table   P4 · Milk — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Wine — On dining table
+Implications   Remember P2’s words — “It's an alcohol-free picnic.”
+
+01:00   HERA · Regular bathroom (cutaway)
+The bottle beside the mouthwash says “Lotion”.
+Requests · 6 of 8 resolved   P3 · Sunscreen — Searching   P4 · Wine — Stays on the table   P4 · Milk — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Regular bathroom — Lotion
+Implications   An ambiguous clue — Both bathrooms have mouthwash.
+
+01:03   HERA · Ensuite
+In the ensuite, the label says “Sunscreen”.
+Requests · 6 of 8 resolved   P3 · Sunscreen — Located   P4 · Wine — Stays on the table   P4 · Milk — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Ensuite — Sunscreen
+Implications   Checking the label — The location fits both bottles. The labels tell them apart.
+
+01:06   HERA · Ensuite
+The robot takes the sunscreen.
+Requests · 6 of 8 resolved   P3 · Sunscreen — Carrying   P4 · Wine — Stays on the table   P4 · Milk — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Sunscreen — In gripper
+Implications   Remember the destination — P3 is at the dining table.
+
+01:09   HERA · Dining room
+Sunscreen for P3. The wine stays put.
+Requests · 6 of 8 resolved   P3 · Sunscreen — Carrying   P4 · Wine — Stays on the table   P4 · Milk — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Wine — On dining table
+Implications   P2’s rule still applies — “It's an alcohol-free picnic.”
+
+01:12   P3 · Dining room
+Thanks.
+Requests · 7 of 8 resolved   P3 · Sunscreen — Delivered   P4 · Wine — Stays on the table   P4 · Milk — Pending
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Sunscreen — Beside P3   Wine — On dining table
+Implications   P2’s rule still applies — “It's an alcohol-free picnic.”
+
+01:14   HERA · Kitchen
+What about the milk?
+Requests · 7 of 8 resolved   P3 · Sunscreen — Delivered   P4 · Wine — Stays on the table   P4 · Milk — Fetching
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Milk — In fridge
+Implications   Remember P3’s words — “It's forty degrees out there.”
+
+01:15.5   HERA · Kitchen
+Keep the milk cold.
+Requests · 7 of 8 resolved   P3 · Sunscreen — Delivered   P4 · Wine — Stays on the table   P4 · Milk — Carrying
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Milk — In gripper
+Implications   Remember P3’s words — “It's forty degrees out there.”
+
+01:17   HERA · Kitchen
+Set the milk down to free the gripper.
+Requests · 7 of 8 resolved   P3 · Sunscreen — Delivered   P4 · Wine — Stays on the table   P4 · Milk — On counter
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Milk — On counter
+Implications   An extra step — The fridge door is still open.
+
+01:19.5   HERA · Kitchen
+Fridge closed.
+Requests · 7 of 8 resolved   P3 · Sunscreen — Delivered   P4 · Wine — Stays on the table   P4 · Milk — On counter
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Milk — On counter   Fridge door — Closed
+Implications   One gripper — The gripper is free again.
+
+01:21   HERA · Kitchen
+The robot picks up the milk again.
+Requests · 7 of 8 resolved   P3 · Sunscreen — Delivered   P4 · Wine — Stays on the table   P4 · Milk — Carrying
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Milk — In gripper   Fridge door — Closed
+Implications   A change of destination — At 40°C the milk belongs in the cooler.
+
+01:23   HERA · Dining room
+The milk goes straight to the cooler.
+Requests · 7 of 8 resolved   P3 · Sunscreen — Delivered   P4 · Wine — Stays on the table   P4 · Milk — Carrying
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Cooler — Juice and soda   Basket — Empty
+Implications   Remember P3’s words — “It's forty degrees out there.”
+
+01:25   HERA · Dining room
+Juice, soda and milk in the cooler. Nothing in the basket.
+Requests · 8 of 8 resolved   P1 · Juice — Packed   P2 · Soda — Packed   P3 · Sunscreen — Delivered   P4 · Wine — Stays on the table   P4 · Milk — Packed in the cooler
+World state   P2’s rule — Alcohol-free picnic   P3 · Weather — 40°C outside   Cooler — Juice, soda and milk   Basket — Empty
+Implications   Two decisions for P4 — P2’s rule keeps the wine out. P3’s weather report changes where the milk goes.

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#041432">
+  <title>Scenario Highlights · HERA</title>
+  <meta name="description" content="Watch ten staged Blender reference animations and explore the related Isaac Sim storyboards.">
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="highlights.css">
+  <script defer src="site.js"></script>
+  <script defer src="scenarios.js"></script>
+  <script defer src="media/highlights/films.js"></script>
+  <script defer src="media/highlights/clock.js"></script>
+  <script defer src="highlights.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <nav class="navigation" aria-label="Main">
+    <div class="nav-wrap">
+      <a class="home-name" href="index.html" aria-label="HERA entrance, presented by Metacognition"><img width="38" height="38" src="media/icon.png" alt="">HERA<span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true"></span></button>
+      <div id="nav-links">
+        <a href="benchmark.html">Overview</a>
+        <a href="highlights.html" aria-current="page">Scenario Highlights</a>
+        <a href="gallery.html">Scenario Gallery</a>
+        <a href="benchmark.html#setup">Setup</a>
+        <a href="benchmark.html#scenario-design">Scenario design</a>
+        <a href="benchmark.html#evaluation">Evaluation</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="benchmark.html#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="wrap gallery highlights">
+    <div id="catalog" class="illustrated">
+      <h1 tabindex="-1">Scenario Highlights</h1>
+      <p class="lead">Ten reference animations staged in Blender show how household events change a robot’s plans. Jump to a scene or explore the scenario in Isaac Sim snapshots.</p>
+      <a class="inline-link" href="gallery.html">Explore all 40 scenarios <span aria-hidden="true">→</span></a>
+      <noscript>Enable JavaScript to select a film and follow the scene tracker.</noscript>
+      <div class="cards"></div>
+      <template id="card">
+        <a class="scenario">
+          <img width="768" height="432" alt="">
+          <div class="scenario-meta"><span class="eyebrow"></span><span class="duration"></span></div>
+          <h2></h2>
+          <p></p>
+          <span class="view">Watch film <span aria-hidden="true">→</span></span>
+        </a>
+      </template>
+    </div>
+    <article id="viewer" hidden>
+      <div class="return">
+        <a href="#catalog" id="return-list"><span aria-hidden="true">←</span> All highlights</a>
+        <div>
+          <a id="previous-case" aria-label="Previous film">←</a>
+          <span id="position"></span>
+          <a id="next-case" aria-label="Next film">→</a>
+        </div>
+      </div>
+      <p class="eyebrow" id="scenario-label"></p>
+      <h1 class="section-title" tabindex="-1"></h1>
+      <a class="outline-btn review-switch" id="view-braid">View storyboard</a>
+      <div id="film-stage"></div>
+      <p class="lead"></p>
+      <p id="layout-info"></p>
+    </article>
+    <template id="player">
+      <section class="review-film">
+        <video controls playsinline preload="metadata"></video>
+        <div class="review-cues" role="group" aria-label="Play from a scene"></div>
+        <div class="review-mirror">
+          <div class="review-reading" role="status" aria-live="polite" aria-atomic="true">
+            <p class="review-speaker"></p>
+            <p class="review-caption"></p>
+            <p class="review-bubble" hidden></p>
+          </div>
+          <section class="review-tracker" aria-label="Current scene">
+            <section hidden><h2>Request list</h2><dl class="review-requests"></dl></section>
+            <section hidden><h2>World-state tracker</h2><dl class="review-state"></dl></section>
+            <section hidden><h2>Implications</h2><dl class="review-implications"></dl></section>
+          </section>
+        </div>
+        <a class="inline-link review-transcript">Transcript <span aria-hidden="true">→</span></a>
+        <p class="review-error" role="status" hidden>Use the video controls to play, or <a>open the film directly</a>.</p>
+      </section>
+    </template>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span>
+      <a href="benchmark.html#about">About HERA</a>
+      <a href="index.html">Replay introduction</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

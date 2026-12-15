@@ -1,0 +1,13 @@
+/* The two staggered strokes and square match the supplied 2116 × 440 lockup.
+   The original wordmark is kept as an image alongside the animated symbol. */
+.mc-brand {
+  position:relative; display:inline-block; width:var(--mc-width,186px);
+  flex:none; aspect-ratio:2116/440; vertical-align:middle; line-height:1;
+}
+.mc-mark {position:absolute; left:0; top:0; height:100%; width:16.07%; color:#ffb05e}
+.mc-mark i {position:absolute; display:block; background:currentColor; border-radius:3%}
+.mc-mark .mc-left, .mc-mark .mc-right {width:15.7%; height:81%; border-radius:6%/1%}
+.mc-left {top:0; left:0}
+.mc-right {bottom:0; right:0}
+.mc-square {left:39.3%; top:33.5%; width:21.5%; aspect-ratio:1}
+.mc-brand .mc-word {position:absolute; display:block; width:79.5%; height:auto; top:50%; left:20.5%; transform:translateY(-48%)}

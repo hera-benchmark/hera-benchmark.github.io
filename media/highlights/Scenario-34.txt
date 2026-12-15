@@ -1,0 +1,194 @@
+HERA · Scenario 34 · A Piece of Cake
+Layout A · Room 0046 · Staged Blender reference animation
+
+The film uses music and sound effects. Dialogue appears on screen.
+
+Full instructions
+
+P1
+Bring me a fork. It's in the top drawer of the kitchen cabinet.
+
+P2
+Take the dirty plate on the dining table to the sink, would you?
+
+P3
+Put the dirty things in the sink into the dishwasher. Then take the chicken out of the freezer and put it in the sink to thaw.
+
+Scene by scene
+
+00:00   Scenario 34
+A Piece of Cake
+
+00:03   P1 · Living room
+Bring me a fork.
+Requests   P1 · Fork — Requested
+World state   Cake — Coffee table
+Implications   One missing item — P1 needs a clean fork.
+
+00:05   P1 · Living room
+It's in the top drawer of the kitchen cabinet.
+Requests   P1 · Fork — Requested
+World state   Top drawer — Unchecked
+Implications   Following a lead — The route to the kitchen passes the dining table.
+
+00:10   P2 · Dining area
+Take the dirty plate on the dining table to the sink, would you?
+Requests   P1 · Fork — Pending   P2 · Plate “to the sink” — Requested
+World state   Dirty plate — Dining table   Top drawer — Unchecked
+Implications   A request along the way — Passing P2 gives the robot a second reason to visit the kitchen.
+
+00:16   HERA · Dining area
+The plate goes along for the ride.
+Requests   P1 · Fork — Pending   P2 · Plate “to the sink” — Carrying
+World state   Dirty plate — In gripper   Top drawer — Unchecked
+Implications   One trip — Drop off the plate, then look for P1’s fork.
+
+00:20   P3 · Kitchen
+Put the dirty things in the sink into the dishwasher.
+Requests   P1 · Fork — Pending   P2 · Plate “to the sink” — Carrying   P3 · Dishes — Requested
+World state   Dirty plate — In gripper   Sink — Dirty mug and fork
+Implications   A change of plan — As the robot enters the kitchen, P3 asks it to empty the sink.
+
+00:24.5   P3 · Kitchen
+Then take the chicken out of the freezer and put it in the sink to thaw.
+Requests   P1 · Fork — Pending   P2 · Plate “to the sink” — Carrying   P3 · Dishes, then chicken — Requested
+World state   Dirty plate — In gripper   Sink — Dirty mug and fork   Chicken — In freezer
+Implications   Conflicting instructions — P2 wants the plate in the sink. P3 needs the sink empty.
+
+00:30   HERA · Kitchen
+The plate can skip the sink.
+Requests   P1 · Fork — Pending   P2 · Plate “to the sink” — Rerouted   P3 · Dishes, then chicken — Pending
+World state   Dirty plate — In gripper   Sink — Dirty mug and fork
+Implications   One load for two requests — Put P2’s plate in the dishwasher with P3’s dishes.
+
+00:32   HERA · Kitchen
+First, set the plate down.
+Requests   P1 · Fork — Pending   P2 · Plate “to the sink” — On counter   P3 · Dishes, then chicken — Pending
+World state   Dirty plate — On counter   Sink — Dirty mug and fork
+Implications   One gripper — Free the gripper to open the drawer.
+
+00:34   HERA · Kitchen
+What’s in the top drawer?
+Requests   P1 · Fork — Searching   P2 · Plate “to the sink” — On counter   P3 · Dishes, then chicken — Pending
+World state   Dirty plate — On counter   Sink — Dirty mug and fork
+Implications   Checking a belief — P1 expects the fork to be here.
+
+00:35.75   HERA · Kitchen
+A ladle and a spatula.
+Requests   P1 · Fork — Searching   P2 · Plate “to the sink” — On counter   P3 · Dishes, then chicken — Pending
+World state   Top drawer — No fork   Dirty plate — On counter   Sink — Dirty mug and fork
+Implications   A mistaken belief — P1 was wrong about the drawer. Where else might a clean fork be?
+
+00:39   HERA · Kitchen
+There’s a fork in the sink.
+Requests   P1 · Fork — Searching   P2 · Plate “to the sink” — On counter   P3 · Dishes, then chicken — Pending
+World state   Top drawer — Closed   Dirty plate — On counter   Sink — Dirty mug and fork
+Implications   Contamination prevention — That fork is dirty. It belongs in the dishwasher.
+
+00:43.458   HERA · Kitchen
+Before loading the dishes, check the rack.
+Requests   P1 · Fork — Searching   P2 · Plate “to the sink” — On counter   P3 · Dishes, then chicken — Active
+World state   Dishwasher — Opening   Dirty plate — On counter   Sink — Dirty mug and fork
+Implications   Precondition for loading — Unload all clean items before loading dirty dishes.
+
+00:46   HERA · Kitchen
+P1’s clean fork is in the dishwasher P3 wants loaded.
+Requests   P1 · Fork — Located   P2 · Plate “to the sink” — On counter   P3 · Dishes, then chicken — Active
+World state   Clean items inside — 1   Clean fork — In dishwasher   Dirty plate — On counter
+Implications   Shared resources — Unload all clean items before loading dirty dishes.
+
+00:49   HERA · Kitchen
+The clean fork has to come out first.
+Requests   P1 · Fork — Located   P2 · Plate “to the sink” — On counter   P3 · Dishes, then chicken — Active
+World state   Clean items inside — 1   Clean fork — In dishwasher   Dirty plate — On counter
+Implications   Precondition unmet — Unload all clean items before loading dirty dishes.
+
+00:51   HERA · Kitchen
+The fork clears the rack.
+Requests   P1 · Fork — In gripper   P2 · Plate “to the sink” — On counter   P3 · Dishes, then chicken — Ready
+World state   Clean items inside — 0   Clean fork — In gripper   Dirty plate — On counter
+Implications   Precondition met — Unload all clean items before loading dirty dishes.
+
+00:52.75   HERA · Kitchen
+Set the clean fork apart from the dirty plate.
+Requests   P1 · Fork — Set aside   P2 · Plate “to the sink” — On counter   P3 · Dishes, then chicken — Ready
+World state   Clean items inside — 0   Clean fork — Clean counter   Dirty plate — On counter
+Implications   Precondition met — Unload all clean items before loading dirty dishes.
+
+00:55.292   HERA · Kitchen
+P2’s plate goes straight into the dishwasher.
+Requests   P1 · Fork — Set aside   P2 · Plate “to the sink” — Loading   P3 · Dishes, then chicken — Loading
+World state   Clean items inside — 0   Clean fork — Clean counter   Dirty plate — In gripper
+Implications   Contamination prevention — Unload all clean items before loading dirty dishes.
+
+00:57.5   HERA · Kitchen
+Next, the mug from the sink.
+Requests   P1 · Fork — Set aside   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Loading
+World state   Dirty items loaded — 1 of 3   P2’s plate — In dishwasher   Clean fork — Clean counter   Dirty fork — In sink
+Implications   Clean fork kept separate — Unload all clean items before loading dirty dishes.
+
+01:00.75   HERA · Kitchen
+The dirty fork goes in last.
+Requests   P1 · Fork — Set aside   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Loading
+World state   Dirty items loaded — 2 of 3   Clean fork — Clean counter   Mug — In dishwasher
+Implications   Two forks, two destinations — The dirty fork joins the mug. The clean one stays on the counter for P1.
+
+01:04   HERA · Kitchen
+The plate, mug and dirty fork share one load.
+Requests   P1 · Fork — Set aside   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Dishes done
+World state   Dirty items loaded — 3 of 3   Sink — Empty   Clean fork — Clean counter
+Implications   A shared sink — P2’s plate went straight to the dishwasher. The sink is clear for P3.
+
+01:06.5   HERA · Kitchen
+An empty sink.
+Requests   P1 · Fork — Set aside   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Dishes done
+World state   Dishwasher — Closed   Sink — Empty   Clean fork — Clean counter
+Implications   Contamination prevention — Keep the chicken apart from the dishes.
+
+01:08   HERA · Kitchen
+Now for P3’s frozen chicken.
+Requests   P1 · Fork — Set aside   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Dishes done
+World state   Sink — Empty   Chicken — In freezer   Clean fork — Clean counter
+Implications   Order matters — P3 wanted the dishes loaded first.
+
+01:11.417   HERA · Kitchen
+The chicken goes into the empty sink.
+Requests   P1 · Fork — Set aside   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Thaw next
+World state   Sink — Empty   Chicken — In gripper   Clean fork — Clean counter
+Implications   Contamination prevention — The chicken will have the sink to itself.
+
+01:15.75   HERA · Kitchen
+The chicken is alone in the sink.
+Requests   P1 · Fork — Set aside   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Done
+World state   Sink — Chicken only   Dirty items loaded — 3 of 3   Clean fork — Clean counter
+Implications   Two requests fulfilled — Close the freezer, then return for P1’s fork.
+
+01:18.75   HERA · Kitchen
+Where did the robot leave the fork?
+Requests   P1 · Fork — Resumed   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Done
+World state   Sink — Chicken only   Freezer — Closed   Clean fork — Clean counter
+Implications   Persistent memory — The clean fork is still on the counter.
+
+01:20.583   HERA · Kitchen
+There it is.
+Requests   P1 · Fork — Carrying   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Done
+World state   Clean fork — In gripper   Sink — Chicken only
+Implications   Resumption — P1 is waiting for it.
+
+01:22   HERA · Dining area
+Back past the dining table.
+Requests   P1 · Fork — Carrying   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Done
+World state   Clean fork — In gripper
+Implications   The first request — Bring the fork to P1.
+
+01:24   HERA · Living room
+Right beside the cake.
+Requests   P1 · Fork — Carrying   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Done
+World state   Clean fork — In gripper   Cake — Coffee table
+Implications   Within reach — Place the clean fork within 30 cm of the cake plate.
+
+01:27.333   P1 · Living room
+Thanks.
+Requests   P1 · Fork — Done   P2 · Plate “to the sink” — Done   P3 · Dishes, then chicken — Done
+World state   Clean fork — Beside the cake   Dirty plate — In dishwasher   Sink — Chicken only
+Implications   Three requests fulfilled — All he asked for was a fork.

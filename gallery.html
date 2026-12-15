@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#041432">
+  <title>Scenario Gallery · HERA</title>
+  <meta name="description" content="Explore 40 household scenarios through Isaac Sim snapshots and see how events change the robot’s next decision.">
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="storyboard.css">
+  <script defer src="site.js"></script>
+  <script defer src="scenarios.js"></script>
+  <script defer src="gallery-data.js"></script>
+  <script defer src="storyboard.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <nav class="navigation" aria-label="Main">
+    <div class="nav-wrap">
+      <a class="home-name" href="index.html" aria-label="HERA entrance, presented by Metacognition"><img width="38" height="38" src="media/icon.png" alt="">HERA<span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true"></span></button>
+      <div id="nav-links">
+        <a href="benchmark.html">Overview</a>
+        <a href="highlights.html">Scenario Highlights</a>
+        <a href="gallery.html" aria-current="page">Scenario Gallery</a>
+        <a href="benchmark.html#setup">Setup</a>
+        <a href="benchmark.html#scenario-design">Scenario design</a>
+        <a href="benchmark.html#evaluation">Evaluation</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="benchmark.html#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="wrap gallery photo-gallery">
+    <div id="catalog" class="illustrated">
+      <h1 tabindex="-1">Scenario Gallery</h1>
+      <p class="lead">Explore 40 household stories captured in Isaac Sim. Follow the robot’s decisions, then see how an earlier clue changes what happens next.</p>
+      <a class="inline-link highlights-link" href="highlights.html">Watch the ten Scenario Highlights <span aria-hidden="true">→</span></a>
+      <form class="filters" role="search">
+        <label class="search">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <input type="search" id="query" name="q" placeholder="Search by number, object or event" aria-label="Search by number, object or event" autocomplete="off">
+        </label>
+        <label class="people">
+          <select id="people" name="users" aria-label="Filter by number of users">
+            <option value="">All users</option>
+            <option value="1">One user</option>
+            <option value="2">Two users</option>
+            <option value="3">Three or more</option>
+          </select>
+        </label>
+        <button type="reset">Reset filters</button>
+      </form>
+      <noscript>Enable JavaScript to search the scenario gallery and explore its storyboards.</noscript>
+      <p class="results-count" role="status"></p>
+      <div class="cards"></div>
+      <template id="card">
+        <a class="scenario">
+          <img class="cover" alt="" width="800" height="450" loading="lazy" decoding="async">
+          <div class="scenario-meta"><span class="eyebrow"></span><span class="users"></span></div>
+          <h2></h2>
+          <p></p>
+          <span class="view">View story <span aria-hidden="true">→</span></span>
+        </a>
+      </template>
+    </div>
+    <article id="viewer" hidden>
+      <div class="return">
+        <a href="gallery.html" id="return-list"><span aria-hidden="true">←</span> <span>All scenarios</span></a>
+        <div>
+          <a id="previous-case" aria-label="Previous scenario">←</a>
+          <span id="position"></span>
+          <a id="next-case" aria-label="Next scenario">→</a>
+        </div>
+      </div>
+      <div class="viewer-frame">
+        <p class="eyebrow" id="scenario-label"></p>
+        <header class="scenario-header">
+          <div class="title-group">
+            <div class="title-row">
+              <span class="title-mark" aria-hidden="true"></span>
+              <h1 class="scenario-title" tabindex="-1"></h1>
+            </div>
+            <p class="scenario-summary"></p>
+          </div>
+          <button id="mode-switch" type="button" class="meta-pill" aria-controls="logic storyboard">View scenario logic</button>
+        </header>
+
+        <div id="storyboard">
+          <section class="stage-wrap" aria-label="Storyboard">
+            <button type="button" class="enlarge" aria-label="Enlarge storyboard photo" aria-haspopup="dialog">
+              <img id="stagePhoto" width="1920" height="1080" alt="">
+            </button>
+            <div class="stage-vignette" aria-hidden="true"></div>
+
+            <div class="stage-top-bar">
+              <div class="moment-badge">
+                <span id="stageMomentLabel"></span>
+                <span class="time">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15 14"></polyline>
+                  </svg>
+                  <span id="stageTime"></span>
+                </span>
+              </div>
+
+              <div id="memoryIndicator" class="memory-indicator">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <span id="memoryIndicatorText"></span>
+              </div>
+            </div>
+
+            <!-- Caption + On-Demand Question + Filmstrip -->
+            <div class="stage-overlay">
+              <div class="caption-bar">
+                <div class="caption-space"><p id="stageCaption" class="stage-caption" aria-live="polite"></p></div>
+                <button id="evidenceBtn" class="evidence-btn" type="button" aria-expanded="false" aria-controls="evidencePanel">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <span id="evidenceBtnText"></span>
+                </button>
+              </div>
+
+              <nav class="filmstrip" id="filmstrip" aria-label="Choose a moment"></nav>
+            </div>
+          </section>
+
+          <!-- Transport Controls -->
+          <div class="controls-row">
+            <div class="transport-group">
+              <button id="prevBtn" class="transport-btn" type="button" aria-label="Previous moment">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button id="playBtn" class="transport-btn is-primary" type="button" aria-label="Play sequence">
+                <svg id="playIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                  <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                </svg>
+              </button>
+              <button id="nextBtn" class="transport-btn" type="button" aria-label="Next moment">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            <span class="playback-hint">Use &larr; / &rarr; to step &middot; Space to play</span>
+          </div>
+
+          <!-- On-Demand Visual Evidence Panel -->
+          <section id="evidencePanel" class="evidence-panel" aria-label="Visual evidence comparison">
+            <div class="evidence-header">
+              <span class="section-label" id="evidenceHeading"></span>
+              <button id="closeEvidenceBtn" class="close-evidence" type="button">Hide evidence</button>
+            </div>
+            <div class="evidence-grid">
+              <article class="evidence-card is-source">
+                <div class="evidence-card-top">
+                  <span class="role-tag" id="evSourceRole"></span>
+                  <span id="evSourceTime"></span>
+                </div>
+                <img class="evidence-visual" alt="">
+                <p class="evidence-copy" id="evSourceCopy"></p>
+                <button id="jumpSourceBtn" class="jump-link" type="button"></button>
+              </article>
+
+              <div class="evidence-connector" aria-hidden="true">
+                <span class="connector-line"></span>
+                <span class="connector-label" id="evLinkReason"></span>
+                <span class="connector-line"></span>
+              </div>
+
+              <article class="evidence-card">
+                <div class="evidence-card-top">
+                  <span id="evCurrentRole"></span>
+                  <span id="evCurrentTime"></span>
+                </div>
+                <img class="evidence-visual" alt="">
+                <p class="evidence-copy" id="evCurrentCopy"></p>
+                <button id="jumpCurrentBtn" class="jump-link" type="button"></button>
+              </article>
+            </div>
+          </section>
+
+        </div>
+        <section id="logic" aria-label="Scenario logic" hidden>
+          <div class="logic-head">
+            <span class="step-counter" id="stepCounter"></span>
+            <button type="button" id="memoryFocusBtn" class="memory-focus-btn" aria-pressed="false"></button>
+          </div>
+          <!-- Central Visual Braid -->
+          <section class="braid-stage" id="braidStage" aria-label="Visual braid">
+            <svg class="braid-svg" id="braidSvg" aria-hidden="true"></svg>
+            <div class="braid-labels" id="braidLabels"></div>
+            <div class="braid-grid" id="braidGrid" role="group" aria-label="Choose a moment"></div>
+          </section>
+
+          <div class="divider" role="separator"></div>
+
+          <!-- Active Moment Inspector -->
+          <section aria-label="Selected moment details">
+            <div class="inspector-head">
+              <button type="button" id="back-to-moments">↑ All moments</button>
+              <div class="nav-controls">
+                <button type="button" class="nav-btn" id="logicPrev" aria-label="Previous moment">← Prev</button>
+                <button type="button" class="nav-btn" id="logicNext" aria-label="Next moment">Next →</button>
+              </div>
+            </div>
+
+            <div class="inspector-grid">
+              <button type="button" class="viewer-scene enlarge" id="viewerScene" aria-label="Enlarge selected photo" aria-haspopup="dialog">
+                <img id="viewerPhoto" width="1920" height="1080" alt="">
+              </button>
+
+              <div class="viewer-info" aria-live="polite">
+                <h2 class="viewer-title" id="viewerTitle"></h2>
+                <p class="viewer-caption" id="viewerCaption"></p>
+
+                <div class="meta-group">
+                  <div class="meta-tag">Event &amp; Action</div>
+                  <div class="chip-row" id="viewerChips"></div>
+                </div>
+
+                <div class="meta-group">
+                  <div class="meta-tag">Why it matters</div>
+                  <div class="memory-card" id="viewerMemoryCard">
+                    <div class="memory-text" id="viewerMemoryText"></div>
+                    <button type="button" class="memory-jump" id="memoryJumpBtn" hidden></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+      <dialog id="enlarged" aria-label="Enlarged snapshot">
+        <img id="largePhoto" width="1920" height="1080" alt="">
+        <button type="button" id="closePhoto" aria-label="Close enlarged photo" autofocus>×</button>
+      </dialog>
+      <p id="layout-info"></p>
+      <a class="inline-link" id="go-to-route" href="benchmark.html#route">See the Scenario 33 reference route <span aria-hidden="true">→</span></a>
+    </article>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span>
+      <a href="benchmark.html#about">About HERA</a>
+      <a href="index.html">Replay introduction</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

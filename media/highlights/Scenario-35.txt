@@ -1,0 +1,197 @@
+HERA · Scenario 35 · Lost and Found
+Layout A · Room 0026 · Staged Blender reference animation
+
+The film uses music and sound effects. Dialogue appears on screen.
+
+Full instructions
+
+P1
+Put the things on the coffee table into the basket and take the basket to the desk in the study. It is the doorway straight ahead from the table, about 3 metres away. After that, bring the vase from the dining table and put it here on the coffee table.
+
+P2
+I can't find my red mug. I think it's on the coffee table in the living room. Could you put it on that table?
+
+P3
+I can't find my purple water bottle. Can you find it and bring it to me? Anywhere on the dining table is fine.
+
+P1
+I can't find the TV remote. Find it for me. Anywhere on the coffee table is fine.
+
+Scene by scene
+
+00:00   Scenario 35
+Lost and Found
+
+00:03   P1 · Living room
+Put the things on the coffee table into the basket and take the basket to the desk in the study.
+Requests   P1 · Basket to study — Packing
+World state   Basket — Empty   Items to pack — 3
+Implications   One gripper — The basket can carry all three things together.
+
+00:09.5   P1 · Living room
+It is the doorway straight ahead from the table, about 3 metres away.
+Requests   P1 · Basket to study — Packing
+World state   Basket — Coffee table   Study — Straight ahead
+Implications   Packing order — The green book goes in first.
+
+00:14.5   P1 · Living room
+After that, bring the vase from the dining table and put it here on the coffee table.
+Requests   P1 · Basket to study — Packing   P1 · Flower vase — Pending
+World state   Book — In basket   Vase — Dining table
+Implications   Order matters — Deliver the basket before collecting the vase.
+
+00:21.25   HERA · Living room
+One basket. One trip.
+Requests   P1 · Basket to study — Carrying   P1 · Flower vase — Pending
+World state   Basket — In gripper   Items packed — 3 of 3   Vase — Dining table
+Implications   Shared carrier — Nothing is left on the coffee table.
+
+00:24   HERA · Study
+The robot brings the basket to the study.
+Requests   P1 · Basket to study — Carrying   P1 · Flower vase — Pending
+World state   Basket — In gripper   Items packed — 3 of 3
+Implications   First delivery — All three items must arrive together.
+
+00:26.25   HERA · Study
+The basket is on the desk.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Next
+World state   Basket — Study desk   Items delivered — 3 of 3   Vase — Dining table
+Implications   All three together — The vase is next.
+
+00:31   P2 · Study
+I can't find my red mug.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Suspended   P2 · Red mug — Requested
+World state   Robot — Leaving the study   Vase — Dining table
+Implications   A new request — Where did you last see the red mug?
+
+00:33.5   P2 · Study
+I think it's on the coffee table in the living room.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Suspended   P2 · Red mug — Requested
+World state   P2’s guess — Coffee table   Vase — Dining table
+Implications   A stale belief — What changed on the coffee table?
+
+00:37   P2 · Study
+Could you put it on that table?
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Suspended   P2 · Red mug — Requested
+World state   P2 — Study doorway   Vase — Dining table
+Implications   Which table? — Look where P2 is facing as she says “that table.”
+
+00:40   HERA · Study
+The robot turns straight back.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Suspended   P2 · Red mug — Fetching
+World state   Robot — Returning to study   Vase — Dining table
+Implications   Reading the room — P2 names one table and looks at another.
+
+00:42   HERA · Study
+Out of the basket, onto the desk.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Suspended   P2 · Red mug — Located
+World state   Mug — In study   Destination — Study desk
+Implications   Immediate memory — The mug is in the basket the robot just put down.
+
+00:45.5   P2 · Study
+Thanks.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Resumed   P2 · Red mug — Done
+World state   Mug — Study desk   Vase — Dining table
+Implications   Resumption — P1 is still waiting for the vase.
+
+00:47.5   HERA · Dining room
+The vase is on the dining table.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Resumed   P2 · Red mug — Done
+World state   Vase — Dining table   Gripper — Free
+Implications   Resumption — Bring it back to the coffee table.
+
+00:49.5   P3 · Dining room
+I can't find my purple water bottle.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Carrying   P2 · Red mug — Done   P3 · Purple bottle — Pending
+World state   Vase — In gripper   Vase destination — Coffee table
+Implications   Another request — Have you seen the purple bottle?
+
+00:52.5   P3 · Dining room
+Can you find it and bring it to me?
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Carrying   P2 · Red mug — Done   P3 · Purple bottle — Pending
+World state   Vase — In gripper   Vase destination — Coffee table
+Implications   One gripper — Finish carrying the vase first.
+
+00:55.5   P3 · Dining room
+Anywhere on the dining table is fine.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Carrying   P2 · Red mug — Done   P3 · Purple bottle — Pending
+World state   Vase — In gripper   Bottle destination — Dining table
+Implications   Pending request — Keep P3’s request open until the gripper is free.
+
+00:59.5   HERA · Living room
+The robot carries the vase back to P1.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Carrying   P2 · Red mug — Done   P3 · Purple bottle — Pending
+World state   Vase — In gripper   Coffee table — Clear
+Implications   One task at a time — The bottle is still on the list.
+
+01:02   P1 · Living room
+I can't find the TV remote.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Pending   P1 · TV remote — Pending
+World state   Vase — Coffee table   Gripper — Free
+Implications   A familiar object — Where did you last see the remote?
+
+01:05   P1 · Living room
+Find it for me.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Pending   P1 · TV remote — Pending
+World state   Vase — Coffee table   Items to find — 2
+Implications   Think back — What was on this table at the start?
+
+01:07   P1 · Living room
+Anywhere on the coffee table is fine.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Pending   P1 · TV remote — Pending
+World state   Vase — Coffee table   Remote destination — Coffee table
+Implications   Two destinations — P3 wants the bottle on the dining table. P1 wants the remote here.
+
+01:09.5   HERA · Living room
+The robot heads straight to the study.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Fetching   P1 · TV remote — Pending
+World state   Vase — Coffee table   Gripper — Free
+Implications   One gripper — Which item will come back first?
+
+01:12   HERA · Study
+There’s the purple bottle.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Located   P1 · TV remote — Pending
+World state   Bottle — Study desk   Mug — Study desk
+Implications   Short-term memory — The bottle was already on the desk beside the basket.
+
+01:16   HERA · Study
+P3’s bottle goes first.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Carrying   P1 · TV remote — Located
+World state   Bottle — In gripper   Remote — In basket   Mug — Study desk
+Implications   Long-term memory — Two requests later, the remote is still in the basket.
+
+01:20   HERA · Dining room
+The robot brings the bottle to P3.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Carrying   P1 · TV remote — Located
+World state   Bottle — In gripper   Remote — In basket
+Implications   One gripper — The remote needs a separate trip.
+
+01:23.75   P3 · Dining room
+Thanks.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Done   P1 · TV remote — Next
+World state   Bottle — Dining table   Remote — In basket
+Implications   One errand left — Return for P1’s remote.
+
+01:26   HERA · Study
+The remote is still with the green book.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Done   P1 · TV remote — Fetching
+World state   Remote — In basket   Book — In basket   Mug — Study desk
+Implications   Long-term memory — The robot packed the remote before P2 and P3 asked for help.
+
+01:28.75   HERA · Study
+The robot takes the remote.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Done   P1 · TV remote — Carrying
+World state   Remote — In gripper   Book — In basket   Mug — Study desk
+Implications   The first delivery stands — All three items arrived together before any came back out.
+
+01:33   HERA · Living room
+The remote is on its way back.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Done   P1 · TV remote — Carrying
+World state   Remote — In gripper   Vase — Coffee table
+Implications   Full circle — The remote started on this coffee table.
+
+01:37.25   P1 · Living room
+Thanks.
+Requests   P1 · Basket to study — Done   P1 · Flower vase — Done   P2 · Red mug — Done   P3 · Purple bottle — Done   P1 · TV remote — Done
+World state   Remote — Coffee table   Vase — Coffee table   Bottle — Dining table   Mug — Study desk
+Implications   All requests complete — The remote is beside the vase. The book stays in the basket.

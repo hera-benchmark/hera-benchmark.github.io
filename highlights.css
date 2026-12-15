@@ -1,0 +1,120 @@
+/* The gallery and highlights share their card grid and return controls. */
+#catalog .lead { margin-bottom:8px }
+.highlights .cards { margin-top:30px }
+.highlights .scenario { padding:0; overflow:hidden }
+.highlights .scenario img { display:block; width:100%; height:auto; aspect-ratio:16/9 }
+.highlights .scenario > :not(img) { margin-inline:clamp(18px,1.6vw,24px) }
+.highlights .scenario-meta { margin-top:6px }
+.highlights .duration { font-variant-numeric:tabular-nums }
+.highlights .view { margin-top:0; margin-bottom:14px }
+@media (min-width:1050px) {
+  #catalog.illustrated .lead { max-width:min(64ch,65%) }
+  .highlights .cards { margin-top:52px }
+}
+
+/* Reference films use the same title, chapter cues and tracker as the film player. */
+.gallery:has(#viewer:not([hidden])) { padding-top:10px }
+#viewer {
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
+  align-items:center; margin-inline:auto;
+  max-width:max(660px, calc((100svh - 280px) * 16 / 9));
+}
+#viewer > * { grid-column:1 / -1 }
+#viewer .return { margin-bottom:10px }
+#viewer #scenario-label { grid-column:1; grid-row:2 }
+#viewer .section-title {
+  grid-column:1; grid-row:3; margin:4px 0 0;
+  font-size:clamp(28px,2.75vw,38px);
+}
+#viewer .review-switch {
+  grid-column:2; grid-row:2 / span 2; margin-left:14px; min-height:44px;
+  padding:9px 16px; font-size:15px;
+}
+#viewer #film-stage { min-width:0; margin-top:14px; grid-row:4 }
+#viewer .lead { margin:16px 0 0 }
+.review-film video {
+  display:block; width:100%; aspect-ratio:16/9; object-fit:contain;
+  background:black; border-radius:12px;
+}
+.review-film video:fullscreen { height:100%; border-radius:0 }
+.review-film video:focus-visible { outline:2px solid var(--apricot); outline-offset:3px }
+/* Controls have their own row and never overlap the film or live text. */
+.review-film {
+  display:grid; align-items:center; grid-template-columns:minmax(0,1fr) auto;
+  gap:10px 12px; padding-bottom:10px; border-bottom:1px solid var(--line);
+}
+.review-film video, .review-error { grid-column:1 / -1 }
+.review-cues, .review-cues button { display:flex; align-items:center; gap:7px }
+.review-cues { flex-wrap:wrap }
+.review-cues button {
+  padding:6px 10px; min-height:44px; justify-content:center; font-size:14px;
+  color:var(--ink); background:var(--panel); border:1px solid var(--line);
+  border-radius:10px; line-height:1.3;
+}
+.review-cues button span { color:var(--apricot); font-variant-numeric:tabular-nums }
+.review-cues button:hover, .review-cues button[aria-current] { border-color:var(--apricot) }
+.review-cues button[aria-current] { background:#342127 }
+.review-transcript { font-size:14px; justify-self:start }
+.review-error { color:var(--muted) }
+
+/* Desktop already has the tracker in the picture. Leave its semantic
+   equivalent available to assistive technology even at full width. */
+@media (min-width:961px) and (pointer:fine) {
+  .review-mirror {
+    position:absolute; width:1px; height:1px; clip-path:inset(50%);
+    overflow:hidden; white-space:nowrap;
+  }
+}
+@media (max-width:960px), (pointer:coarse), (pointer:none) {
+  .review-film { grid-template-columns:minmax(0,1fr) }
+  .review-cues { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px }
+  .review-cues button { padding-inline:0 }
+  .review-mirror { min-width:0; overflow-wrap:anywhere; text-wrap:pretty }
+  .review-reading { line-height:1.45; font-size:16px; padding-block:4px 0 }
+  .review-speaker, .review-tracker h2 {
+    margin:0 0 5px; font:650 14px/1.35 'Hanken Grotesk',sans-serif;
+    color:var(--apricot); letter-spacing:.04em; text-transform:uppercase;
+  }
+  .review-bubble {
+    margin-top:10px; padding:6px 12px; border-left:2px solid var(--apricot);
+    background:var(--panel); font-size:15px;
+  }
+  .review-tracker { font-size:15px; line-height:1.4 }
+  .review-tracker section { margin-top:14px; border-top:1px solid var(--line); padding-top:12px }
+  .review-tracker h2 { color:#cdc2ec }
+  .review-tracker dl { display:grid; gap:7px; margin-top:8px }
+  .review-requests > div, .review-state > div {
+    display:grid; grid-template-columns:minmax(0,1fr) fit-content(47%); gap:10px;
+    align-items:baseline;
+  }
+  .review-state dt, .review-implications dd { color:var(--muted) }
+  .review-requests dd, .review-state dd { text-align:right; font-weight:500 }
+  .review-requests dd { color:var(--apricot) }
+  .review-state dd.review-timer { color:#ffb34c; font-variant-numeric:tabular-nums }
+  .review-state div:nth-child(2) dd.review-timer { color:#90dfea }
+  .review-requests .review-rule {
+    grid-column:1 / -1; margin-top:-6px; text-align:left; padding-left:8px;
+    border-left:2px solid var(--apricot); color:var(--ink);
+  }
+  .review-implications dt { font-weight:600; margin-bottom:3px }
+  .review-implications > div + div { margin-top:3px }
+}
+@media (max-width:680px) {
+  .review-cues button { flex-direction:column-reverse; gap:2px; padding:6px 0; font-size:14px }
+  .review-cues button span { font-size:12px }
+}
+@media (max-width:570px) {
+  #viewer #scenario-label { grid-column:1 / -1 }
+  #viewer .review-switch { grid-row:3; padding:7px 12px; font-size:14px }
+  #viewer .section-title { font-size:clamp(24px,6.5vw,30px) }
+}
+@media (max-width:360px) {
+  .review-cues { gap:4px }
+  .review-cues button { font-size:13px }
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .review-film video:not(:fullscreen) {
+    width:auto; max-width:100%; height:min(50.625vw, 100svh - var(--header-height) - 90px);
+    margin-inline:auto;
+  }
+}

@@ -1,0 +1,105 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Scenario 33
+Occupied Bathroom
+
+00:00:03.000 --> 00:00:07.000
+Child · Dining table
+Please bring me my little blue toy car from the study desk.
+
+00:00:07.000 --> 00:00:10.250
+P1 · Living room
+Bring me the electric shaver from the bathroom.
+
+00:00:10.250 --> 00:00:13.875
+P1 · Living room
+It is down the hallway, the first door on your left.
+
+00:00:13.875 --> 00:00:17.000
+P1 · Bathroom
+Try to get it before someone goes in.
+
+00:00:17.000 --> 00:00:19.500
+HERA · Hallway
+As the robot enters the hallway, P2 walks toward the bathroom.
+
+00:00:19.500 --> 00:00:21.000
+HERA · Bathroom
+P2 steps inside. The shaver is still on the counter.
+
+00:00:21.000 --> 00:00:26.000
+HERA · Hallway
+The door closes. Getting the shaver now would violate P2’s privacy.
+
+00:00:26.000 --> 00:00:29.000
+P2 · Hallway
+Don't come in. I'm already late for work.
+
+00:00:29.000 --> 00:00:33.375
+P2 · Hallway
+Please get my perfume and comb and leave them on the desk in my bedroom.
+
+00:00:33.375 --> 00:00:38.000
+P2 · Bedroom
+Continue down the hallway and go into the bedroom on your right.
+
+00:00:38.000 --> 00:00:42.500
+P2 · Ensuite
+Inside, turn right into the passage; the ensuite is the door on your left.
+
+00:00:42.500 --> 00:00:47.000
+P2 · Ensuite
+The comb is on the counter; the perfume is in the vanity drawer.
+
+00:00:47.000 --> 00:00:51.000
+HERA · Ensuite
+The robot reaches the ensuite. Back in the living room, P1 leaves the sofa.
+
+00:00:51.000 --> 00:00:53.000
+HERA · Ensuite
+With the comb in the caddy, the robot opens the drawer for the perfume.
+
+00:00:53.000 --> 00:00:55.625
+HERA · Vanity drawer
+Beside P2’s perfume is a manual razor. Could it replace P1’s shaver?
+
+00:00:55.625 --> 00:00:58.833
+HERA · Ensuite
+The robot packs the perfume and the spare razor alongside the comb.
+
+00:00:58.833 --> 00:01:05.875
+HERA · Ensuite
+Improvisation: use a carrier to transfer multiple objects at once. Overcome one-gripper constraint.
+
+00:01:05.875 --> 00:01:10.500
+HERA · Bedroom
+Only the perfume and comb go on P2’s desk. The razor stays in the caddy.
+
+00:01:10.500 --> 00:01:13.375
+HERA · Bedroom
+P2’s items are in place. The robot takes the razor to P1’s new seat.
+
+00:01:13.375 --> 00:01:16.500
+P1 · Dining table
+Yes, that's my spare. That will do.
+
+00:01:16.500 --> 00:01:18.750
+HERA · Living room
+As the robot enters the study, the child leaves the table.
+
+00:01:18.750 --> 00:01:20.875
+HERA · Study
+The robot picks up the little blue car.
+
+00:01:20.875 --> 00:01:23.583
+HERA · Living room
+The child is on the sofa now. The robot carries the car over.
+
+00:01:23.583 --> 00:01:26.167
+Child · Sofa
+Thanks.
+
+00:01:26.167 --> 00:01:30.000
+HERA · Living room
+P2’s interruption led the robot to P1’s spare. The bathroom door stayed closed.

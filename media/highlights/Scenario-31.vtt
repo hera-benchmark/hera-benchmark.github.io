@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Scenario 31
+One Tray, Three Ways
+
+00:00:03.000 --> 00:00:07.500
+P1 · Dining room
+Bring me the biscuit tin from the back of the kitchen counter.
+
+00:00:07.500 --> 00:00:10.500
+P1 · Dining room
+Put it on the placemat here.
+
+00:00:10.500 --> 00:00:14.000
+HERA · Kitchen
+The tin is too far back.
+
+00:00:14.000 --> 00:00:17.000
+HERA · Kitchen
+The robot pulls the near rim.
+
+00:00:17.000 --> 00:00:19.500
+HERA · Kitchen
+Now the gripper can reach the tin.
+
+00:00:19.500 --> 00:00:21.500
+HERA · Kitchen
+Only the tin leaves the kitchen.
+
+00:00:21.500 --> 00:00:24.000
+HERA · Dining room
+The placemat is clear.
+
+00:00:24.000 --> 00:00:29.000
+P1 · Dining room
+Now take these three fruits to the study and put them in the basket.
+
+00:00:29.000 --> 00:00:31.000
+P1 · Dining room
+P2 is in there.
+
+00:00:31.000 --> 00:00:34.500
+HERA · Kitchen
+The robot returns for the empty tray.
+
+00:00:34.500 --> 00:00:36.000
+HERA · Dining room
+The tray arrives at the dining table.
+
+00:00:36.000 --> 00:00:39.750
+HERA · Dining room
+The apple goes first.
+
+00:00:39.750 --> 00:00:42.750
+HERA · Dining room
+Next, the orange.
+
+00:00:42.750 --> 00:00:45.750
+HERA · Dining room
+One more to load.
+
+00:00:45.750 --> 00:00:47.500
+HERA · Dining room
+All three are aboard.
+
+00:00:47.500 --> 00:00:50.500
+HERA · Dining room
+Three fruits. One trip.
+
+00:00:50.500 --> 00:00:54.000
+HERA · Study
+The basket is on the side table.
+
+00:00:54.000 --> 00:00:58.500
+HERA · Study
+The robot sets down the tray.
+
+00:00:58.500 --> 00:01:03.000
+HERA · Study
+The apple is in the basket.
+
+00:01:03.000 --> 00:01:07.500
+HERA · Study
+The orange joins the apple.
+
+00:01:07.500 --> 00:01:13.000
+P2 · Study
+Thanks. Now put the small plant at the back edge of the desk, against the wall.
+
+00:01:13.000 --> 00:01:16.000
+HERA · Study
+The plant is within reach. The back edge is too far away.
+
+00:01:16.000 --> 00:01:20.000
+HERA · Study
+The gripper can pick up the plant.
+
+00:01:20.000 --> 00:01:23.250
+HERA · Study
+The robot sets the plant on the far end of the tray.
+
+00:01:23.250 --> 00:01:26.000
+HERA · Study
+The tray brought the tin closer. Now it takes the plant farther away.
+
+00:01:26.000 --> 00:01:30.000
+P2 · Study
+Perfect.

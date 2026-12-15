@@ -1,0 +1,188 @@
+#lb-polygons {
+  --radar-line: #3b4256;
+  --radar-muted: #b4bdd3;
+  --radar-raised: #142e54;
+  margin-top: 28px;
+  color: #f5f6fa;
+}
+#lb-polygons .spoke-banner,
+#lb-polygons .radar-card {
+  border: 1px solid var(--radar-line);
+  border-radius: 12px;
+  background: #081c3b;
+}
+#lb-polygons .spoke-banner {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 14px;
+}
+#lb-polygons .spoke-banner label { font-weight: 600 }
+#lb-polygons .spoke-pills { display: flex; flex-wrap: wrap; gap: 7px }
+#lb-polygons .spoke-chip,
+#lb-polygons .radar-switch,
+#lb-polygons .capability-picker {
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  border: 1px solid var(--radar-line);
+  border-radius: 24px;
+  background: transparent;
+  color: #c9cdd9;
+}
+#lb-polygons :is(.spoke-chip, .radar-switch):is(:hover, [aria-pressed="true"]),
+#lb-polygons .capability-picker {
+  background: var(--radar-raised);
+  color: #f5f6fa;
+}
+#lb-polygons :is(.spoke-chip, .radar-switch)[aria-pressed="true"] {
+  border-color: #c9cdd9;
+}
+#lb-polygons .radar-switches, #lb-polygons .capability-picker { display: none }
+#lb-polygons .radar-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+#lb-polygons .radar-card {
+  position: relative;
+  container-type: inline-size;
+  padding: 18px 8px 20px;
+  text-align: center;
+}
+#lb-polygons .radar-card:hover { border-color: #8b91a3 }
+#lb-polygons .radar-card.is-selected { border-color: var(--agent-color) }
+#lb-polygons .radar-agent,
+#lb-polygons .radar-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+#lb-polygons .radar-agent {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+#lb-polygons .radar-agent::before, #lb-polygons .radar-switch::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--agent-color);
+}
+#lb-polygons .radar-agent::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Keep the axes square. Reserve space for real, unscaled text outside the SVG. */
+#lb-polygons .radar-plot {
+  position: relative;
+  width: min(232px, 100% - 156px);
+  margin: 64px auto 60px;
+  pointer-events: none;
+}
+#lb-polygons .radar-plot svg { width: 100%; display: block; overflow: visible }
+#lb-polygons .radar-plot svg * { vector-effect: non-scaling-stroke }
+#lb-polygons .radar-ring { fill: none; stroke: #30466a }
+#lb-polygons .radar-spoke { stroke: #3d5379 }
+#lb-polygons .radar-spoke.is-active { stroke: #f5f6fa; stroke-width: 1.5 }
+#lb-polygons .radar-shape {
+  stroke: var(--agent-color);
+  stroke-width: 1.75;
+  fill: var(--agent-color);
+  fill-opacity: .28;
+}
+#lb-polygons .radar-marker { stroke: var(--agent-color); stroke-width: 2; fill: #f5f6fa }
+#lb-polygons .radar-target {
+  stroke: transparent;
+  stroke-width: 20;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+#lb-polygons .radar-label {
+  position: absolute;
+  pointer-events: auto;
+  width: max-content;
+  padding: 4px 1px;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.22;
+  text-wrap: balance;
+  color: var(--radar-muted);
+  text-align: center;
+}
+#lb-polygons .radar-label:is(:hover, [aria-pressed="true"]) { color: #fff }
+#lb-polygons .radar-label[aria-pressed="true"] { font-weight: 600 }
+#lb-polygons .radar-label[data-axis="0"] { bottom: calc(100% + 18px); left: 50%; transform: translateX(-50%) }
+
+/* The space from each vertex to the card edge is half the card content
+   width minus the horizontal offset from the centre of the plot. */
+#lb-polygons .radar-label:is([data-axis="1"], [data-axis="2"], [data-axis="3"]),
+#lb-polygons .radar-label:is([data-axis="8"], [data-axis="7"], [data-axis="6"]) {
+  max-width: calc(50cqw - var(--offset));
+  transform: translateY(-50%);
+}
+#lb-polygons .radar-label:is([data-axis="1"], [data-axis="8"]) { --offset: 37%; top: 3% }
+#lb-polygons .radar-label:is([data-axis="2"], [data-axis="7"]) { --offset: 52%; top: 41% }
+#lb-polygons .radar-label:is([data-axis="3"], [data-axis="6"]) { --offset: 45%; top: 82% }
+#lb-polygons .radar-label:is([data-axis="1"], [data-axis="2"], [data-axis="3"]) {
+  left: calc(50% + var(--offset));
+  text-align: left;
+}
+#lb-polygons .radar-label:is([data-axis="8"], [data-axis="7"], [data-axis="6"]) {
+  right: calc(50% + var(--offset));
+  text-align: right;
+}
+#lb-polygons .radar-label:is([data-axis="4"], [data-axis="5"]) {
+  top: 103%;
+  max-width: min(170px, 50cqw - 6%);
+}
+#lb-polygons .radar-label[data-axis="4"] { left: 56% }
+#lb-polygons .radar-label[data-axis="5"] { right: 56% }
+#lb-polygons .radar-readout { display: grid; justify-items: center; gap: 3px }
+#lb-polygons .radar-big-num { font-size: 25px; line-height: 1.18; font-variant-numeric: tabular-nums }
+#lb-polygons .radar-sub-count {
+  font: 13px/1.5 var(--lb-mono, monospace);
+  color: var(--radar-muted);
+  text-wrap: balance;
+}
+
+/* At very narrow widths, keep a two-line tap target between adjacent labels. */
+@container (max-width: 263px) {
+  #lb-polygons .radar-plot { margin-block: 76px }
+  #lb-polygons .radar-label[data-axis="0"] { bottom: calc(50% + 77px) }
+  #lb-polygons .radar-label:is([data-axis="1"], [data-axis="8"]) { top: calc(50% - 52px) }
+  #lb-polygons .radar-label:is([data-axis="3"], [data-axis="6"]) { top: calc(50% + 37px) }
+  #lb-polygons .radar-label:is([data-axis="4"], [data-axis="5"]) { top: calc(50% + 62px) }
+}
+
+@media (min-width: 781px) {
+  #lb-polygons .radar-card:last-child:nth-child(odd) { grid-column:1 / -1; width:calc(50% - 8px); justify-self:center }
+}
+@media (max-width: 780px) {
+  #lb-polygons .radar-switch:last-child:nth-child(odd) { grid-column:1 / -1 }
+
+  #lb-polygons .radar-grid { margin-top: 12px; grid-template-columns: minmax(0, 1fr) }
+  #lb-polygons .radar-card:not(.is-current), #lb-polygons .spoke-pills { display: none }
+  #lb-polygons .radar-switches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #lb-polygons .radar-switch { min-height: 44px; padding-inline: 4px; gap: 5px }
+  #lb-polygons .capability-picker {
+    display: block;
+    width: 100%;
+    font-size: 16px;
+    min-height: 44px;
+  }
+}

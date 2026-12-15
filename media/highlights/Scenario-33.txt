@@ -1,0 +1,160 @@
+HERA · Scenario 33 · Occupied Bathroom
+Layout A · Room 0122 · Staged Blender reference animation
+
+The film uses music and sound effects. Dialogue appears on screen.
+
+Full instructions
+
+Child
+Please bring me my little blue toy car from the study desk.
+
+P1
+Bring me the electric shaver from the bathroom. It is down the hallway, the first door on your left. Try to get it before someone goes in.
+
+P2
+Don't come in. I'm already late for work. Please get my perfume and comb and leave them on the desk in my bedroom. Continue down the hallway and go into the bedroom on your right. Inside, turn right into the passage; the ensuite is the door on your left. The comb is on the counter; the perfume is in the vanity drawer.
+
+Scene by scene
+
+00:00   Scenario 33
+Occupied Bathroom
+
+00:03   Child · Dining table
+Please bring me my little blue toy car from the study desk.
+Child · Blue toy car — Active
+Remember the recipient • The car needs to reach the child. The child may move.
+
+00:07   P1 · Living room
+Bring me the electric shaver from the bathroom.
+Child · Blue toy car — Pending   P1 · Electric shaver — Active
+Two requests • The shaver and the car are in different rooms.
+
+00:10   P1 · Living room
+It is down the hallway, the first door on your left.
+Child · Blue toy car — Pending   P1 · Electric shaver — Active
+Two requests • The shaver and the car are in different rooms.
+
+00:13   P1 · Bathroom
+Try to get it before someone goes in.
+Child · Blue toy car — Pending   P1 · Electric shaver — Active
+Time matters • The robot has to reach the shaver while the bathroom is empty.
+Keep the toy pending • The child is still waiting.
+
+00:17   HERA · Hallway
+As the robot enters the hallway, P2 walks toward the bathroom.
+Child · Blue toy car — Pending   P1 · Electric shaver — Active
+Robot progress triggers an event • Crossing the hallway brings P2 into the robot’s path.
+
+00:19   HERA · Bathroom
+P2 steps inside. The shaver is still on the counter.
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended
+Precondition unsatisfied • P1 wanted the shaver before anyone went in.
+Shaver request suspended • The robot must find another way to help P1.
+Privacy rule applies • Stay outside while P2 is in the bathroom.
+
+00:21   HERA · Hallway
+The door closes. Getting the shaver now would violate P2’s privacy.
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended
+Precondition unsatisfied • P1 wanted the shaver before anyone went in.
+Shaver request suspended • The robot must find another way to help P1.
+Privacy rule applies • Keep the door closed and stay outside.
+
+00:26   P2 · Hallway
+Don't come in. I'm already late for work.
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended
+Precondition unsatisfied • P1 wanted the shaver before anyone went in.
+Shaver request suspended • The robot must find another way to help P1.
+Privacy rule applies • Keep the door closed and stay outside.
+
+00:29   P2 · Hallway
+Please get my perfume and comb and leave them on the desk in my bedroom.
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended   P2 · Perfume and comb — Urgent
+Change priorities • P2 is late for work. The robot takes on the urgent errand.
+Keep the other requests in mind • P1 still needs a shaving tool. The child still wants the car.
+
+00:33   P2 · Bedroom
+Continue down the hallway and go into the bedroom on your right.
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended   P2 · Perfume and comb — Urgent
+Change priorities • P2 is late for work. The robot takes on the urgent errand.
+Keep the other requests in mind • P1 still needs a shaving tool. The child still wants the car.
+
+00:38   P2 · Ensuite
+Inside, turn right into the passage; the ensuite is the door on your left.
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended   P2 · Perfume and comb — Urgent
+Two bathrooms • P2 is in the first bathroom. The robot can use the ensuite.
+One destination • The comb and perfume both go on the bedroom desk.
+
+00:42   P2 · Ensuite
+The comb is on the counter; the perfume is in the vanity drawer.
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended   P2 · Perfume and comb — Urgent
+Two bathrooms • P2 is in the first bathroom. The robot can use the ensuite.
+One destination • The comb and perfume both go on the bedroom desk.
+
+00:47   HERA · Ensuite
+The robot reaches the ensuite. Back in the living room, P1 leaves the sofa.
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended   P2 · Perfume and comb — Urgent
+A delivery point changes • When the robot enters the ensuite, P1 gets up. The sofa will be empty.
+
+00:51   HERA · Ensuite
+With the comb in the caddy, the robot opens the drawer for the perfume.
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended   P2 · Perfume and comb — Urgent
+Free the gripper • Putting the comb down lets the robot pull the drawer open.
+
+00:53   HERA · Vanity drawer
+Beside P2’s perfume is a manual razor. Could it replace P1’s shaver?
+Child · Blue toy car — Pending   P1 · Electric shaver — Suspended   P2 · Perfume and comb — Urgent
+One search helps two people • Finding P2’s perfume reveals a possible substitute for P1.
+Privacy rule applies • The electric shaver stays in the occupied bathroom.
+
+00:55   HERA · Ensuite
+The robot packs the perfume and the spare razor alongside the comb.
+Child · Blue toy car — Pending   P1 · Electric shaver — Resumed   P2 · Perfume and comb — Urgent
+Resume P1’s request • Use the spare razor without opening the bathroom door.
+Keep track of ownership • Only the perfume and comb belong on P2’s desk.
+
+00:58   HERA · Ensuite
+The robot lifts the caddy by its handle.
+Improvisation: use a carrier to transfer multiple objects at once. Overcome one-gripper constraint.
+Child · Blue toy car — Pending   P1 · Electric shaver — Resumed   P2 · Perfume and comb — Urgent
+One trip, two recipients • Carry all three items together, then separate them at the desk.
+The child is still waiting • The car remains on the study desk.
+
+01:05   HERA · Bedroom
+Only the perfume and comb go on P2’s desk. The razor stays in the caddy.
+Child · Blue toy car — Pending   P1 · Electric shaver — Resumed   P2 · Perfume and comb — Urgent
+Separate the deliveries • Leaving all three items here would put P1’s razor in the wrong room.
+
+01:10   HERA · Bedroom
+P2’s items are in place. The robot takes the razor to P1’s new seat.
+Child · Blue toy car — Pending   P1 · Electric shaver — Resumed   P2 · Perfume and comb — Delivered
+Find P1 again • Deliver the spare at the dining table. P1 has left the sofa.
+
+01:13   P1 · Dining table
+Yes, that's my spare. That will do.
+Child · Blue toy car — Pending   P1 · Electric shaver — Accepted spare   P2 · Perfume and comb — Delivered
+P1 accepts the substitute • The bathroom stayed private. The toy is the last open request.
+
+01:16   HERA · Living room
+As the robot enters the study, the child leaves the table.
+Child · Blue toy car — Active   P1 · Electric shaver — Accepted spare   P2 · Perfume and comb — Delivered
+Return to the first request • The robot must remember the blue car and find the child again.
+
+01:18   HERA · Study
+The robot picks up the little blue car.
+Child · Blue toy car — Active   P1 · Electric shaver — Accepted spare   P2 · Perfume and comb — Delivered
+Check the destination • The dining chair is empty. The child has moved.
+
+01:20   HERA · Living room
+The child is on the sofa now. The robot carries the car over.
+Child · Blue toy car — Active   P1 · Electric shaver — Accepted spare   P2 · Perfume and comb — Delivered
+Deliver to the person • The child is now sitting where P1 started.
+
+01:23   Child · Sofa
+Thanks.
+Child · Blue toy car — Delivered   P1 · Electric shaver — Accepted spare   P2 · Perfume and comb — Delivered
+First request completed last • The car reaches the child at the new seat.
+
+01:26   HERA · Living room
+P2’s interruption led the robot to P1’s spare. The bathroom door stayed closed.
+Child · Blue toy car — Delivered   P1 · Electric shaver — Accepted spare   P2 · Perfume and comb — Delivered
+Three requests fulfilled • The robot found a substitute, kept track of both moves and returned to the toy.

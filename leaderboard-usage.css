@@ -1,0 +1,46 @@
+/* Direction 2 · usage per attempted episode */
+#lb-usage-plot { margin-top:22px; container-type:inline-size }
+#lb-usage-plot .usage-controls {
+  display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;
+  border-bottom:1px solid #243e68; padding-bottom:20px;
+}
+#lb-usage-plot button {
+  border-radius:8px; border:1px solid #243e68; background:transparent;
+  font-size:14px; line-height:1.25; font-weight:500; color:#b4bfd6;
+  min-height:44px; padding:8px 14px;
+  transition:background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+#lb-usage-plot button:hover { border-color:#3b4d7a; color:#e4e9f4 }
+#lb-usage-plot button[aria-pressed=true] {
+  border-color:#3b4d7a; background:#153262; color:#fff;
+}
+#lb-usage-plot .scatter-panel {
+  margin-top:26px; border-radius:12px; border:1px solid #243e68;
+  background:rgba(11,33,65,.8); padding:20px 22px 14px;
+}
+#lb-usage-plot .scatter-note { margin-bottom:14px; font-size:14px; color:#b4bfd6 }
+#scatter-svg { width:100%; display:block; overflow:visible; font-family:Inter,sans-serif }
+#scatter-svg .usage-grid line { stroke:#243e68; stroke-opacity:.62 }
+#scatter-svg .usage-grid .origin { stroke-opacity:1 }
+#scatter-svg .usage-grid text { fill:#b4bfd6; font:500 13px var(--lb-mono,monospace) }
+#scatter-svg .usage-grid .axis { font:500 14px Inter,sans-serif }
+#scatter-svg .scatter-point-group { cursor:pointer; transition:opacity .18s }
+#scatter-svg .scatter-point-group.dimmed { opacity:.46 }
+#scatter-svg .scatter-point-group:is(:focus-visible,:hover) { opacity:1 }
+#scatter-svg .scatter-point-group:is(:hover,[aria-pressed=true]) .halo {
+  stroke:currentColor; stroke-width:1.5px;
+}
+#scatter-svg .scatter-point-group:focus-visible { outline:none }
+#scatter-svg .scatter-point-group:focus-visible .halo { stroke:#fff; stroke-width:2px }
+#scatter-svg .point-name { fill:#e4e9f4; font-size:14px; font-weight:600 }
+#scatter-svg .point-value { fill:currentColor; font:500 13px var(--lb-mono,monospace) }
+
+@container (max-width:560px) {
+  #lb-usage-plot .usage-controls {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding-bottom:16px;
+  }
+  #lb-usage-plot button { padding:8px 3px }
+  #lb-usage-plot .scatter-panel { margin-top:16px; padding:12px 8px 10px }
+  #lb-usage-plot .scatter-note { padding:0 4px; margin-bottom:10px; font-size:14px }
+  #lb-usage-plot .scatter-note span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+}

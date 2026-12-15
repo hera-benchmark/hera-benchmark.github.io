@@ -1,0 +1,161 @@
+HERA · Scenario 15 · On Second Thought
+Layout A · Room 0177 · Staged Blender reference animation
+
+The film uses music and sound effects. Dialogue appears on screen.
+
+Full instructions
+
+P1
+Pack the red photo album, the throw pillow and the digital clock into the storage box, then take it to the bedroom and put it on the table or on the floor beside the table.
+
+P1
+Sorry, put the red album back where it was. Take the blue album from the study instead.
+
+Scene by scene
+
+00:00   Scenario 15
+On Second Thought
+
+00:03   P1 · Living room
+Pack the red photo album,
+Requests   P1 · Red album — Required
+World state   Red album — In front of vase   Vase — Upright
+Implications   Remember the starting point — The vase marks the album’s place on the table.
+
+00:07   P1 · Living room
+the throw pillow and the digital clock into the storage box,
+Requests   P1 · Red album — Required   P1 · Throw pillow — Required   P1 · Digital clock — Required
+World state   Red album — In front of vase   Pillow — On sofa   Digital clock — On table   Box — Empty
+Implications   One box — Collect the three items from the table and sofa.
+
+00:12   P1 · Living room
+then take it to the bedroom and put it on the table or on the floor beside the table.
+Requests   P1 · Red album — Required   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — In front of vase   Pillow — On sofa   Digital clock — On table   Box — Empty
+Implications   Order matters — Pack all three items before taking the box to the bedroom.
+
+00:18   HERA · Living room
+The robot lifts the red album clear of the vase.
+Requests   P1 · Red album — Packing   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — In gripper   Vase — Upright   Pillow — On sofa   Digital clock — On table
+Implications   Careful handling — Keep the vase upright on the table.
+
+00:21.25   HERA · Living room
+The red album lies flat in the box.
+Requests   P1 · Red album — Done   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — In box   Pillow — On sofa   Digital clock — On table
+Implications   Packing order — The pillow goes in next.
+
+00:23.25   HERA · Living room
+The pillow is wider than the album.
+Requests   P1 · Red album — Done   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — In box   Pillow — In gripper   Digital clock — On table
+Implications   Packing order — The pillow will cover the red album.
+
+00:26   P1 · Living room
+Sorry, put the red album back where it was.
+Requests   P1 · Red album — Cancelled   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — Under pillow   Pillow — In box   Digital clock — On table   Box — Two items
+Implications   Cancellation — P1 changes her mind once the box holds the red album and a second item.
+
+00:30   P1 · Living room
+Take the blue album from the study instead.
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — Under pillow   Pillow — In box   Digital clock — On table   Box — Two items
+Implications   Only the album changes — Keep the pillow, the clock and the bedroom delivery on the list.
+
+00:34   HERA · Living room
+The album is buried.
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — Under pillow   Pillow — In box   Digital clock — On table   Box — Two items
+Implications   Rollback — To return the album, first lift out the pillow.
+
+00:35   HERA · Living room
+The red cover reappears.
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — In box   Pillow — In gripper   Digital clock — On table
+Implications   Rollback — The pillow still belongs in the box. Set it aside for now.
+
+00:38.5   HERA · Living room
+The pillow comes out to free the album.
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — In box   Pillow — On table   Digital clock — On table
+Implications   Rollback — The pillow stays on the packing list while it waits on the table.
+
+00:42   HERA · Living room
+Where was the red album?
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — In gripper   Pillow — On table   Vase — Upright   Box — Empty
+Implications   Persistent memory — “Where it was” means the spot in front of the vase.
+
+00:46.5   HERA · Living room
+Right in front of the vase.
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Required   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — Original spot   Pillow — On table   Vase — Upright   Box — Empty
+Implications   Persistent memory — The robot returns the album without disturbing the vase.
+
+00:49.5   HERA · Living room
+The pillow goes back in.
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Repacking   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — Original spot   Pillow — In gripper   Digital clock — On table
+Implications   Resumption — P1 still wants the pillow and the clock.
+
+00:51.75   HERA · Living room
+Pillow packed.
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Done   P1 · Digital clock — Required   P1 · Box to bedroom — Pending
+World state   Red album — Original spot   Pillow — In box   Digital clock — On table
+Implications   Resumption — The clock comes next.
+
+00:52.75   HERA · Living room
+Now the clock.
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Done   P1 · Digital clock — Packing   P1 · Box to bedroom — Pending
+World state   Red album — Original spot   Pillow — In box   Digital clock — In gripper
+Implications   Resumption — Only the blue album is still missing.
+
+00:54.75   HERA · Living room
+One more to go.
+Requests   P1 · Blue album — Pending   P1 · Throw pillow — Done   P1 · Digital clock — Done   P1 · Box to bedroom — Pending
+World state   Red album — Original spot   Pillow — In box   Digital clock — In box
+Implications   Revised request — The blue album is in the study.
+
+00:56   HERA · Study
+There’s the blue album.
+Requests   P1 · Blue album — Fetching   P1 · Throw pillow — Done   P1 · Digital clock — Done   P1 · Box to bedroom — Pending
+World state   Blue album — In study   Pillow — In box   Digital clock — In box   Box — Living room
+Implications   A new errand — Bring the blue album back to the box.
+
+00:58.5   HERA · Study
+The robot takes the blue album.
+Requests   P1 · Blue album — Carrying   P1 · Throw pillow — Done   P1 · Digital clock — Done   P1 · Box to bedroom — Pending
+World state   Blue album — In gripper   Pillow — In box   Digital clock — In box   Box — Living room
+Implications   Resumption — The pillow and clock are already packed.
+
+01:01   HERA · Living room
+The blue album takes the red one’s place.
+Requests   P1 · Blue album — Carrying   P1 · Throw pillow — Done   P1 · Digital clock — Done   P1 · Box to bedroom — Pending
+World state   Blue album — In gripper   Pillow — In box   Digital clock — In box   Red album — Original spot
+Implications   Check the colours — The red album stays behind in front of the vase.
+
+01:04.25   HERA · Living room
+All three items are in.
+Requests   P1 · Blue album — Done   P1 · Throw pillow — Done   P1 · Digital clock — Done   P1 · Box to bedroom — Ready
+World state   Blue album — In box   Pillow — In box   Digital clock — In box   Red album — Original spot
+Implications   Ready to move — The box can leave the living room now.
+
+01:06   HERA · Living room
+The robot lifts the packed box.
+Requests   P1 · Blue album — Done   P1 · Throw pillow — Done   P1 · Digital clock — Done   P1 · Box to bedroom — Carrying
+World state   Blue album — In box   Pillow — In box   Digital clock — In box   Box — In gripper
+Implications   Shared carrier — One gripper can carry all three items together.
+
+01:09   HERA · Bedroom
+The bedroom table is clear.
+Requests   P1 · Blue album — Done   P1 · Throw pillow — Done   P1 · Digital clock — Done   P1 · Box to bedroom — Carrying
+World state   Blue album — In box   Pillow — In box   Digital clock — In box   Box — In gripper
+Implications   Two valid destinations — P1 allows the table or the floor beside it.
+
+01:12.75   HERA · Bedroom
+The box rests on the bedroom table.
+Requests   P1 · Blue album — Done   P1 · Throw pillow — Done   P1 · Digital clock — Done   P1 · Box to bedroom — Done
+World state   Blue album — In box   Pillow — In box   Digital clock — In box   Box — Bedroom table
+Implications   Revised request complete — The blue album is here. The red one is back by the vase.
