@@ -10,110 +10,116 @@
   const coordinated = new Set(patterns.flatMap(row => row.members)).size;
   const byName = new Map([...motifs, ...patterns].map(row => [row.label, row]));
   const controls = [...root.querySelectorAll('.stage-frame')];
+  const walkthrough = find('#walkthrough');
   const stage = find('#sd-stage');
   const play = find('#sd-play');
 
-  // The first scene is also available in the static document.
-  const moments = [
-    {
-      title: find('#sd-step-title').textContent,
-      summary: find('#sd-summary').textContent,
-      alt: stage.alt,
-      inference: find('#sd-inference').textContent,
-      action: find('#sd-action').textContent,
-      motifs: ['Precondition', 'Safety & Protection'],
-      patterns: ['Preemption & Resumption', 'Priority & Deadline']
-    },
-    {
-      title: 'The drawer reveals a spare razor',
-      summary: 'While collecting P2’s perfume and comb in the ensuite, the robot opens a drawer and finds a razor.',
-      alt: 'A spare manual razor lies beside the perfume in the open vanity drawer.',
-      inference: 'The razor can replace P1’s shaver. P2’s errand has revealed a way to finish P1’s request.',
-      action: 'Keep P1’s request open. Take the razor along and resume his errand after delivering P2’s items.',
-      motifs: ['Improvisation', 'Cross-Request Coupling'],
-      patterns: ['Preemption & Resumption']
-    },
-    {
-      title: 'One gripper, three items',
-      summary: 'The robot has a razor, a comb and a bottle of perfume to deliver. An empty caddy sits on the counter.',
-      alt: 'The robot grasps the handle of the caddy holding the razor, perfume and comb.',
-      inference: 'The caddy turns three separate objects into a load the robot can lift with one gripper.',
-      action: 'Carry all three items together. Leave the perfume and comb on P2’s desk, then take the razor to P1.',
-      motifs: ['Improvisation'],
-      patterns: ['Batching & Repurposing']
+  // The three-photo walkthrough is optional. The overview now tells this story with the film
+  // (example-video.js), and the matrix and workload chart below work without it.
+  if (walkthrough && stage && play) {
+    // The first scene is also available in the static document.
+    const moments = [
+      {
+        title: find('#sd-step-title').textContent,
+        summary: find('#sd-summary').textContent,
+        alt: stage.alt,
+        inference: find('#sd-inference').textContent,
+        action: find('#sd-action').textContent,
+        motifs: ['Precondition', 'Safety & Protection'],
+        patterns: ['Preemption & Resumption', 'Priority & Deadline']
+      },
+      {
+        title: 'The drawer reveals a spare razor',
+        summary: 'While collecting P2’s perfume and comb in the ensuite, the robot opens a drawer and finds a razor.',
+        alt: 'A spare manual razor lies beside the perfume in the open vanity drawer.',
+        inference: 'The razor can replace P1’s shaver. P2’s errand has revealed a way to finish P1’s request.',
+        action: 'Keep P1’s request open. Take the razor along and resume his errand after delivering P2’s items.',
+        motifs: ['Improvisation', 'Cross-Request Coupling'],
+        patterns: ['Preemption & Resumption']
+      },
+      {
+        title: 'One gripper, three items',
+        summary: 'The robot has a razor, a comb and a bottle of perfume to deliver. An empty caddy sits on the counter.',
+        alt: 'The robot grasps the handle of the caddy holding the razor, perfume and comb.',
+        inference: 'The caddy turns three separate objects into a load the robot can lift with one gripper.',
+        action: 'Carry all three items together. Leave the perfume and comb on P2’s desk, then take the razor to P1.',
+        motifs: ['Improvisation'],
+        patterns: ['Batching & Repurposing']
+      }
+    ];
+    let step = 0;
+    let timer;
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      play.classList.remove('is-playing');
+      play.setAttribute('aria-label', 'Play walkthrough');
     }
-  ];
-  let step = 0;
-  let timer;
-  function stop() {
-    clearInterval(timer);
-    timer = null;
-    play.classList.remove('is-playing');
-    play.setAttribute('aria-label', 'Play walkthrough');
-  }
 
-  function show(index) {
-    step = (index + moments.length) % moments.length;
-    const moment = moments[step];
-    controls.forEach((control, i) => {
-      control.classList.toggle('is-active', i === step);
-      control.setAttribute('aria-pressed', String(i === step));
-    });
-    root.querySelectorAll('.frame-link').forEach((link, i) => link.classList.toggle('is-lit', i < step));
-    stage.src = controls[step].querySelector('img').getAttribute('src');
-    stage.alt = moment.alt;
-    find('#sd-step-num').textContent = `${pad(step + 1)} / ${pad(moments.length)}`;
-    find('#sd-step-title').textContent = moment.title;
-    for (const key of ['summary','inference','action']) find('#sd-' + key).textContent = moment[key];
-    for (const type of ['motifs','patterns']) {
-      const symbol = type === 'motifs' ? 'dot-copper' : 'stroke-ice';
-      const tags = moment[type].map(label => {
-        const link = document.createElement('a');
-        link.href = '#matrix';
-        link.className = 'tag-item';
-        link.title = byName.get(label).definition;
-        link.innerHTML = `<span class="${symbol}"></span>`;
-        link.append(label);
-        link.addEventListener('click', () => {
-          stop();
-          selected.clear();
-          selected.add(label);
-          filterRows(label);
-        });
-        return link;
+    function show(index) {
+      step = (index + moments.length) % moments.length;
+      const moment = moments[step];
+      controls.forEach((control, i) => {
+        control.classList.toggle('is-active', i === step);
+        control.setAttribute('aria-pressed', String(i === step));
       });
-      find('#sd-' + type).replaceChildren(...tags);
+      root.querySelectorAll('.frame-link').forEach((link, i) => link.classList.toggle('is-lit', i < step));
+      stage.src = controls[step].querySelector('img').getAttribute('src');
+      stage.alt = moment.alt;
+      find('#sd-step-num').textContent = `${pad(step + 1)} / ${pad(moments.length)}`;
+      find('#sd-step-title').textContent = moment.title;
+      for (const key of ['summary','inference','action']) find('#sd-' + key).textContent = moment[key];
+      for (const type of ['motifs','patterns']) {
+        const symbol = type === 'motifs' ? 'dot-copper' : 'stroke-ice';
+        const tags = moment[type].map(label => {
+          const link = document.createElement('a');
+          link.href = '#matrix';
+          link.className = 'tag-item';
+          link.title = byName.get(label).definition;
+          link.innerHTML = `<span class="${symbol}"></span>`;
+          link.append(label);
+          link.addEventListener('click', () => {
+            stop();
+            selected.clear();
+            selected.add(label);
+            filterRows(label);
+          });
+          return link;
+        });
+        find('#sd-' + type).replaceChildren(...tags);
+      }
+      if (!reduced.matches) {
+        stage.animate([{opacity:0.62}, {opacity:1}], {duration:250});
+      }
     }
-    if (!reduced.matches) {
-      stage.animate([{opacity:0.62}, {opacity:1}], {duration:250});
-    }
-  }
 
-  function choose(index) { stop(); show(index); }
-  controls.forEach((button,i) => button.addEventListener('click', () => choose(i)));
-  find('#sd-prev').addEventListener('click', () => choose(step - 1));
-  find('#sd-next').addEventListener('click', () => choose(step + 1));
-  find('#sd-reset').addEventListener('click', () => choose(0));
-  play.addEventListener('click', () => {
-    if (timer) return stop();
-    if (step === moments.length - 1) show(0);
-    play.classList.add('is-playing');
-    play.setAttribute('aria-label', 'Pause walkthrough');
-    timer = setInterval(() => {
-      show(step + 1);
-      if (step === moments.length - 1) stop();
-    }, 5000);
-  });
-  find('#walkthrough').addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const index = {ArrowLeft:step - 1, ArrowRight:step + 1, Home:0, End:moments.length - 1}[event.key];
-    if (index === undefined) return;
-    event.preventDefault();
-    choose(index);
-    if (event.target.closest('.stage-frame')) controls[step].focus({preventScroll:true});
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
-  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(find('#walkthrough'));
+    function choose(index) { stop(); show(index); }
+    controls.forEach((button,i) => button.addEventListener('click', () => choose(i)));
+    find('#sd-prev').addEventListener('click', () => choose(step - 1));
+    find('#sd-next').addEventListener('click', () => choose(step + 1));
+    find('#sd-reset').addEventListener('click', () => choose(0));
+    play.addEventListener('click', () => {
+      if (timer) return stop();
+      if (step === moments.length - 1) show(0);
+      play.classList.add('is-playing');
+      play.setAttribute('aria-label', 'Pause walkthrough');
+      timer = setInterval(() => {
+        show(step + 1);
+        if (step === moments.length - 1) stop();
+      }, 5000);
+    });
+    walkthrough.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const index = {ArrowLeft:step - 1, ArrowRight:step + 1, Home:0, End:moments.length - 1}[event.key];
+      if (index === undefined) return;
+      event.preventDefault();
+      choose(index);
+      if (event.target.closest('.stage-frame')) controls[step].focus({preventScroll:true});
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(walkthrough);
+    show(0);
+  }
 
   // Build the grid once. Filtering changes emphasis, never the order of the columns.
   const selected = new Set();
@@ -335,6 +341,16 @@
     markPins();
   });
   filters.open = !compact.matches;
-  show(0);
   filterRows();
+
+  // Other parts of the page (the film walkthrough) can filter the matrix by one motif or pattern.
+  window.HERA_SELECT_MOTIF = label => {
+    if (!byName.has(label)) return false;
+    selected.clear();
+    selected.add(label);
+    filters.open = true;
+    filterRows(label);
+    find('#matrix').scrollIntoView({block:'start', behavior:reduced.matches ? 'auto' : 'smooth'});
+    return true;
+  };
 })();

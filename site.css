@@ -8,11 +8,15 @@
   --apricot:#ffb067;
   --blaze:#ff652c;
   --violet:#793dc3;
-  --header-height:74px;
+  /* --nav-height is the primary bar. --header-height is everything pinned above the content:
+     pages with a sticky sub-navigation add --subnav-height to it inside <main>. */
+  --nav-height:74px;
+  --subnav-height:0px;
+  --header-height:var(--nav-height);
   font:400 16px/1.55 Inter,Arial,sans-serif;
   color:var(--ink); background:var(--navy);
   -webkit-font-smoothing:antialiased;
-  scroll-padding-top:calc(var(--header-height) + 16px);
+  scroll-padding-top:calc(var(--nav-height) + var(--subnav-height) + 16px);
 }
 * { box-sizing:border-box }
 body,h1,h2,h3,p,dl,dd,ol,ul,figure { margin:0 }
@@ -28,13 +32,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .skip-link { position:fixed; top:-100px; background:var(--navy); padding:14px; z-index:200 }
 .skip-link:focus { top:0 }
 .wrap, .nav-wrap { width:min(90%,1200px); margin:auto }
-.navigation { position:sticky; top:0; z-index:30; background:rgba(4,20,50,.97); border-block:1px solid var(--line) }
+.navigation {
+  position:sticky; top:0; z-index:40; background:rgba(4,20,50,.90); border-block:1px solid var(--line);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+}
 .nav-wrap,.foot .wrap,#nav-links,.home-name,.menu-toggle { display:flex; align-items:center }
-.nav-wrap { justify-content:space-between; min-height:calc(var(--header-height) - 2px) }
+/* The gap is a floor: the brand never shrinks, so the links can never run into "Metacognition". */
+.nav-wrap { justify-content:space-between; gap:clamp(28px,3.5vw,56px); min-height:calc(var(--nav-height) - 2px) }
 .navigation a,.foot a { text-decoration:none; color:inherit }
-.home-name { gap:6px; font:700 24px 'Hanken Grotesk',sans-serif; letter-spacing:.045em }
+.home-name { gap:6px; flex-shrink:0; font:700 24px 'Hanken Grotesk',sans-serif; letter-spacing:.045em }
 .home-name > img { margin-left:-5px; mix-blend-mode:lighten }
-#nav-links { gap:clamp(13px,1.65vw,26px); font-size:14px; color:var(--muted) }
+#nav-links { gap:clamp(16px,1.8vw,28px); font-size:14px; color:var(--muted) }
 .home-name .mc-brand {--mc-width:156px; margin-left:22px}
 .home-name .mc-brand::before {
   content:''; position:absolute; right:calc(100% + 14px); top:6%; height:88%; width:1px; background:#486283;
@@ -78,8 +86,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .illustrated .filters { max-width:73% }
 }
 @media (max-width:1139px) {
-  :root { --header-height:63px }
-  .nav-wrap { flex-wrap:wrap }
+  :root { --nav-height:63px }
+  .nav-wrap { flex-wrap:wrap; gap:0 }
   .menu-toggle { gap:10px; border:none; background:none; padding:10px 0 10px 16px; font-size:15px; min-height:44px }
   .menu-toggle span { width:9px; height:9px; border-right:1.5px solid; border-bottom:1.5px solid; transform:translateY(-2px) rotate(45deg) }
   .menu-toggle[aria-expanded="true"] span { transform:translateY(2px) rotate(225deg) }
@@ -97,10 +105,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
 }
+@media (min-width:1140px) {
+  #nav-links { white-space:nowrap }
+}
+/* Pages that still carry the longer legacy link list keep the compact fit on narrow desktops. */
 @media (min-width:1140px) and (max-width:1280px) {
-  .nav-wrap {width:95%}
-  #nav-links {gap:1.2vw; font-size:13px}
-  .home-name .mc-brand {--mc-width:142px}
+  .nav-wrap:has(#nav-links > a:nth-child(7)) { width:95%; gap:20px }
+  .nav-wrap:has(#nav-links > a:nth-child(7)) #nav-links { gap:1.2vw; font-size:13px }
+  .nav-wrap:has(#nav-links > a:nth-child(7)) .mc-brand { --mc-width:142px }
 }
 @media (max-width:420px) {
   .menu-toggle {padding-left:5px; gap:7px}

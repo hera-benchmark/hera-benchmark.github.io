@@ -1,17 +1,21 @@
-/* Approved overview frame, sized from its 1440 x 790 reference. */
+/* Approved overview frame, sized from its 1440 x 790 reference. It fills the first screen below the pinned navigation. */
 .stage-hero {
-  width:100%; min-height:100vh; min-height:100svh; position:relative; display:grid; align-items:center;
+  width:100%; min-height:calc(100vh - var(--header-height)); min-height:calc(100svh - var(--header-height));
+  position:relative; display:grid; align-items:center;
   overflow:hidden; isolation:isolate; background:var(--navy);
+  /* One hero unit is 1vw, or less on short screens so the whole frame still fits under the navigation. */
+  --hero-u:min(1vw,(100vh - var(--header-height)) / 61);
+  --hero-u:min(1vw,(100svh - var(--header-height)) / 61);
 }
 .engraving { mix-blend-mode:lighten; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; z-index:-1 }
 .stage-inner { width:100%; max-width:1600px; margin:0 auto; position:relative }
 .hero-content {
-  position:relative; width:50.69445%; padding:38px 0; display:flex; flex-direction:column;
+  position:relative; width:50.69445%; padding:clamp(18px,2.6 * var(--hero-u),38px) 0; display:flex; flex-direction:column;
   align-items:center; justify-content:center; text-align:center;
 }
-.hero-company {--mc-width:clamp(155px,14vw,224px); margin-bottom:22px}
+.hero-company {--mc-width:clamp(155px,14 * var(--hero-u),224px); margin-bottom:clamp(12px,1.5 * var(--hero-u),22px)}
 .hero-wordmark-wrap {
-  position:relative; width:min(90%,430px); height:clamp(90px,8.681vw,125px); margin-bottom:18px;
+  position:relative; width:min(90%,430px); height:clamp(78px,8.681 * var(--hero-u),125px); margin-bottom:clamp(8px,1.25 * var(--hero-u),18px);
   display:flex; align-items:center; justify-content:center;
 }
 .hero-wordmark-wrap::before {
@@ -19,20 +23,20 @@
   background:radial-gradient(ellipse at 50% 48%,rgba(255,112,40,.28),rgba(121,61,195,.22) 45%,rgba(2,3,22,0) 74%);
   filter:blur(36px); z-index:-1; pointer-events:none;
 }
-.research-letters { display:flex; height:clamp(80px,8.056vw,116px); align-items:center; justify-content:center; gap:12px }
+.research-letters { display:flex; height:clamp(70px,8.056 * var(--hero-u),116px); align-items:center; justify-content:center; gap:12px }
 .research-letters img { height:100%; width:auto; filter:url(#orange) }
-.hero-spark { width:14px; height:14px; color:#ff5019; margin-bottom:22px; flex-shrink:0; filter:drop-shadow(0 0 10px rgba(255,80,25,.7)) }
+.hero-spark { width:14px; height:14px; color:#ff5019; margin-bottom:clamp(10px,1.5 * var(--hero-u),22px); flex-shrink:0; filter:drop-shadow(0 0 10px rgba(255,80,25,.7)) }
 .hero-title {
-  font-size:clamp(34px,4.028vw,58px); line-height:1.08; font-weight:400; letter-spacing:-.035em;
-  color:#f4f4f7; padding:0 12px; margin-bottom:30px;
+  font-size:clamp(30px,4.028 * var(--hero-u),58px); line-height:1.08; font-weight:400; letter-spacing:-.035em;
+  color:#f4f4f7; padding:0 12px; margin-bottom:clamp(14px,2.1 * var(--hero-u),30px);
 }
 .reveal-line-wrap { display:block; padding-bottom:.08em; margin-bottom:-.08em }
 .question-sub {
-  width:min(91%,660px); text-wrap:balance; font-size:clamp(18px,1.945vw,28px);
-  line-height:1.393; font-weight:300; letter-spacing:-.4px; color:#b7c5dd; margin-bottom:30px;
+  width:min(91%,660px); text-wrap:balance; font-size:clamp(16px,1.945 * var(--hero-u),28px);
+  line-height:1.393; font-weight:300; letter-spacing:-.4px; color:#b7c5dd; margin-bottom:clamp(16px,2.1 * var(--hero-u),30px);
 }
 .btn-explore {
-  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:258px; height:62px;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-width:258px; height:clamp(50px,4.3 * var(--hero-u),62px);
   padding:19px 32px; border-radius:12px; font-size:20px; line-height:24px; font-weight:400;
   letter-spacing:-.3px; text-decoration:none; background:#142d55; border:1px solid #587197; color:#f4f4f7;
   box-shadow:0 0 14px 3px rgba(164,122,246,.34); transition:box-shadow 220ms ease,transform 120ms ease;
@@ -49,11 +53,10 @@
   .engraving { object-fit:contain; object-position:center; mask-image:linear-gradient(to bottom,transparent 0%,black 10%,black 90%,transparent 100%) }
 }
 @media (max-width:1100px) {
-  .stage-hero { min-height:min(100svh,800px) }
-  .hero-content { padding:38px 0 }
-  .hero-wordmark-wrap { margin-bottom:10px }
-  .hero-spark { margin-bottom:14px }
-  .hero-title { margin-bottom:22px }
+  .stage-hero { min-height:min(100svh - var(--header-height),800px) }
+  .hero-wordmark-wrap { margin-bottom:clamp(6px,.95 * var(--hero-u),10px) }
+  .hero-spark { margin-bottom:clamp(8px,1.3 * var(--hero-u),14px) }
+  .hero-title { margin-bottom:clamp(12px,2.1 * var(--hero-u),22px) }
   .question-sub { color:#b4b4c9 }
   .btn-explore { min-width:0; padding:14px 20px; height:auto; font-size:17px }
 }
@@ -77,9 +80,41 @@
 }
 @keyframes arrive { from { opacity:0; translate:0 14px } to { opacity:1; translate:0 0 } }
 
-.chapter { padding:clamp(64px,7.25vw,110px) 0; border-bottom:1px solid var(--line) }
+/* Overview chapter bar: pinned under the primary navigation, with the current chapter marked by benchmark.js. */
+:root:has(.subnav) { --subnav-height:46px }
+:root.has-subnav { --subnav-height:46px }
+/* Sticky parts inside the chapters (the matrix header, for one) clear both bars. */
+.subnav ~ main { --header-height:calc(var(--nav-height) + var(--subnav-height)) }
+.subnav {
+  position:sticky; top:var(--header-height); z-index:29; height:var(--subnav-height);
+  background:rgba(8,26,58,.88); border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+}
+.subnav-wrap {
+  position:relative; width:min(90%,1200px); height:100%; margin:auto; display:flex; gap:clamp(18px,2.4vw,34px);
+  overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; scroll-behavior:smooth;
+}
+.subnav-wrap::-webkit-scrollbar { display:none }
+.subnav a {
+  flex:none; display:inline-flex; align-items:center; padding:2px 1px 0; border-bottom:2px solid transparent;
+  font-size:13.5px; letter-spacing:.01em; white-space:nowrap; color:var(--muted); text-decoration:none;
+  transition:color 160ms ease,border-color 160ms ease;
+}
+.subnav a:hover { color:var(--ink) }
+.subnav a[aria-current] { color:var(--apricot); border-bottom-color:var(--apricot) }
+.subnav a:focus-visible { outline-offset:-3px }
+@media (max-width:760px) {
+  .subnav-wrap { width:100%; padding-inline:5%; gap:20px;
+    mask-image:linear-gradient(to right,transparent,black 5%,black calc(100% - 34px),transparent) }
+  .subnav-wrap::after { content:''; flex:none; width:14px }
+}
+
+/* Chapters carry their own top padding, so a jump lands them flush under the pinned bars. */
+.chapter { padding:clamp(64px,7.25vw,110px) 0; border-bottom:1px solid var(--line); scroll-margin-top:-16px }
 .chapter:last-child { border:0 }
-#h01 { padding-top:clamp(36px,4vw,64px); scroll-margin-top:-16px }
+#about.chapter { padding:clamp(48px,5.5vw,78px) 0 }
+#h01 { padding-top:clamp(36px,4vw,64px) }
+#route { display:block; height:0 }
 #h01 .lead { max-width:85ch }
 .chapter h3 { font-size:clamp(22px,2vw,30px); font-weight:400; letter-spacing:-.03em; line-height:1.2 }
 .chapter h3 + p { color:var(--muted); margin-top:18px; font-size:clamp(16px,1.3vw,18px) }
@@ -132,10 +167,42 @@
 .route summary::marker { color:var(--apricot) }
 .route img { display:block; width:100%; background:white; border-radius:12px; margin-block:18px; padding:1.6%; cursor:zoom-in }
 .route figcaption { color:var(--muted); font-size:15px }
-.numbers { display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; padding:36px 0 40px;
-  margin:46px 0 64px; border-block:1px solid var(--line); color:var(--muted) }
-.numbers div { display:flex; flex-direction:column-reverse; gap:4px }
-.numbers dd { font:400 clamp(50px,6vw,88px)/1.1 'Hanken Grotesk',sans-serif; color:var(--apricot); letter-spacing:-.04em }
+/* Five headline figures as one card: equal columns with hairline dividers, closing the About chapter. */
+.numbers {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin:32px 0 0; padding:24px 0;
+  border:1px solid var(--line); border-radius:14px; color:var(--muted);
+  background:linear-gradient(180deg,rgba(11,32,67,.72),rgba(11,32,67,.36));
+}
+.numbers > div { padding:4px clamp(14px,2vw,28px); display:flex; flex-direction:column-reverse; gap:6px }
+.numbers > div + div { border-left:1px solid var(--line) }
+.numbers dt { font-size:14px; line-height:1.3; letter-spacing:.01em }
+.numbers dd { font:400 clamp(40px,4.6vw,64px)/1 'Hanken Grotesk',sans-serif; color:var(--apricot); letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+
+/* Evaluation summary: the five reported metrics and the two ways onward. */
+.metric-strip { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:32px }
+.metric-strip > div {
+  padding:18px 18px 20px; border:1px solid var(--line); border-radius:14px;
+  background:linear-gradient(180deg,rgba(11,32,67,.72),rgba(11,32,67,.36));
+}
+.metric-strip dt { font-size:14px; font-weight:500; line-height:1.3; color:var(--ink) }
+.metric-strip abbr {
+  display:block; margin-bottom:6px; font:500 clamp(26px,2.4vw,32px)/1 'Hanken Grotesk',sans-serif;
+  letter-spacing:-.01em; color:var(--apricot); text-decoration:none;
+}
+.metric-strip dd { margin-top:8px; font-size:14px; line-height:1.45; color:var(--muted); text-wrap:pretty }
+.action-row { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px }
+#evaluation .lead strong { font-weight:500; color:var(--ink) }
+@media (max-width:1020px) {
+  .metric-strip { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .metric-strip > div { grid-column:span 2 }
+  .metric-strip > div:nth-child(n+4) { grid-column:span 3 }
+}
+@media (max-width:620px) {
+  .metric-strip { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+  .metric-strip > div, .metric-strip > div:nth-child(n+4) { grid-column:auto; padding:14px 14px 16px }
+  .metric-strip > div:last-child { grid-column:1/-1 }
+  .action-row { flex-direction:column; align-items:stretch; margin-top:24px }
+}
 .split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(52px,9vw,145px) }
 .distribution { align-items:center }
 .distribution ul { padding:0 }
@@ -145,7 +212,7 @@
 .distribution li span { background:var(--line); height:8px; border-radius:8px }
 .distribution li span::after { content:''; display:block; background:var(--blaze); width:var(--amount); height:100%; border-radius:inherit }
 .distribution strong { font:400 22px 'Hanken Grotesk',sans-serif; text-align:right }
-/* Research Resources shares the About grid, so size its rows to the column. */
+/* Research Resources */
 .resources-section {
   --ink: #f2f6f8;
   --muted: #8290a4;
@@ -346,11 +413,19 @@
 @media (max-width:940px) {
   .split { gap:48px }
 }
+@media (max-width:759px) {
+  .numbers { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:22px; margin-top:26px; padding:20px 0 }
+  .numbers > div:nth-child(3n+1) { border-left:0 }
+  .numbers dd { font-size:clamp(34px,8.6vw,46px) }
+}
+@media (max-width:479px) {
+  .numbers { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .numbers > div:nth-child(n) { border-left:1px solid var(--line) }
+  .numbers > div:nth-child(odd) { border-left:0 }
+}
 @media (max-width:740px) {
   .split { grid-template-columns:1fr }
   .distribution { gap:20px }
-  .numbers { margin:30px 0 48px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px 12px; font-size:14px }
-  .numbers dd { font-size:clamp(38px,9vw,48px) }
   .distribution li { grid-template-columns:116px 1fr 24px; gap:14px }
 }
 @media (max-width:520px) {
@@ -359,5 +434,5 @@
   #h01 .section-title { margin-top:8px; font-size:8vw }
   #h01 .lead { margin:12px 0 18px; font-size:16px; line-height:1.42 }
   .chapter h3+p { margin-top:10px }
-  .numbers { font-size:13px }
+  .numbers dt { font-size:13px }
 }

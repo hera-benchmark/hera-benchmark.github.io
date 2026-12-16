@@ -72,7 +72,8 @@
     svg.innerHTML = paths;
   }
 
-  window.mountStoryboard = (root, scene) => {
+  // options.logic opens the scenario logic first; options.onView hears each switch the reader makes.
+  window.mountStoryboard = (root, scene, options = {}) => {
     const $ = id => root.querySelector('#'+id);
     const {shots,from,to} = scene, count=shots.length;
     const controller = new AbortController();
@@ -250,7 +251,10 @@
       });
     }
     click('enlarged',()=>$('enlarged').close());
-    click('mode-switch',()=>changeView(logic.hidden));
+    click('mode-switch',()=>{
+      changeView(logic.hidden);
+      options.onView?.(!logic.hidden);
+    });
     click('evidenceBtn',()=>compare(!evidence.classList.contains('is-open')));
     function closeEvidence() {
       compare(false);
@@ -294,7 +298,7 @@
     const observer=new ResizeObserver(layout);
     observer.observe(grid);
     document.fonts.ready.then(layout);
-    changeView(false);
+    changeView(Boolean(options.logic));
     return {destroy() {
       pause();
       $('enlarged').close();

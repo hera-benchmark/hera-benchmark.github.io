@@ -3,22 +3,24 @@
 
   const root = document.getElementById('lb-usage-plot');
   const { agents, colors, select } = window.HeraBoard;
+  // Keep the original agent indices for linking, even though the chart is a subset.
+  const archive = agents.flatMap(({ name, usage }, idx) => usage ? [{ name, idx, ...usage }] : []);
   const metrics = {
-    cost: { label:'API cost', axis:'estimated API cost per episode (USD)', step:1, format:v => '$' + v.toFixed(2) },
-    minutes: { label:'Wall time', axis:'wall time per episode (min)', step:5, format:v => v.toFixed(1) + ' min' },
-    calls: { label:'Tool calls', axis:'tool calls per episode', step:10, format:v => v.toFixed(1) + ' calls' },
+    cost: { label:'Cost (USD)', axis:'cost per episode (USD)', step:1, format:v => '$' + v.toFixed(2) },
+    minutes: { label:'Wall-clock (min)', axis:'wall-clock time per episode (min)', step:10, format:v => v + ' min' },
+    calls: { label:'Tool calls', axis:'tool calls per episode', step:10, format:v => v + ' calls' },
     tokens: { label:'Tokens (M)', axis:'tokens per episode (millions)', step:1, format:v => v.toFixed(2) + 'M' }
   };
 
   root.innerHTML = `
     <div class="usage-controls" role="group" aria-label="Usage per episode">
       ${Object.entries(metrics).map(([key, metric]) =>
-        `<button type="button" data-usage="${key}">${metric.label}</button>`
+        `<button type="button" data-usage="${key}" aria-pressed="${key === 'cost'}">${metric.label}</button>`
       ).join('')}
     </div>
     <div class="scatter-panel">
       <div class="scatter-note" id="scatter-subtitle" aria-live="polite">Success rate (%)<span></span></div>
-      <svg id="scatter-svg" role="group" aria-labelledby="lb-usage scatter-subtitle"></svg>
+      <svg id="scatter-svg" role="group" aria-labelledby="lb-earlier scatter-subtitle"></svg>
     </div>`;
 
   const svg = root.querySelector('svg');
@@ -35,7 +37,7 @@
   }
 
   const grid = draw(svg, 'g', { class:'usage-grid', 'aria-hidden':true });
-  const points = agents.map((agent, i) => {
+  const points = archive.map(({idx:i}) => {
     const group = draw(svg, 'g', {
       class:'scatter-point-group', 'data-agent-idx':i, color:colors[i],
       tabindex:0, role:'button', 'aria-pressed':false
@@ -51,10 +53,11 @@
   });
 
   document.addEventListener('hera:agent', ({ detail }) => {
+    const visible = archive.some(a => a.idx === detail);
     points.forEach((p, i) => {
-      const active = i === detail;
+      const active = archive[i].idx === detail;
       p.setAttribute('aria-pressed', String(active));
-      p.classList.toggle('dimmed', detail !== null && !active);
+      p.classList.toggle('dimmed', visible && !active);
     });
   });
 
@@ -67,44 +70,40 @@
     const left = narrow ? 40 : 74;
     const right = width - (narrow ? 16 : 42);
     const top = narrow ? 16 : 24;
-    const height = narrow ? 480 : 370;
+    const height = narrow ? 410 : 350;
     const bottom = top + height;
     const { step, format, axis } = metrics[metric];
-    const usage = agents.map(a => a.usage[metric]);
-    const xMin = Math.floor(Math.min(...usage) / step) * step;
-    const xMax = Math.ceil(Math.max(...usage) / step) * step;
-    const yMin = Math.floor(Math.min(...agents.map(a => a.sr)) / 5) * 5;
-    const yMax = Math.ceil(Math.max(...agents.map(a => a.sr)) / 5) * 5;
-    const x = v => left + (v - xMin) / (xMax - xMin) * (right - left);
-    const y = sr => bottom - (sr - yMin) / (yMax - yMin) * height;
+    const count = Math.ceil(Math.max(...archive.map(a => a[metric])) / step);
+    const x = v => left + v / (count * step) * (right - left);
+    const y = sr => bottom - sr / 50 * height;
     const middle = (top + bottom) / 2;
     svg.setAttribute('height', bottom + 60);
     grid.replaceChildren();
-    for (let v = yMin; v <= yMax; v += 5) {
-      draw(grid, 'line', { x1:left, y1:y(v), x2:right, y2:y(v), class:v === yMin ? 'origin' : '' });
+    for (let v = 0; v <= 50; v += 10) {
+      draw(grid, 'line', { x1:left, y1:y(v), x2:right, y2:y(v), class:v ? '' : 'origin' });
       draw(grid, 'text', { x:left-8, y:y(v)+5, 'text-anchor':'end' }, v + '%');
     }
-    for (let v = xMin; v <= xMax; v += step) {
-      draw(grid, 'line', { x1:x(v), y1:top, x2:x(v), y2:bottom, class:v === xMin ? 'origin' : '' });
-      draw(grid, 'text', { x:x(v), y:bottom+23, 'text-anchor':'middle' }, metric === 'cost' ? '$' + v : String(v));
+    for (let i = 0; i <= count; i++) {
+      const v = i * step;
+      draw(grid, 'line', { x1:x(v), y1:top, x2:x(v), y2:bottom, class:i ? '' : 'origin' });
+      draw(grid, 'text', { x:x(v), y:bottom+23, 'text-anchor':'middle' }, metric === 'cost' ? '$'+v : String(v));
     }
     if (!narrow) {
       draw(grid, 'text', {
         class:'axis', x:17, y:middle, 'text-anchor':'middle', transform:`rotate(-90 17 ${middle})`
       }, 'Success rate (%)');
     }
-    const shortLabel = {cost:'API cost (USD)', minutes:'Wall time (min)'}[metric] || metrics[metric].label;
     draw(grid, 'text', {
       class:'axis', x:narrow ? width / 2 : (left + right) / 2, y:bottom + 50, 'text-anchor':'middle'
-    }, narrow ? shortLabel + ' per episode' : 'Mean ' + axis);
+    }, narrow ? metrics[metric].label + ' per episode' : 'Mean ' + axis);
 
-    const coords = agents.map((a, i) => ({ x:x(usage[i]), y:y(a.sr) }));
+    const coords = archive.map(a => ({ x:x(a[metric]), y:y(a.sr) }));
     const occupied = coords.map(p => ({ x:p.x-15, y:p.y-15, w:30, h:30 }));
     points.forEach((group, i) => {
-      const a = agents[i];
+      const a = archive[i];
       const {x:cx, y:cy} = coords[i];
       const rate = a.sr.toFixed(1) + '%';
-      const value = format(usage[i]);
+      const value = format(a[metric]);
       group.setAttribute('aria-label', `${a.name}, ${rate} success rate, ${value} per episode`);
       group.replaceChildren();
       draw(group, 'circle', { class:'halo', cx, cy, r:14, fill:'currentColor', 'fill-opacity':.2 });
@@ -116,22 +115,16 @@
       const w = Math.ceil(Math.max(name.getComputedTextLength(), stat.getComputedTextLength()));
       const h = 36;
       const centered = Math.min(width - w - 2, Math.max(left, cx - w / 2));
-      const free = ([lx, ly]) => lx >= left && lx + w <= width - 2 && ly >= 0 && ly+h <= bottom &&
+      const free = ([lx, ly]) => lx >= left - 3 && lx + w <= width - 2 && ly >= 0 &&
         occupied.every(b => lx >= b.x+b.w+3 || lx+w+3 <= b.x || ly >= b.y+b.h+3 || ly+h+3 <= b.y);
-      // Keep adjacent agents legible when two means are nearly identical.
+      // Keep the two labels clear when their resource values nearly coincide.
       const sides = offset => [[cx+18, cy+offset], [cx-w-18, cy+offset]];
-      const above = [centered, cy-h-18];
       const positions = [
-        ...sides(-h/2), ...sides(-h*2/3), ...sides(-h), above,
-        [centered, cy+18], ...sides(4)
+        ...sides(-h), ...sides(-h/2), ...sides(-h/3),
+        [centered, cy-h-18], [centered, cy+18],
+        ...sides(4)
       ];
-      // On phones, save the space between crowded rows for the next agent.
-      if (narrow && coords[i+1]?.y - cy < h) positions.unshift(above);
-      let position = positions.find(free);
-      for (let gap = 24; !position && gap < height; gap += 6) {
-        position = [[centered, cy+gap], [centered, cy-h-gap]].find(free);
-      }
-      const [lx, ly] = position || above;
+      const [lx, ly] = positions.find(free) || [centered, cy+18+h+9];
       label.setAttribute('transform', `translate(${lx} ${ly})`);
       hitArea.setAttribute('width', w + 4);
       occupied.push({ x:lx, y:ly, w, h });

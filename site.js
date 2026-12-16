@@ -1,6 +1,7 @@
 (() => {
   const nav = document.querySelector('.navigation');
-  const menu = nav.querySelector('.menu-toggle');
+  const menu = nav && nav.querySelector('.menu-toggle');
+  if (!menu) return;
   const compact = matchMedia('(max-width:1139px)');
   const close = () => menu.setAttribute('aria-expanded','false');
   const sync = () => { menu.hidden = !compact.matches; close(); };
