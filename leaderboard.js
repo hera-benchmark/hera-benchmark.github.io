@@ -14,7 +14,8 @@
   const agents = rows.map((row, idx) => {
     const name = row.querySelector('th').textContent;
     const entry = usage.find(r => r.cells[0].textContent === name);
-    const [minutes, calls, tokens] = Array.from(entry.cells).slice(2).map(cell => Number(cell.textContent));
+    const [cost, minutes, calls, tokens] = Array.from(entry.cells).slice(2)
+      .map(cell => Number(cell.textContent.replace(/^\$/, '')));
     const metrics = Array.from(row.querySelectorAll('td[data-metric]')).map(cell =>
       [cell.dataset.metric.toLowerCase(), cell.textContent.trim() === '—' ? null : parseFloat(cell.textContent)]);
     const scoreCells = profiles.map(profile => profile.cells[idx + 1]);
@@ -26,7 +27,7 @@
       name, harness: row.querySelector('.lb-harness').textContent,
       effort: row.querySelector('.lb-effort').textContent,
       solved: parseInt(row.querySelector('.lb-solved').textContent, 10),
-      ...Object.fromEntries(metrics), usage:{minutes, calls, tokens}, capabilities
+      ...Object.fromEntries(metrics), usage:{cost, minutes, calls, tokens}, capabilities
     };
   });
 

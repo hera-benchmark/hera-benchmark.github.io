@@ -37,10 +37,13 @@
 
 @container (max-width:560px) {
   #lb-usage-plot .usage-controls {
-    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; padding-bottom:16px;
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; padding-bottom:16px;
   }
   #lb-usage-plot button { padding:8px 2px; font-size:clamp(13px,4cqw,14px) }
   #lb-usage-plot .scatter-panel { margin-top:16px; padding:12px 8px 10px }
   #lb-usage-plot .scatter-note { padding:0 4px; margin-bottom:10px; font-size:14px }
   #lb-usage-plot .scatter-note span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+}
+@container (max-width:334px) {
+  #lb-usage-plot .usage-controls { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }

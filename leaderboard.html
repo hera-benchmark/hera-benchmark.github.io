@@ -30,7 +30,7 @@
         <a href="highlights.html">Scenario Highlights</a>
         <a href="gallery.html">Scenario Gallery</a>
         <a href="benchmark.html#setup">Setup</a>
-        <a href="benchmark.html#scenario-design">Scenario design</a>
+        <a href="benchmark.html#scenario-design">Scenario Design</a>
         <a href="benchmark.html#evaluation">Evaluation</a>
         <a href="leaderboard.html" aria-current="page">Leaderboard</a>
         <a href="benchmark.html#resources">Resources</a>
@@ -327,18 +327,19 @@
       <section class="lb-usage-section wrap" id="usage" aria-labelledby="lb-usage">
         <div class="lb-heading">
           <h2 id="lb-usage">How efficiently do agents solve tasks?</h2>
-          <p>Compare each agent’s success rate with its mean wall time, tool calls or tokens per episode. We average across all 80 attempts, including failures.</p>
+          <p>Compare success rates with estimated API cost, wall time, tool calls or tokens per episode. Each mean covers all 80 attempts, including failures.</p>
         </div>
         <div id="lb-usage-plot"></div>
-        <p class="lb-note-usage">Wall time measures elapsed time while the agent runs. Episode deadlines use simulated time. Token counts include cached and uncached input plus all output.</p>
+        <p class="lb-note-usage">We estimate API costs in USD by applying standard list prices from <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic</a> and <a href="https://aistudio.google.com/docs/pricing#gemini-4-carbon">Google</a> to recorded token usage. Prices are as of 16 December 2026.</p>
         <details class="lb-data">
-          <summary>Success rates and usage per episode</summary>
+          <summary>Success rates, costs and usage per episode</summary>
           <p>Bold values mark the lowest mean for each resource.</p>
           <table class="lb-table lb-usage" aria-labelledby="lb-usage">
             <thead>
               <tr>
                 <th scope="col">Agent</th>
                 <th scope="col">Success rate</th>
+                <th scope="col">API cost (USD)</th>
                 <th scope="col">Minutes</th>
                 <th scope="col">Tool calls</th>
                 <th scope="col">Tokens (M)</th>
@@ -348,6 +349,7 @@
               <tr>
                 <th scope="row">GPT-6.3 Astra</th>
                 <td data-metric="Success rate">36.3%</td>
+                <td data-metric="API cost">$1.50</td>
                 <td data-metric="Minutes">22.4</td>
                 <td data-metric="Tool calls">43.4</td>
                 <td data-metric="Tokens (M)">2.16</td>
@@ -355,6 +357,7 @@
               <tr>
                 <th scope="row">GPT-6.2 Astra</th>
                 <td data-metric="Success rate">32.5%</td>
+                <td data-metric="API cost">$1.30</td>
                 <td data-metric="Minutes">20.1</td>
                 <td data-metric="Tool calls">31.1</td>
                 <td data-metric="Tokens (M)"><strong>1.70</strong></td>
@@ -362,6 +365,7 @@
               <tr>
                 <th scope="row">Claude Fable 5.2</th>
                 <td data-metric="Success rate">31.3%</td>
+                <td data-metric="API cost">$5.04</td>
                 <td data-metric="Minutes">34.2</td>
                 <td data-metric="Tool calls">57.9</td>
                 <td data-metric="Tokens (M)">4.30</td>
@@ -369,6 +373,7 @@
               <tr>
                 <th scope="row">Gemini 4 Carbon</th>
                 <td data-metric="Success rate">30.0%</td>
+                <td data-metric="API cost">$3.22</td>
                 <td data-metric="Minutes">35.2</td>
                 <td data-metric="Tool calls">41.3</td>
                 <td data-metric="Tokens (M)">5.97</td>
@@ -376,12 +381,15 @@
               <tr>
                 <th scope="row">GPT-6.2 Sol</th>
                 <td data-metric="Success rate">21.3%</td>
+                <td data-metric="API cost"><strong>$0.39</strong></td>
                 <td data-metric="Minutes"><strong>18.6</strong></td>
                 <td data-metric="Tool calls"><strong>30.3</strong></td>
                 <td data-metric="Tokens (M)">2.12</td>
               </tr>
             </tbody>
           </table>
+          <p>We price uncached input, cache reads, recorded cache writes and output separately. The OpenAI and Google logs report zero cache writes. Claude’s estimate includes 5-minute and 1-hour cache writes and auxiliary Haiku calls. We count reasoning tokens once, as output.</p>
+          <p>Wall time measures elapsed time while the agent runs. Episode deadlines use simulated time. Token counts include cached and uncached input plus all output.</p>
         </details>
       </section>
     </div>

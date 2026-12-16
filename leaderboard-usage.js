@@ -4,6 +4,7 @@
   const root = document.getElementById('lb-usage-plot');
   const { agents, colors, select } = window.HeraBoard;
   const metrics = {
+    cost: { label:'API cost', axis:'estimated API cost per episode (USD)', step:1, format:v => '$' + v.toFixed(2) },
     minutes: { label:'Wall time', axis:'wall time per episode (min)', step:5, format:v => v.toFixed(1) + ' min' },
     calls: { label:'Tool calls', axis:'tool calls per episode', step:10, format:v => v.toFixed(1) + ' calls' },
     tokens: { label:'Tokens (M)', axis:'tokens per episode (millions)', step:1, format:v => v.toFixed(2) + 'M' }
@@ -23,7 +24,7 @@
   const svg = root.querySelector('svg');
   const buttons = [...root.querySelectorAll('button')];
   const subtitle = root.querySelector('.scatter-note span');
-  let metric = 'minutes';
+  let metric = 'cost';
 
   function draw(parent, tag, attributes, text) {
     const item = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -85,16 +86,17 @@
     }
     for (let v = xMin; v <= xMax; v += step) {
       draw(grid, 'line', { x1:x(v), y1:top, x2:x(v), y2:bottom, class:v === xMin ? 'origin' : '' });
-      draw(grid, 'text', { x:x(v), y:bottom+23, 'text-anchor':'middle' }, String(v));
+      draw(grid, 'text', { x:x(v), y:bottom+23, 'text-anchor':'middle' }, metric === 'cost' ? '$' + v : String(v));
     }
     if (!narrow) {
       draw(grid, 'text', {
         class:'axis', x:17, y:middle, 'text-anchor':'middle', transform:`rotate(-90 17 ${middle})`
       }, 'Success rate (%)');
     }
+    const shortLabel = {cost:'API cost (USD)', minutes:'Wall time (min)'}[metric] || metrics[metric].label;
     draw(grid, 'text', {
       class:'axis', x:narrow ? width / 2 : (left + right) / 2, y:bottom + 50, 'text-anchor':'middle'
-    }, narrow ? (metric === 'minutes' ? 'Wall time (min)' : metrics[metric].label) + ' per episode' : 'Mean ' + axis);
+    }, narrow ? shortLabel + ' per episode' : 'Mean ' + axis);
 
     const coords = agents.map((a, i) => ({ x:x(usage[i]), y:y(a.sr) }));
     const occupied = coords.map(p => ({ x:p.x-15, y:p.y-15, w:30, h:30 }));
