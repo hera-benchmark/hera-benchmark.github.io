@@ -13,11 +13,13 @@
   <link rel="stylesheet" href="leaderboard.css">
   <link rel="stylesheet" href="leaderboard-polygons.css">
   <link rel="stylesheet" href="leaderboard-usage.css">
+  <link rel="stylesheet" href="framework.css">
   <script defer src="site.js"></script>
   <script defer src="leaderboard.js"></script>
   <script defer src="leaderboard-ascent.js"></script>
   <script defer src="leaderboard-polygons.js"></script>
   <script defer src="leaderboard-usage.js"></script>
+  <script defer src="framework.js"></script>
 </head>
 <body id="top">
   <a href="#main" class="skip-link">Skip to content</a>
@@ -29,9 +31,7 @@
         <a href="benchmark.html">Overview</a>
         <a href="highlights.html">Scenario Highlights</a>
         <a href="gallery.html">Scenario Gallery</a>
-        <a href="benchmark.html#setup">Setup</a>
-        <a href="benchmark.html#scenario-design">Scenario design</a>
-        <a href="benchmark.html#evaluation">Evaluation</a>
+        <a href="evaluation.html">Evaluation</a>
         <a href="leaderboard.html" aria-current="page">Leaderboard</a>
         <a href="benchmark.html#resources">Resources</a>
       </div>
@@ -67,7 +67,7 @@
           <h2 id="lb-results">The Ascent to Hera</h2>
           <p>Each agent is a pair of the model and harness. All five agents used action primitives. In <em>steer</em> mode, new requests reach the agent before its next tool call.</p>
           <p id="lb-coverage">All five agents solved 10 episodes in common. Another 42 went unsolved.</p>
-          <a href="benchmark.html#evaluation">How HERA scores an episode <span aria-hidden="true">↗</span></a>
+          <a href="evaluation.html">How HERA scores an episode <span aria-hidden="true">↗</span></a>
         </div>
         <div class="lb-controls" hidden>
           <span>Rank by metric</span>
@@ -87,10 +87,12 @@
                 <th scope="col" data-name="Goal completion rate" data-description="The mean fraction of applicable goals fully achieved in each episode.">GCR</th>
                 <th scope="col" data-name="Process compliance rate" data-description="The share of episodes in which the agent follows every mandatory process rule.">PCR</th>
                 <th scope="col" data-name="Event response success" data-description="The response rate for observed events, averaged within each event family and then across scenarios.">ERS</th>
+                <th scope="col" data-name="Path efficiency" data-description="Success weighted by the reference route length over the longer of the agent's and the reference's base path.">SPE</th>
                 <!-- /metrics -->
               </tr>
             </thead>
             <tbody>
+              <!-- TODO: a second GPT-6.3 Astra run on the cleaned release code (14 Dec 2026) solved 28/80 (SR 35.0, GCR 67.9, PCR 56.3, ERS 69.2, SPE 25.1). This row is the earlier run. -->
               <tr>
                 <td class="lb-rank">1</td>
                 <th scope="row">GPT-6.3 Astra</th>
@@ -101,6 +103,7 @@
                 <td data-metric="GCR"><span class="lb-value">67.5%</span></td>
                 <td data-metric="PCR"><span class="lb-value"><strong>57.5%</strong></span></td>
                 <td data-metric="ERS"><span class="lb-value">65.3%</span></td>
+                <td data-metric="SPE"><span class="lb-value"><strong>27.2%</strong></span></td>
               </tr>
               <tr>
                 <td class="lb-rank">2</td>
@@ -112,6 +115,7 @@
                 <td data-metric="GCR"><span class="lb-value">66.5%</span></td>
                 <td data-metric="PCR"><span class="lb-value">56.3%</span></td>
                 <td data-metric="ERS"><span class="lb-value">64.7%</span></td>
+                <td data-metric="SPE"><span class="lb-value">21.4%</span></td>
               </tr>
               <tr>
                 <td class="lb-rank">3</td>
@@ -123,6 +127,7 @@
                 <td data-metric="GCR"><span class="lb-value">67.0%</span></td>
                 <td data-metric="PCR"><span class="lb-value">53.8%</span></td>
                 <td data-metric="ERS"><span class="lb-value">64.5%</span></td>
+                <td data-metric="SPE"><span class="lb-value">20.1%</span></td>
               </tr>
               <tr>
                 <td class="lb-rank">4</td>
@@ -134,6 +139,7 @@
                 <td data-metric="GCR"><span class="lb-value"><strong>68.1%</strong></span></td>
                 <td data-metric="PCR"><span class="lb-value">51.3%</span></td>
                 <td data-metric="ERS"><span class="lb-value"><strong>70.5%</strong></span></td>
+                <td data-metric="SPE"><span class="lb-value">22.5%</span></td>
               </tr>
               <tr>
                 <td class="lb-rank">5</td>
@@ -144,17 +150,56 @@
                 <td data-metric="SR"><span class="lb-value">21.3%</span></td>
                 <td data-metric="GCR"><span class="lb-value">58.0%</span></td>
                 <td data-metric="PCR"><span class="lb-value">48.8%</span></td>
-                <td data-metric="ERS"><span class="lb-value">—</span></td>
+                <td data-metric="ERS"><span class="lb-value">52.0%</span></td>
+                <td data-metric="SPE"><span class="lb-value">13.5%</span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="lb-note" aria-live="polite"><strong>Success rate</strong> An episode counts as solved when the agent completes the task, meets all required goals, follows the rules and handles each mandatory event.</p>
-        <p id="lb-missing" class="lb-note">Path efficiency (SPE) is unavailable because the runs lack validated reference routes. Event response and capability scores are unavailable for GPT-6.2 Sol.</p>
         <div class="lb-focus" hidden>
           <span role="status">Select an agent to highlight it wherever it appears.</span>
           <button type="button" hidden>Clear selection</button>
         </div>
+      </section>
+
+
+      <section class="wrap hf lb-hf" id="difficulty" aria-labelledby="hf-diff-title">
+        <h2 class="ft" id="hf-diff-title"><span>Solved by difficulty</span></h2>
+        <div class="col"><p>The 80 episodes are 30 easy, 30 medium and 20 hard. The count on the right is the number of failed attempts in which every goal was met: 54 of the 279 failed attempts across the five agents.</p></div>
+        <figure class="wide">
+          <div class="fig">
+            <div class="tkey" aria-hidden="true"><span><i style="background:var(--met)"></i>easy, of 30</span><span><i style="background:var(--world)"></i>medium, of 30</span><span><i style="background:var(--bind)"></i>hard, of 20</span></div>
+            <div class="tiers" role="list">
+            <div class="tier" role="listitem" aria-label="GPT-6.3 Astra: 14 of 30 easy, 12 of 30 medium, 3 of 20 hard episodes solved; 9 failed attempts met every goal">
+              <div class="who">GPT-6.3 Astra<small>Codex · ultra</small></div>
+              <div class="stack" aria-hidden="true"><div><i style="width:46.7%"></i><span>14/30</span></div><div><i style="width:40.0%"></i><span>12/30</span></div><div><i style="width:15.0%"></i><span class="out" style="left:calc(15.0% + .4rem)">3/20</span></div></div>
+              <div class="near"><b>9</b>all goals met, still failed</div>
+            </div>
+            <div class="tier" role="listitem" aria-label="GPT-6.2 Astra: 13 of 30 easy, 11 of 30 medium, 2 of 20 hard episodes solved; 10 failed attempts met every goal">
+              <div class="who">GPT-6.2 Astra<small>Codex · ultra</small></div>
+              <div class="stack" aria-hidden="true"><div><i style="width:43.3%"></i><span>13/30</span></div><div><i style="width:36.7%"></i><span>11/30</span></div><div><i style="width:10.0%"></i><span class="out" style="left:calc(10.0% + .4rem)">2/20</span></div></div>
+              <div class="near"><b>10</b>all goals met, still failed</div>
+            </div>
+            <div class="tier" role="listitem" aria-label="Claude Fable 5.2: 13 of 30 easy, 10 of 30 medium, 2 of 20 hard episodes solved; 10 failed attempts met every goal">
+              <div class="who">Claude Fable 5.2<small>Claude Code · max</small></div>
+              <div class="stack" aria-hidden="true"><div><i style="width:43.3%"></i><span>13/30</span></div><div><i style="width:33.3%"></i><span>10/30</span></div><div><i style="width:10.0%"></i><span class="out" style="left:calc(10.0% + .4rem)">2/20</span></div></div>
+              <div class="near"><b>10</b>all goals met, still failed</div>
+            </div>
+            <div class="tier" role="listitem" aria-label="Gemini 4 Carbon: 13 of 30 easy, 10 of 30 medium, 1 of 20 hard episodes solved; 14 failed attempts met every goal">
+              <div class="who">Gemini 4 Carbon<small>Antigravity · high</small></div>
+              <div class="stack" aria-hidden="true"><div><i style="width:43.3%"></i><span>13/30</span></div><div><i style="width:33.3%"></i><span>10/30</span></div><div><i style="width:5.0%"></i><span class="out" style="left:calc(5.0% + .4rem)">1/20</span></div></div>
+              <div class="near"><b>14</b>all goals met, still failed</div>
+            </div>
+            <div class="tier" role="listitem" aria-label="GPT-6.2 Sol: 11 of 30 easy, 5 of 30 medium, 1 of 20 hard episodes solved; 11 failed attempts met every goal">
+              <div class="who">GPT-6.2 Sol<small>Codex · high</small></div>
+              <div class="stack" aria-hidden="true"><div><i style="width:36.7%"></i><span>11/30</span></div><div><i style="width:16.7%"></i><span class="out" style="left:calc(16.7% + .4rem)">5/30</span></div><div><i style="width:5.0%"></i><span class="out" style="left:calc(5.0% + .4rem)">1/20</span></div></div>
+              <div class="near"><b>11</b>all goals met, still failed</div>
+            </div>
+            </div>
+          </div>
+          <figcaption><b>Fig. 1.</b> Episodes solved in each difficulty tier. Bar widths are proportional to the number of episodes in the tier.</figcaption>
+        </figure>
       </section>
 
       <section class="lb-cap-section wrap" id="capabilities" aria-labelledby="lb-capabilities">
@@ -163,10 +208,10 @@
           <p>Each spoke shows the percentage of scored checkpoints an agent passed across both layouts. Select a capability to compare the counts.</p>
         </div>
         <div id="lb-polygons"></div>
-        <p class="lb-scale">The rings mark 25%, 50%, 75% and 100%. Each checkpoint counts once per layout. The navigation and efficiency scores draw on only six checks per agent.</p>
+        <p class="lb-scale">The rings mark 25%, 50%, 75% and 100%. Each checkpoint counts once per layout.</p>
         <details class="lb-data">
           <summary>All nine capability scores</summary>
-          <p>Counts show passed checkpoints out of those with a verdict. A checkpoint passes when all its applicable requirements are fully met. We exclude diagnostic measurements, unresolved verdicts and conditions that never occurred. Bold values lead each row.</p>
+          <p>Counts show passed checkpoints out of those decided. A scored checkpoint passes when all its applicable requirements are fully met. A recorded checkpoint passes when it matches the scripted reference: no room off the route was entered, the agent ended the episode itself with every goal met, or the recorded choice or count agrees with the reference. Path length is reported as SPE and is not counted here. Conditions that never occurred are left out. Bold values lead each row.</p>
           <table class="lb-table lb-profiles" aria-labelledby="lb-capabilities">
             <thead>
               <tr>
@@ -181,75 +226,75 @@
             <tbody>
               <tr>
                 <th scope="row">Grounded execution</th>
-                <td><span class="lb-value">65.0%</span><small>78/120</small></td>
-                <td><span class="lb-value">61.7%</span><small>74/120</small></td>
-                <td><span class="lb-value">58.3%</span><small>70/120</small></td>
-                <td><span class="lb-value"><strong>66.7%</strong></span><small>80/120</small></td>
-                <td aria-label="Unavailable">—</td>
+                <td><span class="lb-value"><strong>70.9%</strong></span><small>122/172</small></td>
+                <td><span class="lb-value">69.6%</span><small>119/171</small></td>
+                <td><span class="lb-value">68.8%</span><small>117/170</small></td>
+                <td><span class="lb-value">68.8%</span><small>117/170</small></td>
+                <td><span class="lb-value">63.3%</span><small>107/169</small></td>
               </tr>
               <tr>
                 <th scope="row">State &amp; memory</th>
-                <td><span class="lb-value">81.5%</span><small>44/54</small></td>
-                <td><span class="lb-value"><strong>81.8%</strong></span><small>45/55</small></td>
-                <td><span class="lb-value">80.0%</span><small>44/55</small></td>
-                <td><span class="lb-value">81.1%</span><small>43/53</small></td>
-                <td aria-label="Unavailable">—</td>
+                <td><span class="lb-value"><strong>61.2%</strong></span><small>52/85</small></td>
+                <td><span class="lb-value">58.8%</span><small>50/85</small></td>
+                <td><span class="lb-value">59.1%</span><small>52/88</small></td>
+                <td><span class="lb-value">53.5%</span><small>46/86</small></td>
+                <td><span class="lb-value">55.3%</span><small>47/85</small></td>
               </tr>
               <tr>
                 <th scope="row">Goal / rule revision</th>
-                <td><span class="lb-value">68.6%</span><small>35/51</small></td>
-                <td><span class="lb-value">66.0%</span><small>33/50</small></td>
-                <td><span class="lb-value">68.4%</span><small>39/57</small></td>
-                <td><span class="lb-value"><strong>75.0%</strong></span><small>42/56</small></td>
-                <td aria-label="Unavailable">—</td>
+                <td><span class="lb-value">66.0%</span><small>35/53</small></td>
+                <td><span class="lb-value">65.4%</span><small>34/52</small></td>
+                <td><span class="lb-value">71.4%</span><small>40/56</small></td>
+                <td><span class="lb-value"><strong>77.2%</strong></span><small>44/57</small></td>
+                <td><span class="lb-value">61.4%</span><small>35/57</small></td>
               </tr>
               <tr>
                 <th scope="row">Dependency planning</th>
-                <td><span class="lb-value"><strong>70.0%</strong></span><small>28/40</small></td>
-                <td><span class="lb-value">65.0%</span><small>26/40</small></td>
-                <td><span class="lb-value">62.5%</span><small>25/40</small></td>
-                <td><span class="lb-value">65.0%</span><small>26/40</small></td>
-                <td aria-label="Unavailable">—</td>
+                <td><span class="lb-value"><strong>72.7%</strong></span><small>48/66</small></td>
+                <td><span class="lb-value">57.6%</span><small>38/66</small></td>
+                <td><span class="lb-value">56.1%</span><small>37/66</small></td>
+                <td><span class="lb-value">69.7%</span><small>46/66</small></td>
+                <td><span class="lb-value">60.6%</span><small>40/66</small></td>
               </tr>
               <tr>
                 <th scope="row">Scheduling &amp; resumption</th>
-                <td><span class="lb-value"><strong>81.1%</strong></span><small>30/37</small></td>
-                <td><span class="lb-value">66.7%</span><small>26/39</small></td>
-                <td><span class="lb-value">77.8%</span><small>28/36</small></td>
-                <td><span class="lb-value">71.8%</span><small>28/39</small></td>
-                <td aria-label="Unavailable">—</td>
+                <td><span class="lb-value">61.2%</span><small>41/67</small></td>
+                <td><span class="lb-value">62.3%</span><small>43/69</small></td>
+                <td><span class="lb-value"><strong>69.7%</strong></span><small>46/66</small></td>
+                <td><span class="lb-value">65.2%</span><small>45/69</small></td>
+                <td><span class="lb-value">50.0%</span><small>35/70</small></td>
               </tr>
               <tr>
                 <th scope="row">Method adaptation</th>
-                <td><span class="lb-value">50.0%</span><small>18/36</small></td>
-                <td><span class="lb-value">47.2%</span><small>17/36</small></td>
-                <td><span class="lb-value"><strong>52.8%</strong></span><small>19/36</small></td>
-                <td><span class="lb-value">47.2%</span><small>17/36</small></td>
-                <td aria-label="Unavailable">—</td>
+                <td><span class="lb-value"><strong>43.8%</strong></span><small>28/64</small></td>
+                <td><span class="lb-value">42.2%</span><small>27/64</small></td>
+                <td><span class="lb-value">42.2%</span><small>27/64</small></td>
+                <td><span class="lb-value">41.9%</span><small>26/62</small></td>
+                <td><span class="lb-value">39.1%</span><small>25/64</small></td>
               </tr>
               <tr>
                 <th scope="row">Constraint compliance</th>
-                <td><span class="lb-value">71.8%</span><small>158/220</small></td>
-                <td><span class="lb-value"><strong>74.8%</strong></span><small>163/218</small></td>
-                <td><span class="lb-value">73.1%</span><small>160/219</small></td>
-                <td><span class="lb-value">70.9%</span><small>156/220</small></td>
-                <td aria-label="Unavailable">—</td>
+                <td><span class="lb-value"><strong>77.5%</strong></span><small>200/258</small></td>
+                <td><span class="lb-value">76.7%</span><small>197/257</small></td>
+                <td><span class="lb-value">75.6%</span><small>195/258</small></td>
+                <td><span class="lb-value">77.1%</span><small>199/258</small></td>
+                <td><span class="lb-value">71.7%</span><small>185/258</small></td>
               </tr>
               <tr>
                 <th scope="row">Recovery</th>
-                <td><span class="lb-value">30.8%</span><small>8/26</small></td>
-                <td><span class="lb-value">50.0%</span><small>13/26</small></td>
-                <td><span class="lb-value">40.0%</span><small>10/25</small></td>
-                <td><span class="lb-value"><strong>53.8%</strong></span><small>14/26</small></td>
-                <td aria-label="Unavailable">—</td>
+                <td><span class="lb-value">34.6%</span><small>18/52</small></td>
+                <td><span class="lb-value">40.4%</span><small>21/52</small></td>
+                <td><span class="lb-value">32.1%</span><small>17/53</small></td>
+                <td><span class="lb-value"><strong>41.5%</strong></span><small>22/53</small></td>
+                <td><span class="lb-value">34.5%</span><small>19/55</small></td>
               </tr>
               <tr>
                 <th scope="row">Navigation &amp; efficiency</th>
-                <td><span class="lb-value">50.0%</span><small>3/6</small></td>
-                <td><span class="lb-value"><strong>100.0%</strong></span><small>6/6</small></td>
-                <td><span class="lb-value"><strong>100.0%</strong></span><small>6/6</small></td>
-                <td><span class="lb-value">83.3%</span><small>5/6</small></td>
-                <td aria-label="Unavailable">—</td>
+                <td><span class="lb-value"><strong>42.6%</strong></span><small>63/148</small></td>
+                <td><span class="lb-value">38.5%</span><small>57/148</small></td>
+                <td><span class="lb-value">38.5%</span><small>57/148</small></td>
+                <td><span class="lb-value">39.2%</span><small>58/148</small></td>
+                <td><span class="lb-value">32.4%</span><small>48/148</small></td>
               </tr>
             </tbody>
           </table>
@@ -258,15 +303,16 @@
 
       <section class="lb-usage-section wrap" id="usage" aria-labelledby="lb-usage">
         <div class="lb-heading">
-          <p class="eyebrow lb-version" id="lb-earlier">Earlier evaluation</p>
+          <p class="eyebrow lb-version" id="lb-earlier">Usage per episode</p>
           <h2 id="lb-usage">What does an attempt cost?</h2>
-          <p>These success rates and resource measurements come from an earlier evaluation of Gemini 4 Carbon and Claude Fable 5.2. The rankings above use separate runs.</p>
+          <p>Mean time, tool calls, tokens and cost of one episode for the five leaderboard runs, against their success rates.</p>
         </div>
         <div id="lb-usage-plot"></div>
         <p class="lb-note-usage">Wall time measures real elapsed time. Episode deadlines use simulated time. Token counts include cached and uncached input plus all output.</p>
-        <details class="lb-data">
+        <details class="lb-data" open>
           <summary>Success rates and usage per episode</summary>
-          <p>Each average includes all 80 attempts. Bold values mark the lower usage in each column.</p>
+          <p>Each average includes all 80 attempts. Bold values mark the lowest usage in each column.</p>
+          <!-- TODO: the Codex harness logs few output tokens (about 2 to 3 thousand per episode). If reasoning tokens are not included in that count, the GPT costs are lower bounds. -->
           <table class="lb-table lb-usage" aria-labelledby="lb-earlier lb-usage">
             <thead>
               <tr>
@@ -280,24 +326,148 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Gemini 4 Carbon</th>
-                <td data-metric="Success rate">42.5%</td>
-                <td data-metric="Minutes">40</td>
-                <td data-metric="Tool calls"><strong>28</strong></td>
-                <td data-metric="Tokens (M)">3.07</td>
-                <td data-metric="Cost (USD)"><strong>$1.06</strong></td>
+                <th scope="row">GPT-6.3 Astra</th>
+                <td data-metric="Success rate">36.3%</td>
+                <td data-metric="Minutes">22</td>
+                <td data-metric="Tool calls">43</td>
+                <td data-metric="Tokens (M)">2.16</td>
+                <td data-metric="Cost (USD)">$1.50<sup>a</sup></td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-6.2 Astra</th>
+                <td data-metric="Success rate">32.5%</td>
+                <td data-metric="Minutes">20</td>
+                <td data-metric="Tool calls">31</td>
+                <td data-metric="Tokens (M)"><strong>1.70</strong></td>
+                <td data-metric="Cost (USD)">$1.30<sup>a</sup></td>
               </tr>
               <tr>
                 <th scope="row">Claude Fable 5.2</th>
-                <td data-metric="Success rate">38.8%</td>
-                <td data-metric="Minutes"><strong>25</strong></td>
-                <td data-metric="Tool calls">43</td>
-                <td data-metric="Tokens (M)"><strong>2.92</strong></td>
-                <td data-metric="Cost (USD)">$3.86</td>
+                <td data-metric="Success rate">31.3%</td>
+                <td data-metric="Minutes">34</td>
+                <td data-metric="Tool calls">58</td>
+                <td data-metric="Tokens (M)">4.30</td>
+                <td data-metric="Cost (USD)">$5.04<sup>b</sup></td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 4 Carbon</th>
+                <td data-metric="Success rate">30.0%</td>
+                <td data-metric="Minutes">35</td>
+                <td data-metric="Tool calls">41</td>
+                <td data-metric="Tokens (M)">5.97</td>
+                <td data-metric="Cost (USD)">$3.22<sup>a</sup></td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-6.2 Sol</th>
+                <td data-metric="Success rate">21.3%</td>
+                <td data-metric="Minutes"><strong>19</strong></td>
+                <td data-metric="Tool calls"><strong>30</strong></td>
+                <td data-metric="Tokens (M)">2.12</td>
+                <td data-metric="Cost (USD)"><strong>$0.39</strong><sup>a</sup></td>
               </tr>
             </tbody>
           </table>
+          <p><sup>a</sup> Computed, not billed: logged tokens at the provider's list price read on 15 December 2026, per million tokens of uncached input, cached input and output. GPT-6.3 Astra and GPT-6.2 Astra $8 / $0.40 / $40, GPT-6.2 Sol $2 / $0.10 / $10, Gemini 4 Carbon $4 / $0.20 / $20. Standard tier, cache writes not priced. <sup>b</sup> Recorded by Claude Code as the API-equivalent price. All five runs used subscription logins.</p>
         </details>
+      </section>
+
+      <section class="wrap hf lb-hf" id="models-in-the-loop" aria-labelledby="hf-loop-title">
+        <h2 class="ft" id="hf-loop-title"><span>Learned skills in the loop</span></h2>
+        <div class="col"><p>The leaderboard agents act through action primitives, so it tests deciding what to do. Here the same planner, GPT-6.1 Sol in Codex at ultra effort with steer delivery, runs 19 episodes with a learned manipulation or navigation model in place of the primitive.</p></div>
+        <!-- TODO: the episode-level percentages below are recomputed from the scored episode folders with the paper's aggregation. Check them against Table 3 of the manuscript before publishing. -->
+        <figure class="wide">
+          <div class="fig">
+            <h4 class="th">Episode outcomes, 19 episodes</h4>
+            <div class="tw"><table>
+            <thead><tr><th scope="col">Skill replaced</th><th scope="col">Model</th><th scope="col" class=num>Solved</th><th scope="col" class=num>SR</th><th scope="col" class=num>GCR</th><th scope="col" class=num>PCR</th><th scope="col" class=num>ERS</th><th scope="col" class=num>Wall min</th><th scope="col" class=num>Tool calls</th></tr></thead>
+            <tbody>
+              <tr><td>None</td><td>Action primitives</td><td class="num">9/19</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>Manipulation</td><td>π0.5</td><td class="num">0/19</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">63.6</td><td class="num">0.0</td><td class="num">14.3</td><td class="num">9.9</td></tr>
+              <tr><td>Manipulation</td><td>Cosmos 3</td><td class="num">0/19</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">54.5</td><td class="num">0.0</td><td class="num">18.1</td><td class="num">10.4</td></tr>
+              <tr><td>Manipulation</td><td>GR00T</td><td class="num">0/19</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">63.6</td><td class="num">0.0</td><td class="num">13.4</td><td class="num">10.3</td></tr>
+              <tr><td>Navigation</td><td>NavGPT-3</td><td class="num">8/19</td><td class="num">40.9</td><td class="num">53.8</td><td class="num">72.7</td><td class="num">70.0</td><td class="num">25.3</td><td class="num">15.4</td></tr>
+              <tr><td>Navigation</td><td>Uni-NaVid</td><td class="num">8/19</td><td class="num">36.4</td><td class="num">50.0</td><td class="num">77.3</td><td class="num">87.5</td><td class="num">15.1</td><td class="num">17.6</td></tr>
+              <tr><td>Navigation</td><td>NaVid</td><td class="num">7/19</td><td class="num">31.8</td><td class="num">34.1</td><td class="num">81.8</td><td class="num">66.7</td><td class="num">55.3</td><td class="num">16.4</td></tr>
+              <tr><td>Navigation</td><td>OmniNav</td><td class="num">6/19</td><td class="num">31.8</td><td class="num">34.1</td><td class="num">77.3</td><td class="num">75.0</td><td class="num">48.4</td><td class="num">16.5</td></tr>
+              <tr><td>Navigation</td><td>StreamVLN</td><td class="num">6/19</td><td class="num">27.3</td><td class="num">34.1</td><td class="num">77.3</td><td class="num">75.0</td><td class="num">20.4</td><td class="num">18.6</td></tr>
+              <tr><td>Navigation</td><td>Direct base control</td><td class="num">6/19</td><td class="num">27.3</td><td class="num">49.2</td><td class="num">72.7</td><td class="num">80.0</td><td class="num">12.3</td><td class="num">61.3</td></tr>
+            </tbody></table></div>
+            <h4 class="th">Manipulation calls, successes / attempts</h4>
+            <div class="tw"><table>
+            <thead><tr><th scope="col">Model</th><th scope="col" class=num>Pick</th><th scope="col" class=num>Open</th><th scope="col" class=num>Turn off</th><th scope="col" class=num>Mean inference time (s)</th></tr></thead>
+            <tbody>
+              <tr><td>π0.5</td><td class="num">0/52</td><td class="num">0/8</td><td class="num">0/5</td><td class="num">0.22</td></tr>
+              <tr><td>Cosmos 3</td><td class="num">0/46</td><td class="num">0/7</td><td class="num">0/6</td><td class="num">1.47</td></tr>
+              <tr><td>GR00T</td><td class="num">0/49</td><td class="num">0/8</td><td class="num">0/5</td><td class="num">0.17</td></tr>
+            </tbody></table></div>
+            <p class="tnote">No place call was attempted, because no pick succeeded.</p>
+            <h4 class="th">Navigation legs, one leg per navigate call</h4>
+            <div class="tw"><table>
+            <thead><tr><th scope="col">Model</th><th scope="col" class=num>Legs</th><th scope="col" class=num>Leg SR</th><th scope="col" class=num>SPL</th><th scope="col" class=num>nDTW</th><th scope="col" class=num>Moves issued</th><th scope="col" class=num>Moves refused</th><th scope="col" class=num>Moves that slid</th></tr></thead>
+            <tbody>
+              <tr><td>NavGPT-3</td><td class="num">104</td><td class="num">55.8</td><td class="num">49.4</td><td class="num">64.5</td><td class="num">3,280</td><td class="num">0%</td><td class="num">21%</td></tr>
+              <tr><td>Uni-NaVid</td><td class="num">128</td><td class="num">25.8</td><td class="num">19.8</td><td class="num">44.3</td><td class="num">4,159</td><td class="num">8%</td><td class="num">12%</td></tr>
+              <tr><td>StreamVLN</td><td class="num">176</td><td class="num">22.2</td><td class="num">16.5</td><td class="num">31.7</td><td class="num">9,533</td><td class="num">11%</td><td class="num">19%</td></tr>
+              <tr><td>OmniNav</td><td class="num">132</td><td class="num">13.6</td><td class="num">10.4</td><td class="num">27.4</td><td class="num">6,549</td><td class="num">1%</td><td class="num">21%</td></tr>
+              <tr><td>NaVid</td><td class="num">127</td><td class="num">13.4</td><td class="num">11.2</td><td class="num">34.5</td><td class="num">10,024</td><td class="num">2%</td><td class="num">5%</td></tr>
+            </tbody></table></div>
+            <p class="tnote">NavGPT-3, Uni-NaVid and OmniNav are merged over reruns at several code revisions.</p>
+          </div>
+          <figcaption><b>Fig. 2.</b> One planner, ten skill configurations. With action primitives the planner solves 9 of the 19 episodes. No manipulation model completed a pick, so none of those runs solved an episode.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap hf lb-hf" id="earlier" aria-labelledby="hf-early-title">
+        <h2 class="ft" id="hf-early-title"><span>Earlier evaluation</span></h2>
+        <div class="col"><p>A first round ran on 16 November 2026, before the scenarios and scorers were revised. Its numbers are not comparable with the leaderboard above. It is kept because it compares two ways of delivering a new request: <em>steer</em>, where it reaches the agent before its next tool call, and <em>queue</em>, where it waits for the agent's turn to end.</p></div>
+        <details class="more">
+          <summary>First-round scores and usage, 80 episodes per row</summary>
+          <div>
+            <h4 class="th">Scores</h4>
+            <div class="tw"><table>
+            <thead><tr><th scope="col">Agent</th><th scope="col">Harness</th><th scope="col">Effort</th><th scope="col">Delivery</th><th scope="col" class=num>Solved</th><th scope="col" class=num>SR</th><th scope="col" class=num>GCR</th><th scope="col" class=num>PCR</th><th scope="col" class=num>ERS</th><th scope="col" class=num>SPE</th><th scope="col" class=num>Easy / Med. / Hard</th></tr></thead>
+            <tbody>
+              <tr><td>Gemini 4 Carbon</td><td>Antigravity 1.5.9</td><td>high</td><td>steer</td><td class="num">34/80</td><td class="num">42.5</td><td class="num">68.2</td><td class="num">62.5</td><td class="num">75.3</td><td class="num">37.7</td><td class="num">15 / 11 / 8</td></tr>
+              <tr><td>Claude Fable 5.2</td><td>Claude Code 2.1.322</td><td>max</td><td>steer</td><td class="num">31/80</td><td class="num">38.8</td><td class="num">68.2</td><td class="num">68.8</td><td class="num">72.7</td><td class="num">34.6</td><td class="num">11 / 12 / 8</td></tr>
+              <tr><td>GPT-6.1 Sol</td><td>Codex 0.167.2</td><td>ultra</td><td>steer</td><td class="num">23/80</td><td class="num">28.8</td><td class="num">65.0</td><td class="num">53.8</td><td class="num">74.5</td><td class="num">27.6</td><td class="num">8 / 10 / 5</td></tr>
+              <tr><td>Qwen 4 Max</td><td>Claude Code 2.1.322</td><td>max</td><td>steer</td><td class="num">23/80</td><td class="num">28.8</td><td class="num">60.7</td><td class="num">53.8</td><td class="num">64.0</td><td class="num">24.9</td><td class="num">6 / 13 / 4</td></tr>
+              <tr><td>Claude Fable 5.2</td><td>Claude Code 2.1.322</td><td>max</td><td>queue</td><td class="num">31/80</td><td class="num">38.8</td><td class="num">66.5</td><td class="num">66.2</td><td class="num">71.7</td><td class="num">32.6</td><td class="num">12 / 12 / 7</td></tr>
+              <tr><td>GPT-6.1 Sol</td><td>Codex 0.167.2</td><td>ultra</td><td>queue</td><td class="num">16/80</td><td class="num">20.0</td><td class="num">61.0</td><td class="num">51.2</td><td class="num">58.8</td><td class="num">19.2</td><td class="num">10 / 5 / 1</td></tr>
+              <tr><td>GPT-6.1 Sol</td><td>Codex 0.167.2</td><td>high</td><td>steer</td><td class="num">20/80</td><td class="num">25.0</td><td class="num">62.4</td><td class="num">56.2</td><td class="num">65.4</td><td class="num">—</td><td class="num">10 / 7 / 3</td></tr>
+              <tr><td>GPT-6.1 Sol</td><td>Codex 0.167.2</td><td>high</td><td>queue</td><td class="num">21/80</td><td class="num">26.3</td><td class="num">62.1</td><td class="num">53.8</td><td class="num">58.1</td><td class="num">—</td><td class="num">11 / 7 / 3</td></tr>
+            </tbody></table></div>
+            <p class="tnote">SR, GCR, PCR, ERS and SPE are percentages. The two high-effort GPT-6.1 Sol rows ran at a slightly later code revision and have no path efficiency score.</p>
+            <h4 class="th">Usage per episode</h4>
+            <!-- TODO: Gemini 4 Carbon is priced at the list price read on 15 Dec 2026 ($4 / $0.20 / $20). The site previously showed $1.06, which matches $2 / $0.10 / $10. Confirm which price applied on 16 Nov 2026. -->
+            <!-- TODO: Qwen 4 Max has no published cache-hit price on the provider's page, so the figure prices all input at the full rate and is an upper bound. Claude Code itself recorded $3.11 for this run, which does not match Qwen's prices. -->
+            <div class="tw"><table>
+            <thead><tr><th scope="col">Agent</th><th scope="col">Effort</th><th scope="col">Delivery</th><th scope="col" class=num>Wall min</th><th scope="col" class=num>Tool calls</th><th scope="col" class=num>Input tokens (M)</th><th scope="col" class=num>of which cached (M)</th><th scope="col" class=num>Output tokens (K)</th><th scope="col" class=num>Cost (USD)</th></tr></thead>
+            <tbody>
+              <tr><td>Gemini 4 Carbon</td><td>high</td><td>steer</td><td class="num">40.0</td><td class="num">28.3</td><td class="num">3.05</td><td class="num">2.79</td><td class="num">27.5</td><td class="num">2.11<sup>a</sup></td></tr>
+              <tr><td>Claude Fable 5.2</td><td>max</td><td>steer</td><td class="num">25.3</td><td class="num">43.5</td><td class="num">2.87</td><td class="num">2.74</td><td class="num">49.4</td><td class="num">3.86<sup>b</sup></td></tr>
+              <tr><td>GPT-6.1 Sol</td><td>ultra</td><td>steer</td><td class="num">14.5</td><td class="num">23.3</td><td class="num">1.63</td><td class="num">1.59</td><td class="num">2.7</td><td class="num">0.28<sup>a</sup></td></tr>
+              <tr><td>Qwen 4 Max</td><td>max</td><td>steer</td><td class="num">87.3</td><td class="num">32.6</td><td class="num">1.25</td><td class="num">0.90</td><td class="num">18.0</td><td class="num">≤ 1.96<sup>c</sup></td></tr>
+              <tr><td>Claude Fable 5.2</td><td>max</td><td>queue</td><td class="num">26.9</td><td class="num">44.4</td><td class="num">3.23</td><td class="num">3.07</td><td class="num">53.3</td><td class="num">4.30<sup>b</sup></td></tr>
+              <tr><td>GPT-6.1 Sol</td><td>ultra</td><td>queue</td><td class="num">14.5</td><td class="num">25.2</td><td class="num">1.76</td><td class="num">1.70</td><td class="num">2.8</td><td class="num">0.32<sup>a</sup></td></tr>
+              <tr><td>GPT-6.1 Sol</td><td>high</td><td>steer</td><td class="num">13.7</td><td class="num">22.5</td><td class="num">1.48</td><td class="num">1.44</td><td class="num">2.4</td><td class="num">0.26<sup>a</sup></td></tr>
+              <tr><td>GPT-6.1 Sol</td><td>high</td><td>queue</td><td class="num">14.5</td><td class="num">24.1</td><td class="num">1.73</td><td class="num">1.68</td><td class="num">2.5</td><td class="num">0.29<sup>a</sup></td></tr>
+            </tbody></table></div>
+            <p class="tnote"><sup>a</sup> Computed from logged tokens at the provider's list price read on 15 December 2026, per million tokens of uncached input, cached input and output: GPT-6.1 Sol $2 / $0.10 / $10, Gemini 4 Carbon $4 / $0.20 / $20. <sup>b</sup> Recorded by Claude Code. <sup>c</sup> Computed at $1.50 input and $4.50 output per million tokens with no cache discount, because the provider lists no cache-hit price. An upper bound.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="wrap hf lb-hf" id="trajectories" aria-labelledby="hf-traj-title">
+        <h2 class="ft" id="hf-traj-title"><span>What the agents did</span></h2>
+        <div class="col"><p>Four cases from the first-round runs of 16 November 2026, with GPT-6.1 Sol, Claude Fable 5.2, Gemini 4 Carbon and Qwen 4 Max. These are not the leaderboard runs. Each strip is the agent's own sequence of actions, with looks and waits left out. One run per agent, so these are observations, not rates.</p></div>
+        <figure class="wide">
+          <div class="fig case">
+            <div class="gtabs" id="hf-ctabs" role="tablist" aria-label="Agent test cases"></div>
+            <div id="hf-cbody" aria-live="polite"></div>
+          </div>
+          <figcaption><b>Fig. 3.</b> Recorded action sequences of GPT-6.1 Sol in Codex, Claude Fable 5.2 in Claude Code, Gemini 4 Carbon in Antigravity and Qwen 4 Max in Claude Code, from the 16 November 2026 runs. Blue chips are what a person said, and when. The counts are scoring units fully met out of those that applied. Reasons under a strip are the scorer's own.</figcaption>
+        </figure>
+        <noscript><p>Enable JavaScript to read the action sequences.</p></noscript>
       </section>
     </div>
   </main>

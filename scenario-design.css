@@ -16,8 +16,8 @@
   --ink-90:rgba(231, 231, 239, 0.90);
   --ink-78:rgba(231, 231, 239, 0.78);
   --ink-62:rgba(231, 231, 239, 0.62);
-  --border:#272236;
-  --border-hover:#373147;
+  --border:#213859;
+  --border-hover:#3a5882;
   --copper:#b97747;
   --copper-glow:rgba(185, 119, 71, 0.25);
   --ice:#7fa4bf;
@@ -254,7 +254,7 @@
 #sd-workload-filter:hover { color:var(--apricot) }
 @media (min-height:550px) {
   #matrix .definition-bar {
-    position:sticky; top:var(--header-height); z-index:3; background:#151224;
+    position:sticky; top:var(--header-height); z-index:3; background:#0d244a; border-color:#2c476e;
     max-height:26svh; overflow-y:auto;
   }
   #sd-filters > summary { scroll-margin-top:var(--sd-banner) }

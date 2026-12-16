@@ -5,6 +5,10 @@
   padding-top:clamp(26px,3.2vw,50px);
   font-variant-numeric:tabular-nums;
 }
+#evaluation.ev-page { padding-block:clamp(36px,5vw,80px) clamp(64px,7vw,110px) }
+.ev-page > .section-title { font-size:clamp(36px,4.6vw,64px); letter-spacing:-.045em }
+.ev-page .ev-part > h2, .ev-page #ev-example-title { font-weight:400 }
+.ev-page .ev-part > h2 + p { color:var(--muted); font-size:clamp(16px,1.3vw,18px) }
 .ev-heading,.ev-heading nav,.ev-transport,.ev-steps,.ev-choice,.ev-choice label,
 .ev-filters,.ev-run h3,.ev-column>div,.ev-finding {
   display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px;
@@ -72,9 +76,9 @@
 .ev-description strong { color:var(--ink); margin-right:8px }
 #evaluation #ev-example-title { font-size:clamp(30px,3vw,44px); line-height:1.14; letter-spacing:-.035em }
 .ev-part:not(#metrics) { margin-top:clamp(55px,6vw,90px) }
-#evaluation .ev-part>h3 { font-size:clamp(30px,3vw,42px); line-height:1.14; letter-spacing:-.035em; text-wrap:balance }
+#evaluation .ev-part>:is(h2,h3) { font-size:clamp(30px,3vw,42px); line-height:1.14; letter-spacing:-.035em; text-wrap:balance }
 .ev-part .eyebrow { margin-bottom:12px }
-#evaluation .ev-part>h3+p { margin-top:14px; max-width:82ch; text-wrap:pretty }
+#evaluation .ev-part>:is(h2,h3)+p { margin-top:14px; max-width:82ch; text-wrap:pretty }
 .ev-part>p strong { color:var(--ink); font-weight:500 }
 .ev-note { margin-top:16px; max-width:92ch }
 

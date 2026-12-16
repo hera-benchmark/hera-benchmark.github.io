@@ -1,0 +1,101 @@
+/* Reference film of the example scenario (Scenario 33) beside its live requests, world state and motifs. */
+#example-video { --evw-copper:#b97747; --evw-ice:#7fa4bf }
+#example-video .evw-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px }
+#example-video .evw-title { margin:12px 0 0; font-size:clamp(22px,2vw,30px); font-weight:400; letter-spacing:-.03em; line-height:1.2 }
+#example-video .evw-sub { margin:12px 0 0; max-width:62ch; color:var(--muted); font-size:clamp(16px,1.3vw,18px); text-wrap:pretty }
+#example-video .evw-head > :first-child { flex:1 1 420px; min-width:0 }
+#example-video .evw-actions { display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px; max-width:100% }
+
+#example-video .evw-stage {
+  display:grid; grid-template-columns:minmax(0,1.32fr) minmax(0,1fr); gap:16px; align-items:start;
+  margin-top:clamp(22px,2.6vw,34px);
+}
+#example-video .evw-film { display:grid; gap:12px; min-width:0; container-type:inline-size }
+#example-video video {
+  display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:black;
+  border:1px solid var(--line); border-radius:12px;
+}
+#example-video video:fullscreen { border:0; border-radius:0 }
+#example-video video:focus-visible { outline:2px solid var(--apricot); outline-offset:3px }
+#example-video .evw-error { font-size:14px; color:var(--muted) }
+/* Seven cues sit in a row of four above a row of three. */
+#example-video .evw-cues { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:6px }
+#example-video .evw-cues button {
+  grid-column:span 3; display:flex; align-items:center; justify-content:center; gap:2px 7px; min-height:44px;
+  padding:6px 8px; font-size:14px; line-height:1.3; color:var(--ink); background:var(--panel);
+  border:1px solid var(--line); border-radius:10px;
+}
+#example-video .evw-cues button:nth-child(n+5) { grid-column:span 4 }
+#example-video .evw-cues span { color:var(--apricot); font-variant-numeric:tabular-nums }
+#example-video .evw-cues button:hover, #example-video .evw-cues [aria-current] { border-color:var(--apricot) }
+#example-video .evw-cues [aria-current] { background:rgba(255,176,103,.14) }
+
+#example-video .evw-panel { display:grid; gap:10px; min-width:0; font-size:15px; line-height:1.5; color:var(--muted); overflow-wrap:anywhere }
+#example-video .evw-card { min-width:0; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--panel) }
+#example-video h4 { margin:0 0 8px; font:600 12px/1.3 'Hanken Grotesk',sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--muted) }
+#example-video ul, #example-video dl { list-style:none; margin:0; padding:0 }
+
+/* Reserve room for three lines so the cards below keep still while people speak. */
+#example-video .evw-now { min-height:166px }
+#example-video .evw-meta { display:flex; align-items:center; gap:10px; font:600 13px/1.3 'Hanken Grotesk',sans-serif }
+#example-video .evw-time { color:var(--apricot); font-variant-numeric:tabular-nums }
+#example-video .evw-scene { padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--navy); color:var(--ink); letter-spacing:.04em; text-transform:uppercase }
+#example-video .evw-speaker { margin-top:12px; font:650 13px/1.3 'Hanken Grotesk',sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--apricot) }
+#example-video .evw-text { margin-top:4px; font-size:17px; line-height:1.45; color:var(--ink); text-wrap:pretty }
+#example-video .evw-text.is-spoken::before { content:'\201C' }
+#example-video .evw-text.is-spoken::after { content:'\201D' }
+#example-video .evw-bubble { margin-top:10px; padding:8px 12px; border-left:2px solid var(--apricot); border-radius:0 8px 8px 0; background:var(--navy); color:var(--ink) }
+
+#example-video .evw-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px 24px }
+#example-video .evw-requests li, #example-video .evw-state div {
+  display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:6px 0; border-top:1px solid var(--line);
+}
+#example-video .evw-requests li { align-items:center; color:var(--ink) }
+#example-video .evw-state dd { color:var(--ink); text-align:right }
+#example-video .evw-status {
+  flex:none; padding:2px 10px; border:1px solid; border-radius:999px; font:600 12px/1.5 'Hanken Grotesk',sans-serif;
+  letter-spacing:.03em; white-space:nowrap; color:var(--tone); background:color-mix(in srgb,var(--tone) 13%,transparent);
+}
+#example-video .evw-status[data-tone="waiting"] { --tone:var(--muted) }
+#example-video .evw-status[data-tone="active"] { --tone:var(--apricot) }
+#example-video .evw-status[data-tone="urgent"] { --tone:var(--apricot); color:var(--navy); background:var(--apricot) }
+#example-video .evw-status[data-tone="blocked"] { --tone:#ff987c }
+#example-video .evw-status[data-tone="resumed"] { --tone:#8eb5d0 }
+#example-video .evw-status[data-tone="met"] { --tone:#81dfc0 }
+#example-video .evw-implications { display:grid; gap:6px; margin-top:14px; padding-top:12px; border-top:1px solid var(--line) }
+#example-video .evw-implications li { padding-left:12px; border-left:2px solid var(--line) }
+#example-video .evw-implications strong { display:block; font-weight:600; color:var(--ink) }
+
+#example-video .evw-chips { display:flex; flex-wrap:wrap; gap:6px; min-height:34px; margin-bottom:14px }
+#example-video .evw-motif {
+  display:inline-flex; align-items:center; gap:8px; min-height:34px; padding:5px 12px; font-size:14px; line-height:1.3;
+  text-align:left; color:var(--ink); border:1px solid color-mix(in srgb,var(--accent) 60%,transparent); border-radius:999px;
+  background:color-mix(in srgb,var(--accent) 14%,transparent); transition:background-color .15s,border-color .15s;
+}
+#example-video .evw-motif::before { content:''; flex:none; width:9px; height:9px; border-radius:50%; background:var(--accent) }
+#example-video .evw-motif[data-kind="motif"] { --accent:var(--evw-copper) }
+#example-video .evw-motif[data-kind="pattern"] { --accent:var(--evw-ice) }
+#example-video .evw-motif[data-kind="pattern"]::before { width:13px; height:3px; border-radius:2px }
+#example-video .evw-motif:hover { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 28%,transparent) }
+#example-video .evw-none { align-self:center; font-size:14px }
+#example-video .evw-hint { font-size:13px }
+
+/* While the panel is the taller column, keep the film beside whichever card is being read. */
+@media (min-width:961px) and (min-height:720px) {
+  #example-video .evw-film { position:sticky; top:calc(var(--header-height) + 16px) }
+}
+@container (max-width:619px) {
+  #example-video .evw-cues button { flex-direction:column; font-size:13px }
+}
+@container (max-width:439px) {
+  #example-video .evw-cues button, #example-video .evw-cues button:nth-child(n+5) { grid-column:span 6 }
+  #example-video .evw-cues button:first-child { grid-column:1 / -1 }
+}
+@media (max-width:960px) {
+  #example-video .evw-stage { grid-template-columns:minmax(0,1fr) }
+}
+@media (max-width:560px) {
+  #example-video .evw-actions { flex-direction:column; align-items:stretch; width:100% }
+  #example-video .evw-actions .inline-link { justify-content:center }
+  #example-video .evw-card { padding:14px }
+}

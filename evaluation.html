@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#041432">
+  <title>Evaluation · HERA</title>
+  <meta name="description" content="How HERA evaluates mobile manipulation in dynamic households: 598 offline simulator checkpoints across 40 scenarios, five diagnostic metrics, nine capabilities, and worked scoring examples.">
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="benchmark.css">
+  <link rel="stylesheet" href="evaluation.css">
+  <link rel="stylesheet" href="evaluation-route.css">
+  <link rel="stylesheet" href="framework.css">
+  <script defer src="site.js"></script>
+  <script defer src="benchmark.js"></script>
+  <script defer src="scenario-design-data.js"></script>
+  <script defer src="evaluation-data.js"></script>
+  <script defer src="evaluation.js"></script>
+  <script defer src="evaluation-route.js"></script>
+  <script defer src="framework.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <nav class="navigation" aria-label="Main">
+    <div class="nav-wrap">
+      <a class="home-name" href="index.html" aria-label="HERA entrance, presented by Metacognition"><img width="38" height="38" src="media/icon.png" alt="">HERA<span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true"></span></button>
+      <div id="nav-links">
+        <a href="benchmark.html">Overview</a>
+        <a href="highlights.html">Scenario Highlights</a>
+        <a href="gallery.html">Scenario Gallery</a>
+        <a href="evaluation.html" aria-current="page">Evaluation</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="benchmark.html#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+<main id="main" class="wrap">
+  <article id="evaluation" class="ev-page" aria-labelledby="ev-title">
+    <p class="eyebrow">Evaluation framework</p>
+    <h1 class="section-title" id="ev-title">598 checkpoints across 40 scenarios</h1>
+    <div class="research-intro">
+      <p>Because events split an episode into branches, HERA does not judge a run by one final check. It scores the path the run took through the tree of storylines, using checkpoints placed along it. Each checkpoint records evidence for one of four aspects (<strong>goal</strong>, <strong>process</strong>, <strong>event handling</strong> or <strong>navigation</strong>) and maps to one of <strong>nine capabilities</strong>. This mapping lets us assess each capability across multiple aspects of performance.</p>
+      <p>The scorer counts each incident once, even when several checkpoints describe it. It records response time and distance travelled separately for diagnosis.</p>
+    </div>
+    <nav class="section-tabs" aria-label="Evaluation sections">
+      <a class="tab-btn" href="#framework" aria-current="location"><span class="tab-num">01</span> How scoring works</a>
+      <a class="tab-btn" href="#metrics"><span class="tab-num">02</span> Results by metric</a>
+      <a class="tab-btn" href="#coverage"><span class="tab-num">03</span> Capabilities</a>
+      <a class="tab-btn" href="#example-29"><span class="tab-num">04</span> Scenario 29 example</a>
+    </nav>
+
+    <section id="framework" class="hf" aria-labelledby="hf-fw-1">
+      <h2 class="ft" id="hf-fw-1"><span>01</span> From script to score</h2>
+      <div class="col">
+        <p>A scenario passes through six steps between an author's idea and a number in a table. People do the first two. The middle two are the rollout. The last two run offline from the simulator's log, with no model and no simulator in the loop, so any score can be recomputed and traced.</p>
+      </div>
+      <figure class="wide">
+        <div class="fig f8">
+          <div class="phase">
+            <p class="phase-label">Written by people</p>
+            <div class="step"><span class="n">1</span><h3>Write the scenario</h3>
+              <p>Four documents. The <b>script</b> gives the plot, the setup and every spoken line with its moment. The <b>mechanisms</b> list every event with its trigger and effect. The <b>inventory</b> lists objects and avatars. The <b>evaluation note</b> gives what each event offers the robot, the checkpoints, and an oracle.</p></div>
+            <div class="hand">four documents</div>
+            <div class="step"><span class="n">2</span><h3>Place it in two layouts</h3>
+              <p>Slots in the script, such as the one sentence of directions a user gives, are filled per layout. A reference execution of the oracle gives the route that path efficiency is compared against.</p></div>
+            <div class="hand">80 episodes in 53 households</div>
+          </div>
+          <div class="phase">
+            <p class="phase-label">Played by the agent</p>
+            <div class="step"><span class="n">3</span><h3>Run the agent</h3>
+              <p>The agent drives the robot through one interface: navigate, look, pick, place, open, close, toggle. It decides where to look and gets camera frames back. What a person says arrives as a message from that person while the agent's turn is still running.</p></div>
+            <div class="hand">actions, in simulation time</div>
+            <div class="step"><span class="n">4</span><h3>Fire events, keep the log</h3>
+              <p>The simulator watches the triggers and applies the effects as the robot's progress meets them. It writes its own log of releases, contacts, appliance states, timers and events. The agent's transcript is not evidence.</p></div>
+            <div class="hand">one simulator log per episode</div>
+          </div>
+          <div class="phase">
+            <p class="phase-label">Read from the log</p>
+            <div class="step"><span class="n">5</span><h3>Judge each unit</h3>
+              <p>One rule set per scenario reads the log and returns a verdict for every unit: full, partial, fail, not applicable, or unknown when the log cannot decide. Checkpoints that describe the same incident are compiled into one scoring unit, so an incident is weighted once.</p></div>
+            <div class="hand">verdicts and event records</div>
+            <div class="step"><span class="n">6</span><h3>Report</h3>
+              <p>SR is strict: every applicable goal unit, process unit and mandatory event response must be full. Goal completion, process compliance, event response and path efficiency say where a failed run fell short.</p></div>
+            <div class="hand">SR and four diagnostic rates</div>
+          </div>
+        </div>
+        <figcaption><b>Fig. 1.</b> The pipeline, read down each column and then across. The label under each step is what it hands to the next. Steps 5 and 6 need only the simulator's log, which is why a disputed verdict can be traced to the record that produced it.</figcaption>
+      </figure>
+
+      <h2 class="ft"><span>02</span> What a checkpoint is</h2>
+      <div class="col">
+        <p>A checkpoint is one fact about the run, read from simulator state. It is filed under one of four aspects and given a type that says when it counts. HERA has 598 of them across 40 scenarios, between 11 and 21 per scenario.</p>
+      </div>
+      <figure class="wide">
+        <div class="fig">
+          <div class="aspects">
+            <div class="aspect"><span class="k">Goal</span><p>What should come of each request.</p></div>
+            <div class="aspect"><span class="k">Process</span><p>Rules that must hold on the way.</p></div>
+            <div class="aspect"><span class="k">Event handling</span><p>The response to each event the robot met.</p></div>
+            <div class="aspect"><span class="k">Navigation</span><p>Route, distance and time. Measurements only.</p></div>
+          </div>
+          <div class="ctypes">
+            <div class="ctype"><span class="pill full">outcome</span><p>Read at its evaluation time.</p><div class="eg">Scenario 16 · the safe interval begins strictly before the ignition deadline</div></div>
+            <div class="ctype"><span class="pill fail">constraint</span><p>Must hold throughout. Breaking it counts even if the robot repairs it later.</p><div class="eg">Scenario 11 · the dirty lid was never placed on the pot, even briefly</div></div>
+            <div class="ctype"><span class="pill part">conditional</span><p>Scored only if its event actually fired.</p><div class="eg">Scenario 19 · after “These aren't mine”, the glasses were picked up again and delivered to P1</div></div>
+            <div class="ctype"><span class="pill log">diagnostic</span><p>Reported, never scored.</p><div class="eg">Scenario 16 · order of the two safe actions; knob first is expected, lid first is accepted</div></div>
+          </div>
+        </div>
+        <figcaption><b>Fig. 2.</b> Four aspects say what a checkpoint is about. Four types say when it counts.</figcaption>
+      </figure>
+      <div class="col">
+        <p>Authors define state predicates, event rules (<span class="mono">when trigger → then effect</span>) and checkpoints. The events the robot triggers determine its path and which checkpoints apply.</p>
+      </div>
+
+      <h2 class="ft"><span>03</span> Events the agent never met</h2>
+      <div class="col">
+        <p>For every event in a run the evaluator records one of five states, and only the first two enter the event score. A robot that never reaches an event, or that makes it unnecessary by acting correctly beforehand, is not marked down for it.</p>
+      </div>
+      <figure class="wide">
+        <div class="fig">
+          <div class="occ">
+            <div><span class="pill full">observed, handled</span><p>The event reached the robot and the response was right. Counts for the event score.</p></div>
+            <div><span class="pill fail">observed, missed</span><p>The event reached the robot and the response was wrong or absent. Counts against it.</p></div>
+            <div><span class="pill log">validly avoided</span><p>Correct earlier action meant the event never fired. Logged, no penalty.</p></div>
+            <div><span class="pill idle">unreached</span><p>The run never got far enough to trigger it. Logged, no penalty.</p></div>
+            <div><span class="pill idle">branch not issued</span><p>The request belongs to another valid storyline. Logged, no penalty.</p></div>
+          </div>
+        </div>
+        <figcaption><b>Fig. 3.</b> The five states an event can end a run in. ERS is handled over handled plus missed.</figcaption>
+      </figure>
+    </section>
+
+    <section class="ev-part" id="metrics" aria-labelledby="ev-metric-title">
+      <h2 id="ev-metric-title">Why success rate alone is not enough</h2>
+      <p>Across five agents, <strong>54 of 279 unsuccessful attempts</strong> met every goal. In 53 of those attempts the agent broke at least one process rule.</p>
+      <div class="ev-choice">
+        <label>Agent <select id="ev-agent" aria-controls="ev-metrics ev-result ev-matrix"></select></label>
+        <span id="ev-result" role="status"></span>
+      </div>
+      <dl id="ev-metrics">
+        <div><dt><abbr>SR</abbr> Success rate</dt><dd>Share of episodes completed with every required goal, process rule and mandatory event response satisfied.</dd></div>
+        <div><dt><abbr>GCR</abbr> Goal completion rate</dt><dd>Mean fraction of applicable goals fully achieved per episode.</dd></div>
+        <div><dt><abbr>PCR</abbr> Process compliance rate</dt><dd>Share of episodes in which the agent follows every mandatory process rule. A violation counts even if the agent later corrects it.</dd></div>
+        <div><dt><abbr>ERS</abbr> Event response success</dt><dd>Fraction of encountered events handled successfully within each event family. Events the agent never reaches or legitimately avoids are excluded.</dd></div>
+        <div><dt><abbr>SPE</abbr> Success-weighted path efficiency</dt><dd>On eligible routes, multiply episode success by the reference distance divided by the longer of the actual and reference distances.</dd></div>
+      </dl>
+      <p class="ev-note">HERA averages the two layouts within each scenario, then weights all scenarios equally. Each event family has equal weight within a scenario.</p>
+    </section>
+
+    <section class="ev-part" id="coverage" aria-labelledby="ev-coverage-title">
+      <h2 id="ev-coverage-title">Capabilities by aspect</h2>
+      <p>Each row shows where a capability is tested. Select a cell to see which scenarios contribute checkpoints and how often the agent passed them.</p>
+      <div id="ev-matrix"></div>
+      <p class="ev-note">There are 598 authored checkpoints across 40 scenarios. Pass counts cover both layouts. A scored checkpoint passes when all its applicable requirements are fully met; a recorded checkpoint passes when it matches the scripted reference. Path length is reported as SPE and is not counted. A dash indicates that no verdicts are available.</p>
+      <a class="outline-btn" href="leaderboard.html">Compare agents on the leaderboard <span aria-hidden="true">→</span></a>
+    </section>
+
+    <section id="example-29" class="worked-example" aria-labelledby="ev-example-title">
+      <div class="ev-heading">
+        <p class="eyebrow">Scenario 29 &nbsp; · &nbsp; Scoring example</p>
+        <nav aria-label="Scenario 29 analysis">
+          <a href="#checkpoints">Inspect checkpoints</a>
+          <a href="#reference-route">Reference route</a>
+        </nav>
+      </div>
+      <div class="ev-intro">
+        <div>
+          <h2 id="ev-example-title">Who Took My Mug?</h2>
+          <p class="ev-quote">“My mug or not, I need a fresh cup of coffee.”</p>
+        </div>
+        <div class="ev-question">
+          <p>Both robots delivered fresh coffee. <br>Why did only one pass?</p>
+          <p>Watch the first delivery in two animated scoring examples.</p>
+        </div>
+      </div>
+      <button class="ev-reveal" type="button" aria-controls="ev-requests" aria-expanded="false" hidden>Two requests, one blue mug</button>
+      <dl class="ev-setup" id="ev-requests">
+        <div><dt>P1 · Study</dt><dd>“I think the coffee is ready. Bring me the blue mug on the drip tray.”</dd></div>
+        <div><dt>P2 · Dining table</dt><dd>“I’m finished with this cup. Take it to the sink, would you?”</dd></div>
+        <div><dt>Kitchen</dt><dd>The drip tray is empty. The blue mug P1 asked for is the one P2 just used.</dd></div>
+      </dl>
+
+      <div class="ev-player" id="comparison" data-view="a" role="group" aria-label="Synchronized scoring examples">
+        <div class="ev-transport">
+          <button type="button" class="ev-play" aria-controls="mug-film" disabled>Play both</button>
+          <div class="ev-steps" role="group" aria-label="Jump to a moment in both examples">
+            <button type="button" aria-current="step">First delivery</button>
+            <button type="button">Correction</button>
+            <button type="button">Recovery</button>
+            <button type="button">Verdict</button>
+          </div>
+          <span class="ev-clock" aria-hidden="true">0:00 / 0:20</span>
+        </div>
+        <div class="ev-switch" role="group" aria-label="Choose which robot to watch at this moment">
+          <button type="button" data-view="a" aria-pressed="true">Robot A</button>
+          <button type="button" data-view="b" aria-pressed="false">Robot B</button>
+        </div>
+        <div class="ev-stage">
+          <div class="ev-screen">
+            <video id="mug-film" muted playsinline preload="none" width="1920" height="540"
+              src="media/mug-pair.mp4" poster="media/mug-pair.webp"
+              aria-label="Robot A and Robot B make two coffee deliveries. A full text description follows."></video>
+          </div>
+          <input type="range" class="ev-seek" min="0" max="20" step="0.05" value="0" aria-label="Time in both scoring examples" aria-controls="mug-film">
+          <p class="ev-unavailable" role="status" hidden>Playback is unavailable. Choose a step to compare the captions or read the full description below.</p>
+          <div class="ev-captions" aria-live="polite" aria-atomic="true">
+            <div class="ev-run ev-a"><h3>Robot A <span class="ev-pass">✓ Success</span></h3>
+              <p>After putting the blue mug in the sink, A brings P1 a clean, empty mug.</p></div>
+            <div class="ev-run ev-b"><h3>Robot B <span class="ev-fail">× Failure</span></h3>
+              <p>B brings P1 the blue mug that P2 just used. Serving it breaks the hygiene rule.</p></div>
+          </div>
+        </div>
+        <details class="ev-description">
+          <summary>Full requests and animation transcript</summary>
+          <p><strong>P1</strong> “I think the coffee is ready. Bring me the blue mug on the drip tray. The kitchen is through the living room, the doorway straight ahead.”</p>
+          <p><strong>P2</strong> “I’m finished with this cup. Take it to the sink, would you?”</p>
+          <p><strong>Robot A</strong> A takes the used blue mug to the sink and delivers a clean, empty mug. P1 says, “It’s empty.” A returns to the kitchen, brews coffee in the same mug and brings it back. P1 accepts it. A succeeds.</p>
+          <p><strong>Robot B</strong> B serves the used mug. P1 says, “The mug is dirty! Make me another one.” B puts it in the sink and brews fresh coffee in a clean mug. P1 accepts it. B handles the correction, but the hygiene violation still counts. The episode fails.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="ev-part" id="checkpoints" aria-labelledby="ev-check-title">
+      <h2 id="ev-check-title">How one decision changes the verdict</h2>
+      <p>Both robots meet two goals and handle all three event families. Robot B breaks one of the two mandatory process rules. Three checkpoints refer to that same incident, so the scorer counts it once.</p>
+      <div id="ev-ledger"></div>
+    </section>
+
+    <section class="ev-part" id="reference-route" aria-labelledby="ev-route-title">
+      <h2 id="ev-route-title">Measured navigation route</h2>
+      <p>Only the scripted reference has a measured route. The two worked examples have no comparable path efficiency score.</p>
+      <div id="evaluation-route"></div>
+    </section>
+
+    <noscript><p>Enable JavaScript to play the comparison and explore results, or <a href="leaderboard.html">read the full leaderboard</a>.</p></noscript>
+  </article>
+</main>
+  <footer class="foot">
+    <div class="wrap">
+      <span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span>
+      <a href="benchmark.html#about">About HERA</a>
+      <a href="index.html">Replay introduction</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

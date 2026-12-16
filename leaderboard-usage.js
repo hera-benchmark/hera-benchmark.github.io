@@ -104,7 +104,7 @@
       const {x:cx, y:cy} = coords[i];
       const rate = a.sr.toFixed(1) + '%';
       const value = format(a[metric]);
-      group.setAttribute('aria-label', `${a.name}, earlier evaluation, ${rate} success rate, ${value} per episode`);
+      group.setAttribute('aria-label', `${a.name}, ${rate} success rate, ${value} per episode`);
       group.replaceChildren();
       draw(group, 'circle', { class:'halo', cx, cy, r:14, fill:'currentColor', 'fill-opacity':.2 });
       draw(group, 'circle', { class:'point', cx, cy, r:5.5, fill:'currentColor', stroke:'#030818', 'stroke-width':1.5 });
