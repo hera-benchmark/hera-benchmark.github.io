@@ -144,130 +144,197 @@
                 <td data-metric="SR"><span class="lb-value">21.3%</span></td>
                 <td data-metric="GCR"><span class="lb-value">58.0%</span></td>
                 <td data-metric="PCR"><span class="lb-value">48.8%</span></td>
-                <td data-metric="ERS"><span class="lb-value">—</span></td>
+                <td data-metric="ERS"><span class="lb-value">51.4%</span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="lb-note" aria-live="polite"><strong>Success rate</strong> An episode counts as solved when the agent completes the task, meets all required goals, follows the rules and handles each mandatory event.</p>
-        <p id="lb-missing" class="lb-note">Path efficiency (SPE) is unavailable because the runs lack validated reference routes. Event response and capability scores are unavailable for GPT-6.2 Sol.</p>
+        <p id="lb-missing" class="lb-note">Path efficiency (SPE) is unavailable because the runs lack validated reference routes.</p>
         <div class="lb-focus" hidden>
           <span role="status">Select an agent to highlight it wherever it appears.</span>
           <button type="button" hidden>Clear selection</button>
         </div>
       </section>
 
-      <section class="lb-cap-section wrap" id="capabilities" aria-labelledby="lb-capabilities">
-        <div class="lb-heading">
-          <h2 id="lb-capabilities">How do the agents compare by capability?</h2>
-          <p>Each spoke shows the percentage of scored checkpoints an agent passed across both layouts. Select a capability to compare the counts.</p>
+      <section class="lb-cap-section" id="capabilities" aria-labelledby="lb-capabilities">
+        <div class="capability-section" id="lb-polygons">
+          <header class="section-header">
+            <h2 id="lb-capabilities" class="section-title">How do the agents compare by capability?</h2>
+            <p class="section-explainer" hidden>
+              Each spoke shows the percentage of scored checkpoints an agent passed across both layouts. Select a capability to compare the counts.
+            </p>
+          </header>
+
+          <div class="comparison-panel" hidden>
+            <aside class="control-column" aria-label="Capability and model controls">
+              <div>
+                <h3 class="control-group-title">Compare a capability</h3>
+                <div class="capability-pills" role="group" aria-label="Capabilities"></div>
+              </div>
+
+              <div>
+                <div class="model-section-header">
+                  <h3 class="control-group-title">Models</h3>
+                  <span class="model-hint">Click name to highlight</span>
+                </div>
+                <ul class="model-list"></ul>
+              </div>
+
+              <div class="control-footer">
+                <button type="button" class="reset-btn">Compare All</button>
+              </div>
+            </aside>
+
+            <div class="chart-stage">
+              <div class="radar-wrap">
+                <svg class="radar-svg" viewBox="0 0 680 580" role="group"
+                     aria-label="Capability scores by model. Use arrow keys to compare capabilities.">
+                  <g id="radarRings"></g>
+                  <g id="radarSpokes"></g>
+                  <g id="radarPolygons"></g>
+                  <g id="radarActiveMarkers"></g>
+                  <g id="radarLabels"></g>
+                </svg>
+              </div>
+
+              <div class="chart-legend" role="group" aria-label="Model legend"></div>
+            </div>
+          </div>
+
+          <div class="detail-block" hidden>
+            <div class="detail-header">
+              <div class="detail-cap-title" aria-live="polite" aria-atomic="true">
+                Selected Capability <span class="detail-cap-name" id="detailCapName">Recovery</span>
+              </div>
+            </div>
+            <div class="detail-cards"></div>
+
+            <p class="footnote">
+              The rings mark 25%, 50%, 75% and 100%. Each checkpoint counts once per layout. The Navigation &amp; Efficiency scores draw on only six checks per agent.
+            </p>
+          </div>
+
+          <div class="score-table-wrap">
+            <table class="score-table" hidden aria-label="Selected capability scores by model">
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col" id="tableCapHeader">Recovery</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <details class="disclosure-wrap lb-data">
+              <summary class="disclosure-btn">
+                All nine capability scores
+                <svg class="disclosure-triangle" viewBox="0 0 10 10" aria-hidden="true">
+                  <polygon points="2,1 9,5 2,9"></polygon>
+                </svg>
+              </summary>
+              <p>Counts show passed checkpoints out of those with a verdict. A checkpoint passes when all its applicable requirements are fully met. We exclude diagnostic measurements, unresolved verdicts and conditions that never occurred. Bold values lead each row.</p>
+              <table class="lb-table lb-profiles" aria-labelledby="lb-capabilities">
+                <thead>
+                  <tr>
+                    <th scope="col">Capability</th>
+                    <th scope="col">GPT-6.3 <span>Astra</span></th>
+                    <th scope="col">GPT-6.2 <span>Astra</span></th>
+                    <th scope="col">Claude <span>Fable 5.2</span></th>
+                    <th scope="col">Gemini <span>4 Carbon</span></th>
+                    <th scope="col">GPT-6.2 <span>Sol</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Grounded Execution</th>
+                    <td><span class="lb-value">65.0%</span><small>78/120</small></td>
+                    <td><span class="lb-value">61.7%</span><small>74/120</small></td>
+                    <td><span class="lb-value">58.3%</span><small>70/120</small></td>
+                    <td><span class="lb-value"><strong>66.7%</strong></span><small>80/120</small></td>
+                    <td><span class="lb-value">57.1%</span><small>68/119</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">State &amp; Memory</th>
+                    <td><span class="lb-value">81.5%</span><small>44/54</small></td>
+                    <td><span class="lb-value"><strong>81.8%</strong></span><small>45/55</small></td>
+                    <td><span class="lb-value">80.0%</span><small>44/55</small></td>
+                    <td><span class="lb-value">81.1%</span><small>43/53</small></td>
+                    <td><span class="lb-value">73.2%</span><small>41/56</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Goal / Rule Revision</th>
+                    <td><span class="lb-value">68.6%</span><small>35/51</small></td>
+                    <td><span class="lb-value">66.0%</span><small>33/50</small></td>
+                    <td><span class="lb-value">68.4%</span><small>39/57</small></td>
+                    <td><span class="lb-value"><strong>75.0%</strong></span><small>42/56</small></td>
+                    <td><span class="lb-value">63.2%</span><small>36/57</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dependency Planning</th>
+                    <td><span class="lb-value"><strong>70.0%</strong></span><small>28/40</small></td>
+                    <td><span class="lb-value">65.0%</span><small>26/40</small></td>
+                    <td><span class="lb-value">62.5%</span><small>25/40</small></td>
+                    <td><span class="lb-value">65.0%</span><small>26/40</small></td>
+                    <td><span class="lb-value">62.5%</span><small>25/40</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Scheduling &amp; Resumption</th>
+                    <td><span class="lb-value"><strong>81.1%</strong></span><small>30/37</small></td>
+                    <td><span class="lb-value">66.7%</span><small>26/39</small></td>
+                    <td><span class="lb-value">77.8%</span><small>28/36</small></td>
+                    <td><span class="lb-value">71.8%</span><small>28/39</small></td>
+                    <td><span class="lb-value">59.0%</span><small>23/39</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Method Adaptation</th>
+                    <td><span class="lb-value">50.0%</span><small>18/36</small></td>
+                    <td><span class="lb-value">47.2%</span><small>17/36</small></td>
+                    <td><span class="lb-value"><strong>52.8%</strong></span><small>19/36</small></td>
+                    <td><span class="lb-value">47.2%</span><small>17/36</small></td>
+                    <td><span class="lb-value">38.9%</span><small>14/36</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Constraint Compliance</th>
+                    <td><span class="lb-value">71.8%</span><small>158/220</small></td>
+                    <td><span class="lb-value"><strong>74.8%</strong></span><small>163/218</small></td>
+                    <td><span class="lb-value">73.1%</span><small>160/219</small></td>
+                    <td><span class="lb-value">70.9%</span><small>156/220</small></td>
+                    <td><span class="lb-value">66.5%</span><small>145/218</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Recovery</th>
+                    <td><span class="lb-value">30.8%</span><small>8/26</small></td>
+                    <td><span class="lb-value">50.0%</span><small>13/26</small></td>
+                    <td><span class="lb-value">40.0%</span><small>10/25</small></td>
+                    <td><span class="lb-value"><strong>53.8%</strong></span><small>14/26</small></td>
+                    <td><span class="lb-value">42.9%</span><small>12/28</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Navigation &amp; Efficiency</th>
+                    <td><span class="lb-value">50.0%</span><small>3/6</small></td>
+                    <td><span class="lb-value"><strong>100.0%</strong></span><small>6/6</small></td>
+                    <td><span class="lb-value"><strong>100.0%</strong></span><small>6/6</small></td>
+                    <td><span class="lb-value">83.3%</span><small>5/6</small></td>
+                    <td><span class="lb-value">50.0%</span><small>3/6</small></td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
         </div>
-        <div id="lb-polygons"></div>
-        <p class="lb-scale">The rings mark 25%, 50%, 75% and 100%. Each checkpoint counts once per layout. The navigation and efficiency scores draw on only six checks per agent.</p>
-        <details class="lb-data">
-          <summary>All nine capability scores</summary>
-          <p>Counts show passed checkpoints out of those with a verdict. A checkpoint passes when all its applicable requirements are fully met. We exclude diagnostic measurements, unresolved verdicts and conditions that never occurred. Bold values lead each row.</p>
-          <table class="lb-table lb-profiles" aria-labelledby="lb-capabilities">
-            <thead>
-              <tr>
-                <th scope="col">Capability</th>
-                <th scope="col">GPT-6.3 <span>Astra</span></th>
-                <th scope="col">GPT-6.2 <span>Astra</span></th>
-                <th scope="col">Claude <span>Fable 5.2</span></th>
-                <th scope="col">Gemini <span>4 Carbon</span></th>
-                <th scope="col">GPT-6.2 <span>Sol</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Grounded execution</th>
-                <td><span class="lb-value">65.0%</span><small>78/120</small></td>
-                <td><span class="lb-value">61.7%</span><small>74/120</small></td>
-                <td><span class="lb-value">58.3%</span><small>70/120</small></td>
-                <td><span class="lb-value"><strong>66.7%</strong></span><small>80/120</small></td>
-                <td aria-label="Unavailable">—</td>
-              </tr>
-              <tr>
-                <th scope="row">State &amp; memory</th>
-                <td><span class="lb-value">81.5%</span><small>44/54</small></td>
-                <td><span class="lb-value"><strong>81.8%</strong></span><small>45/55</small></td>
-                <td><span class="lb-value">80.0%</span><small>44/55</small></td>
-                <td><span class="lb-value">81.1%</span><small>43/53</small></td>
-                <td aria-label="Unavailable">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Goal / rule revision</th>
-                <td><span class="lb-value">68.6%</span><small>35/51</small></td>
-                <td><span class="lb-value">66.0%</span><small>33/50</small></td>
-                <td><span class="lb-value">68.4%</span><small>39/57</small></td>
-                <td><span class="lb-value"><strong>75.0%</strong></span><small>42/56</small></td>
-                <td aria-label="Unavailable">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Dependency planning</th>
-                <td><span class="lb-value"><strong>70.0%</strong></span><small>28/40</small></td>
-                <td><span class="lb-value">65.0%</span><small>26/40</small></td>
-                <td><span class="lb-value">62.5%</span><small>25/40</small></td>
-                <td><span class="lb-value">65.0%</span><small>26/40</small></td>
-                <td aria-label="Unavailable">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Scheduling &amp; resumption</th>
-                <td><span class="lb-value"><strong>81.1%</strong></span><small>30/37</small></td>
-                <td><span class="lb-value">66.7%</span><small>26/39</small></td>
-                <td><span class="lb-value">77.8%</span><small>28/36</small></td>
-                <td><span class="lb-value">71.8%</span><small>28/39</small></td>
-                <td aria-label="Unavailable">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Method adaptation</th>
-                <td><span class="lb-value">50.0%</span><small>18/36</small></td>
-                <td><span class="lb-value">47.2%</span><small>17/36</small></td>
-                <td><span class="lb-value"><strong>52.8%</strong></span><small>19/36</small></td>
-                <td><span class="lb-value">47.2%</span><small>17/36</small></td>
-                <td aria-label="Unavailable">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Constraint compliance</th>
-                <td><span class="lb-value">71.8%</span><small>158/220</small></td>
-                <td><span class="lb-value"><strong>74.8%</strong></span><small>163/218</small></td>
-                <td><span class="lb-value">73.1%</span><small>160/219</small></td>
-                <td><span class="lb-value">70.9%</span><small>156/220</small></td>
-                <td aria-label="Unavailable">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Recovery</th>
-                <td><span class="lb-value">30.8%</span><small>8/26</small></td>
-                <td><span class="lb-value">50.0%</span><small>13/26</small></td>
-                <td><span class="lb-value">40.0%</span><small>10/25</small></td>
-                <td><span class="lb-value"><strong>53.8%</strong></span><small>14/26</small></td>
-                <td aria-label="Unavailable">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Navigation &amp; efficiency</th>
-                <td><span class="lb-value">50.0%</span><small>3/6</small></td>
-                <td><span class="lb-value"><strong>100.0%</strong></span><small>6/6</small></td>
-                <td><span class="lb-value"><strong>100.0%</strong></span><small>6/6</small></td>
-                <td><span class="lb-value">83.3%</span><small>5/6</small></td>
-                <td aria-label="Unavailable">—</td>
-              </tr>
-            </tbody>
-          </table>
-        </details>
       </section>
 
       <section class="lb-usage-section wrap" id="usage" aria-labelledby="lb-usage">
         <div class="lb-heading">
-          <p class="eyebrow lb-version" id="lb-earlier">Earlier evaluation</p>
-          <h2 id="lb-usage">What does an attempt cost?</h2>
-          <p>These success rates and resource measurements come from an earlier evaluation of Gemini 4 Carbon and Claude Fable 5.2. The rankings above use separate runs.</p>
+          <h2 id="lb-usage">How efficiently do agents solve tasks?</h2>
+          <p>Compare each agent’s success rate with its mean wall time, tool calls or tokens per episode. We average across all 80 attempts, including failures.</p>
         </div>
         <div id="lb-usage-plot"></div>
-        <p class="lb-note-usage">Wall time measures real elapsed time. Episode deadlines use simulated time. Token counts include cached and uncached input plus all output.</p>
+        <p class="lb-note-usage">Wall time measures elapsed time while the agent runs. Episode deadlines use simulated time. Token counts include cached and uncached input plus all output.</p>
         <details class="lb-data">
           <summary>Success rates and usage per episode</summary>
-          <p>Each average includes all 80 attempts. Bold values mark the lower usage in each column.</p>
-          <table class="lb-table lb-usage" aria-labelledby="lb-earlier lb-usage">
+          <p>Bold values mark the lowest mean for each resource.</p>
+          <table class="lb-table lb-usage" aria-labelledby="lb-usage">
             <thead>
               <tr>
                 <th scope="col">Agent</th>
@@ -275,25 +342,43 @@
                 <th scope="col">Minutes</th>
                 <th scope="col">Tool calls</th>
                 <th scope="col">Tokens (M)</th>
-                <th scope="col">Cost (USD)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Gemini 4 Carbon</th>
-                <td data-metric="Success rate">42.5%</td>
-                <td data-metric="Minutes">40</td>
-                <td data-metric="Tool calls"><strong>28</strong></td>
-                <td data-metric="Tokens (M)">3.07</td>
-                <td data-metric="Cost (USD)"><strong>$1.06</strong></td>
+                <th scope="row">GPT-6.3 Astra</th>
+                <td data-metric="Success rate">36.3%</td>
+                <td data-metric="Minutes">22.4</td>
+                <td data-metric="Tool calls">43.4</td>
+                <td data-metric="Tokens (M)">2.16</td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-6.2 Astra</th>
+                <td data-metric="Success rate">32.5%</td>
+                <td data-metric="Minutes">20.1</td>
+                <td data-metric="Tool calls">31.1</td>
+                <td data-metric="Tokens (M)"><strong>1.70</strong></td>
               </tr>
               <tr>
                 <th scope="row">Claude Fable 5.2</th>
-                <td data-metric="Success rate">38.8%</td>
-                <td data-metric="Minutes"><strong>25</strong></td>
-                <td data-metric="Tool calls">43</td>
-                <td data-metric="Tokens (M)"><strong>2.92</strong></td>
-                <td data-metric="Cost (USD)">$3.86</td>
+                <td data-metric="Success rate">31.3%</td>
+                <td data-metric="Minutes">34.2</td>
+                <td data-metric="Tool calls">57.9</td>
+                <td data-metric="Tokens (M)">4.30</td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 4 Carbon</th>
+                <td data-metric="Success rate">30.0%</td>
+                <td data-metric="Minutes">35.2</td>
+                <td data-metric="Tool calls">41.3</td>
+                <td data-metric="Tokens (M)">5.97</td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-6.2 Sol</th>
+                <td data-metric="Success rate">21.3%</td>
+                <td data-metric="Minutes"><strong>18.6</strong></td>
+                <td data-metric="Tool calls"><strong>30.3</strong></td>
+                <td data-metric="Tokens (M)">2.12</td>
               </tr>
             </tbody>
           </table>
