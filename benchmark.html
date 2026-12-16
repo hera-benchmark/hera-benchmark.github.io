@@ -127,22 +127,22 @@
   </section>
 
   <section id="scenario-design" class="chapter" aria-labelledby="sd-title">
-    <p class="eyebrow">Scenario design</p>
-    <h2 id="sd-title" class="section-title">12 reasoning motifs</h2>
+    <p class="eyebrow">Scenario Design</p>
+    <h2 id="sd-title" class="section-title">12 Reasoning Motifs</h2>
     <div class="research-intro">
       <p>In HERA, there are 12 <strong>reasoning motifs</strong> embedded across 40 scenarios. When events alter task condition, goal and world state, a policy must infer what to do from the scene, earlier observations or common sense.</p>
       <p>Motifs are <em>causally woven</em> when progress on one request triggers an event that introduces another. They are <em>cross-bound</em> when they share an object or resource. A decision about one request can therefore constrain how the robot fulfils the next.</p>
     </div>
-    <nav class="section-tabs" aria-label="Scenario design">
-      <a class="tab-btn" href="#matrix" aria-current="location"><span class="tab-num">01</span> Motif coverage</a>
+    <nav class="section-tabs" aria-label="Scenario Design">
+      <a class="tab-btn" href="#matrix" aria-current="location"><span class="tab-num">01</span> Motif Coverage</a>
       <a class="tab-btn" href="#workload"><span class="tab-num">02</span> Workload</a>
-      <a class="tab-btn" href="#walkthrough"><span class="tab-num">03</span> Scenario 33 walkthrough</a>
+      <a class="tab-btn" href="#walkthrough"><span class="tab-num">03</span> Scenario 33 Walkthrough</a>
     </nav>
 
     <section id="matrix" class="matrix-section" aria-labelledby="sd-matrix-title">
       <div class="section-head">
         <div>
-          <h3 class="sd-section-title" id="sd-matrix-title">Motif coverage</h3>
+          <h3 class="sd-section-title" id="sd-matrix-title">Motif Coverage</h3>
           <p class="section-sub">The 12 coordination patterns describe how a policy schedules requests from multiple users with varying priorities. Select a motif or pattern for its definition, or combine rows to find matching scenarios.</p>
         </div>
         <div class="matrix-controls">
@@ -164,18 +164,18 @@
       </div>
       <details id="sd-filters" open>
         <summary>Filter by motif or pattern</summary>
+        <div class="matrix-header">
+          <div class="col-group-row" aria-hidden="true">
+            <span class="group-span group-span--1"><span>1 user (18)</span></span>
+            <span class="group-span group-span--2"><span>2 users (14)</span></span>
+            <span class="group-span group-span--3"><span>3+ users (8)</span></span>
+          </div>
+          <div class="col-num-row" role="group" aria-label="Pin a scenario">
+            <span class="col-num-label">Select a number to compare</span>
+          </div>
+        </div>
         <div class="matrix-scroll" id="sd-scroll">
           <div class="matrix-grid-shell">
-            <div class="matrix-header">
-              <div class="col-group-row" aria-hidden="true">
-                <span class="group-span group-span--1">1 user (18)</span>
-                <span class="group-span group-span--2">2 users (14)</span>
-                <span class="group-span group-span--3">3+ users (8)</span>
-              </div>
-              <div class="col-num-row" role="group" aria-label="Pin a scenario">
-                <span class="col-num-label">Select a number to compare</span>
-              </div>
-            </div>
             <div id="sd-rows"></div>
           </div>
         </div>
@@ -240,7 +240,7 @@
           </div>
           <div class="tracks-wrap">
             <div class="track-card">
-              <h4 class="track-label track-label--copper">Reasoning motifs</h4>
+              <h4 class="track-label track-label--copper">Reasoning Motifs</h4>
               <p class="track-question">What must the robot infer?</p>
               <div class="track-row">
                 <span class="track-key">Inference</span>
@@ -249,7 +249,7 @@
               <div class="track-tags" id="sd-motifs"></div>
             </div>
             <div class="track-card">
-              <h4 class="track-label">Coordination patterns</h4>
+              <h4 class="track-label">Coordination Patterns</h4>
               <p class="track-question">How does it manage the requests?</p>
               <div class="track-row">
                 <span class="track-key">Action</span>
@@ -279,7 +279,6 @@
 
     <section class="ev-part" id="metrics" aria-labelledby="ev-metric-title">
       <h3 id="ev-metric-title">Evaluation metrics</h3>
-      <p>Across five agents, <strong>54 of 279 unsuccessful attempts</strong> met every goal. In 53 of those attempts the agent broke at least one process rule.</p>
       <div class="ev-choice">
         <label>Agent <select id="ev-agent" aria-controls="ev-metrics ev-result ev-matrix"></select></label>
         <span id="ev-result" role="status"></span>
@@ -291,7 +290,6 @@
         <div><dt><abbr>ERS</abbr> Event response success</dt><dd>Fraction of encountered events handled successfully within each event family. Events the agent never reaches or legitimately avoids are excluded.</dd></div>
         <div><dt><abbr>SPE</abbr> Success-weighted path efficiency</dt><dd>On eligible routes, multiply episode success by the reference distance divided by the longer of the actual and reference distances.</dd></div>
       </dl>
-      <p class="ev-note">HERA averages the two layouts within each scenario, then weights all scenarios equally. Each event family has equal weight within a scenario. A dash marks an unavailable score. These runs lack validated reference routes for path efficiency.</p>
     </section>
 
     <section class="ev-part" id="coverage" aria-labelledby="ev-coverage-title">

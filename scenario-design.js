@@ -120,17 +120,20 @@
   const rows = new Map();
   const state = {matches:new Set(), pins:[31, 33], hover:null};
   const matrix = find('#sd-scroll');
+  const matrixHeader = find('.matrix-header');
   const profile = find('.workload-scroll');
   const filters = find('#sd-filters');
   const mobileList = find('#sd-matches');
   const headers = find('.col-num-row');
   const rowGroup = find('#sd-rows');
+  const guides = new Set([6, 11, 16, 24, 29, 37]);
   const columns = scenarios.map((s, i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'col-num-btn';
     button.dataset.col = s.number;
     button.classList.toggle('is-group-start', i === 18 || i === 32);
+    button.classList.toggle('is-guide', guides.has(s.number));
     button.tabIndex = i ? -1 : 0;
     button.textContent = s.number;
     button.title = name(s);
@@ -141,12 +144,15 @@
   function addRows(group, groupName, isMotif) {
     const heading = document.createElement('h4');
     heading.className = 'matrix-group-label matrix-group-label--' + (isMotif ? 'motifs' : 'patterns');
-    heading.textContent = `${groupName} (${group.length})`;
+    const title = document.createElement('span');
+    title.textContent = `${groupName} (${group.length})`;
+    heading.append(title);
     rowGroup.append(heading);
     group.forEach(({label, definition, members}, i) => {
       const row = document.createElement('button');
       row.type = 'button';
       row.className = 'matrix-row';
+      row.style.animationDelay = Math.min(420, rows.size * 18) + 'ms';
       row.dataset.label = label;
       row.title = definition;
       row.setAttribute('aria-label', `${label}, ${members.length} scenarios`);
@@ -156,6 +162,7 @@
         cell.className = 'matrix-cell';
         cell.dataset.col = j + 1;
         cell.classList.toggle('is-group-start', j === 18 || j === 32);
+        cell.classList.toggle('is-guide', guides.has(j+1));
         const present = members.includes(j+1);
         cell.title = name(scenarios[j]) + ' · ' + (present ? label : 'No ' + label.toLowerCase());
         if (present) cell.innerHTML = isMotif ? '<span class="cell-dot"></span>' : '<span class="cell-stroke"></span>';
@@ -166,8 +173,8 @@
       rowGroup.append(row);
     });
   }
-  addRows(motifs, 'Reasoning motifs', true);
-  addRows(patterns, 'Coordination patterns', false);
+  addRows(motifs, 'Reasoning Motifs', true);
+  addRows(patterns, 'Coordination Patterns', false);
 
   function highlight(number) {
     if (state.hover === number) return;
@@ -182,6 +189,11 @@
 
   function markPins() {
     const [a,b] = state.pins;
+    for (const {button, cells} of columns) {
+      const pinned = state.pins.includes(Number(button.dataset.col));
+      if (pinned === button.classList.contains('is-col-selected')) continue;
+      for (const el of [button, ...cells]) el.classList.toggle('is-col-selected', pinned);
+    }
     for (const el of [...headers.querySelectorAll('[data-col]'), ...mobileList.children]) {
       const n = Number(el.dataset.col);
       el.classList.toggle('is-pinned-a', n === a);
@@ -293,18 +305,35 @@
     const target = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:columns.length-1}[e.key];
     if (target === undefined) return;
     e.preventDefault();
-    columns[target]?.button.focus();
+    const button = columns[target]?.button;
+    if (button) {
+      button.focus({preventScroll:true});
+      button.scrollIntoView({block:'nearest', inline:'nearest'});
+    }
   });
-  matrix.addEventListener('pointerover', e => highlight(Number(e.target.closest('[data-col]')?.dataset.col) || null));
-  matrix.addEventListener('pointerleave', () => highlight(null));
+  filters.addEventListener('pointerover', e => highlight(Number(e.target.closest('[data-col]')?.dataset.col) || null));
+  filters.addEventListener('pointerleave', () => highlight(null));
   document.addEventListener('hera:pin', e => pin(e.detail));
   document.addEventListener('hera:hover', e => highlight(e.detail));
-  for (const [from, to] of [[profile,matrix],[matrix,profile]]) {
+  // The sticky numbers sit outside the horizontally scrolling rows on tablets.
+  const scrollers = [profile, matrix, matrixHeader];
+  let syncedLeft;
+  for (const from of scrollers) {
     from.addEventListener('scroll', () => {
-      if (!compact.matches && Math.abs(to.scrollLeft-from.scrollLeft) > 1) to.scrollLeft = from.scrollLeft;
+      // Ignore delayed scroll events from the last sync, including rapid Home/End presses.
+      if (compact.matches || from.scrollLeft === syncedLeft) return;
+      syncedLeft = from.scrollLeft;
+      for (const to of scrollers) {
+        if (to !== from) to.scrollLeft = syncedLeft;
+      }
     }, {passive:true});
   }
-  compact.addEventListener('change', () => { filters.open = !compact.matches; showResults(); markPins(); });
+  compact.addEventListener('change', () => {
+    syncedLeft = undefined;
+    filters.open = !compact.matches;
+    showResults();
+    markPins();
+  });
   filters.open = !compact.matches;
   show(0);
   filterRows();
