@@ -1,0 +1,140 @@
+/* Scenario 33. SVG dimensions are in the same 60 px/m grid as the floorplan. */
+#example-route {
+  display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:16px;
+  margin-top:clamp(24px,3vw,40px); color:var(--muted); font-size:15px; line-height:1.45;
+}
+#example-route > * {
+  min-width:0; padding:clamp(14px,1.5vw,22px); border-radius:16px;
+  border:1px solid var(--line); background:var(--panel);
+}
+#example-route .xr-map {
+  background:radial-gradient(ellipse at center,#112d51,transparent 75%),var(--navy);
+  display:flex; flex-direction:column; align-items:center; gap:16px;
+}
+#example-route .xr-key {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px; width:100%; font-size:13px;
+}
+#example-route .xr-key strong { margin-right:auto; font:600 17px 'Hanken Grotesk',sans-serif; color:var(--ink) }
+#example-route .xr-key span::before {
+  display:inline-block; content:""; width:22px; border-top:3px solid var(--apricot); margin-right:7px; vertical-align:middle;
+}
+#example-route .xr-key span:last-child::before { border-top:2px dashed var(--muted) }
+#example-route svg { display:block; width:100%; height:auto; max-width:535px; margin:auto }
+#example-route polygon { fill:rgba(4,20,50,.28); stroke:transparent; stroke-width:3; transition:fill .2s,stroke .2s }
+#example-route polygon.is-here { fill:rgba(255,176,103,.05); stroke:#ffb067 }
+#example-route svg text { fill:white; text-anchor:middle; font:700 21px 'Hanken Grotesk',sans-serif; pointer-events:none }
+#example-route .xr-room rect { fill:rgba(4,20,50,.82); stroke:rgba(183,197,221,.28); stroke-width:1 }
+#example-route .xr-room text { font-weight:600; letter-spacing:.01em }
+
+#example-route .xr-leg polyline {
+  fill:none; stroke:rgba(4,20,50,.58); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:6 10;
+}
+#example-route .xr-leg.is-done polyline { stroke:var(--apricot); stroke-opacity:.55; stroke-width:4; stroke-dasharray:none }
+#example-route .xr-leg path { display:none }
+#example-route .xr-leg.is-now { filter:drop-shadow(0 1px 2px #29170f) drop-shadow(0 0 5px #ff913c) }
+#example-route .xr-leg.is-now polyline { stroke:var(--apricot); stroke-width:5; stroke-dasharray:none }
+#example-route .xr-leg.is-now path { display:block; fill:var(--apricot) }
+#example-route .xr-stop { cursor:pointer; outline:none }
+#example-route .xr-stop circle { fill:var(--navy); stroke:white; stroke-width:2 }
+#example-route .xr-stop text { font-size:24px }
+#example-route .xr-stop.is-done circle { stroke:var(--apricot) }
+#example-route .xr-stop.is-done text { fill:var(--apricot) }
+#example-route .xr-stop.is-now circle { fill:var(--apricot); stroke:var(--navy) }
+#example-route .xr-stop.is-now text { fill:var(--navy) }
+#example-route .xr-stop circle.xr-halo { opacity:0; fill:var(--navy); stroke:var(--apricot); stroke-width:3 }
+#example-route .xr-stop.is-now .xr-halo { opacity:1 }
+#example-route .xr-stop:is(:hover,:focus-visible) .xr-halo { opacity:1; stroke:white; stroke-width:5 }
+
+#example-route .xr-dad { --person:#d94f3d }
+#example-route .xr-mum { --person:#8b5cf6 }
+#example-route .xr-kid { --person:#eab308 }
+#example-route .xr-person rect, #example-route .xr-door rect, #example-route .xr-desk rect {
+  fill:var(--person); stroke:#fff; stroke-width:1.6; filter:drop-shadow(0 2px 3px #04143266);
+}
+#example-route .xr-kid text { fill:var(--navy) }
+#example-route .xr-ghost { opacity:.74 }
+#example-route .xr-ghost rect { stroke:var(--person); stroke-width:3; stroke-dasharray:6 4; fill:var(--navy) }
+#example-route .xr-ghost text { fill:white; font-size:19px }
+#example-route .xr-ghost path {
+  fill:none; stroke:var(--navy); stroke-width:3; stroke-dasharray:6 6;
+  filter:drop-shadow(0 0 1.5px white);
+}
+#example-route .xr-door rect { fill:#bf392f }
+#example-route .xr-desk rect { fill:#087559 }
+
+#example-route .xr-side { display:flex; flex-direction:column; gap:14px; container-type:inline-size }
+#example-route .xr-stages { display:flex; flex-wrap:wrap; gap:7px }
+#example-route label {
+  position:relative; display:flex; flex:auto; align-items:center; justify-content:center; gap:7px; min-height:38px;
+  padding:5px 10px; border:1px solid #365071; border-radius:24px; cursor:pointer; color:var(--ink); font-size:14px; font-weight:500;
+}
+#example-route label:hover { background:var(--navy) }
+#example-route label:has(:checked) { background:var(--apricot); color:var(--navy); border-color:var(--apricot) }
+#example-route label:has(:focus-visible) { outline:2px solid var(--apricot); outline-offset:2px }
+#example-route input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer }
+#example-route label span {
+  flex:none; width:21px; height:21px; border-radius:50%; border:1px solid currentColor; display:grid;
+  place-items:center; font:700 13px 'Hanken Grotesk',sans-serif;
+}
+#example-route label:has(:checked) span { background:var(--navy); color:var(--apricot); border-color:var(--navy) }
+#example-route .xr-nav { display:flex; justify-content:space-between; align-items:center; font-size:14px; gap:6px }
+#example-route .xr-nav button { padding:8px 16px; border-radius:999px; border:1px solid #486283; background:none; color:var(--ink); cursor:pointer }
+#example-route .xr-nav button:last-child { border-color:var(--apricot); color:var(--apricot) }
+#example-route .xr-nav button:hover:enabled { background:var(--navy) }
+#example-route .xr-nav button:disabled { opacity:.45; cursor:default }
+
+#example-route .xr-card { display:grid; gap:10px }
+#example-route .xr-media { display:grid; grid-template-columns:minmax(0,1fr) 26%; gap:12px }
+#example-route .xr-media figure a { display:block; position:relative; border-radius:10px; overflow:hidden }
+#example-route .xr-media figure a:hover { outline:2px solid var(--apricot) }
+#example-route .xr-media figure img { display:block; width:100%; aspect-ratio:16/9; height:auto; object-fit:cover }
+#example-route .xr-media figure span {
+  position:absolute; left:9px; top:9px; color:white; font:600 12px 'Hanken Grotesk',sans-serif;
+  padding:4px 9px; background:#041432da; border-radius:6px;
+}
+#example-route figcaption { margin-top:6px; font-size:13px }
+#example-route .xr-items { list-style:none; padding:0; display:flex; flex-direction:column; gap:7px }
+#example-route .xr-items li {
+  display:flex; align-items:center; gap:8px; font-size:13px; line-height:1.25; padding:5px; background:var(--navy);
+  border-radius:8px; color:var(--ink);
+}
+#example-route .xr-items img { width:42%; max-width:60px; height:auto; border-radius:5px }
+#example-route .xr-card p { margin:0; color:var(--ink) }
+#example-route .xr-when { padding:8px 12px; background:#ffb06712; border-radius:7px }
+#example-route .xr-when b { color:var(--apricot); font-weight:600 }
+#example-route .xr-card h4 { margin:0 0 4px; font:700 12px/1.3 'Hanken Grotesk',sans-serif; letter-spacing:.1em; text-transform:uppercase }
+#example-route .xr-what, #example-route .xr-robot {
+  padding:12px 14px; border-radius:8px; background:var(--navy); border-left:3px solid var(--accent,var(--line));
+}
+#example-route .xr-what[data-kind="world"] { --accent:var(--apricot) }
+#example-route .xr-what[data-kind="ask"] { --accent:#8eb5d0 }
+#example-route .xr-what[data-kind="met"] { --accent:#81dfc0 }
+#example-route .xr-what h4 { color:var(--accent) }
+#example-route .xr-reqs { list-style:none; margin:2px 0 0; padding:0; font-size:14px }
+#example-route .xr-reqs li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:7px 0; border-top:1px solid var(--line) }
+#example-route .xr-reqs b { font-weight:600; white-space:nowrap }
+#example-route .xr-reqs li[data-s="met"] b { color:#81dfc0 }
+#example-route .xr-reqs li[data-s="active"] b { color:var(--apricot) }
+#example-route .xr-reqs li[data-s="blocked"] b { color:#ff987c }
+
+@media (max-width:900px) {
+  #example-route { grid-template-columns:1fr }
+  #example-route .xr-map { padding:12px 8px }
+  #example-route .xr-key { gap:6px 12px; padding-inline:4px; font-size:12px }
+  #example-route .xr-key span::before { width:15px; margin-right:4px }
+  #example-route .xr-key strong { font-size:15px }
+}
+@container (max-width:490px) {
+  #example-route .xr-media { grid-template-columns:1fr; gap:8px }
+  #example-route .xr-items { flex-direction:row; flex-wrap:wrap }
+  #example-route .xr-items li { flex:1 1 43%; max-width:50% }
+  #example-route .xr-items img { max-width:48px }
+}
+@container (max-width:360px) {
+  #example-route label { min-height:40px; padding:4px 7px; gap:4px; font-size:13px }
+  #example-route .xr-nav, #example-route .xr-reqs { font-size:12px }
+  #example-route .xr-nav button { padding:8px 10px }
+}
+@media (prefers-reduced-motion:reduce) {
+  #example-route polygon { transition:none }
+}

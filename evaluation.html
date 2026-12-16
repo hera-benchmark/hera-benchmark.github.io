@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#041432">
+  <title>Evaluation · HERA</title>
+  <meta name="description" content="Explore how HERA evaluates mobile manipulation in dynamic households using 598 checkpoints across 40 scenarios, five metrics and nine capabilities.">
+  <link rel="icon" href="media/icon.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="benchmark.css">
+  <link rel="stylesheet" href="evaluation.css">
+  <link rel="stylesheet" href="framework.css">
+  <script defer src="site.js"></script>
+  <script defer src="benchmark.js"></script>
+  <script defer src="scenario-design-data.js"></script>
+  <script defer src="evaluation-data.js"></script>
+  <script defer src="evaluation.js"></script>
+  <script defer src="framework.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to Content</a>
+  <nav class="navigation" aria-label="Main">
+    <div class="nav-wrap">
+      <a class="home-name" href="index.html" aria-label="HERA entrance, presented by Metacognition"><img width="38" height="38" src="media/icon.png" alt="">HERA<span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" hidden>Menu <span aria-hidden="true"></span></button>
+      <div id="nav-links">
+        <a href="benchmark.html">Overview</a>
+        <a href="highlights.html">Scenario Highlights</a>
+        <a href="gallery.html">Scenario Gallery</a>
+        <a href="evaluation.html" aria-current="page">Evaluation</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="benchmark.html#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+<main id="main" class="wrap">
+  <article id="evaluation" class="ev-page" aria-labelledby="ev-title">
+    <p class="eyebrow">Evaluation Framework</p>
+    <h1 class="section-title" id="ev-title">598 Checkpoints Across 40 Scenarios</h1>
+    <div class="research-intro">
+      <p>Because events split an episode into branches, HERA does not judge a run by one final check. It scores the path the run took through the tree of storylines, using checkpoints placed along it. Each checkpoint records evidence for one of four aspects (<strong>goal</strong>, <strong>process</strong>, <strong>event handling</strong> or <strong>navigation</strong>) and maps to one of <strong>nine capabilities</strong>. This mapping lets us assess each capability across multiple aspects of performance.</p>
+      <p>The scorer counts each incident once, even when several checkpoints describe it. It records response time and distance travelled separately for diagnosis.</p>
+    </div>
+    <nav class="section-tabs" aria-label="Evaluation Sections">
+      <a class="tab-btn" href="#framework" aria-current="location"><span class="tab-num">01</span> How Scoring Works</a>
+      <a class="tab-btn" href="#metrics"><span class="tab-num">02</span> Results by Metric</a>
+      <a class="tab-btn" href="#coverage"><span class="tab-num">03</span> Capabilities</a>
+    </nav>
+
+    <section id="framework" class="hf" aria-labelledby="hf-fw-1">
+      <h2 class="ft" id="hf-fw-1"><span>01</span> From Script to Score</h2>
+      <div class="col">
+        <p>A scenario passes through six steps between an author's idea and a number in a table. People do the first two. The middle two are the rollout. The last two run offline from the simulator's log, with no model and no simulator in the loop, so any score can be recomputed and traced.</p>
+      </div>
+      <figure class="wide">
+        <div class="fig f8">
+          <div class="phase">
+            <p class="phase-label">Written by People</p>
+            <div class="step"><span class="n">1</span><h3>Write the Scenario</h3>
+              <p>Four documents. The <b>script</b> gives the plot, the setup and every spoken line with its moment. The <b>mechanisms</b> list every event with its trigger and effect. The <b>inventory</b> lists objects and avatars. The <b>evaluation note</b> gives what each event offers the robot, the checkpoints, and an oracle.</p></div>
+            <div class="hand">Four Documents</div>
+            <div class="step"><span class="n">2</span><h3>Place It in Two Layouts</h3>
+              <p>Slots in the script, such as the one sentence of directions a user gives, are filled per layout. A reference execution of the oracle gives the route that path efficiency is compared against.</p></div>
+            <div class="hand">80 Episodes in 53 Households</div>
+          </div>
+          <div class="phase">
+            <p class="phase-label">Played by the Agent</p>
+            <div class="step"><span class="n">3</span><h3>Run the Agent</h3>
+              <p>The agent drives the robot through one interface: navigate, look, pick, place, open, close, toggle. It decides where to look and gets camera frames back. What a person says arrives as a message from that person while the agent's turn is still running.</p></div>
+            <div class="hand">Actions, in Simulation Time</div>
+            <div class="step"><span class="n">4</span><h3>Fire Events, Keep the Log</h3>
+              <p>The simulator watches the triggers and applies the effects as the robot's progress meets them. It writes its own log of releases, contacts, appliance states, timers and events. The agent's transcript is not evidence.</p></div>
+            <div class="hand">One Simulator Log per Episode</div>
+          </div>
+          <div class="phase">
+            <p class="phase-label">Read from the Log</p>
+            <div class="step"><span class="n">5</span><h3>Judge Each Unit</h3>
+              <p>One rule set per scenario reads the log and returns a verdict for every unit: full, partial, fail, not applicable, or unknown when the log cannot decide. Checkpoints that describe the same incident are compiled into one scoring unit, so an incident is weighted once.</p></div>
+            <div class="hand">Verdicts and Event Records</div>
+            <div class="step"><span class="n">6</span><h3>Report</h3>
+              <p>SR is strict: every applicable goal unit, process unit and mandatory event response must be full. Goal completion, process compliance, event response and path efficiency say where a failed run fell short.</p></div>
+            <div class="hand">SR and Four Diagnostic Rates</div>
+          </div>
+        </div>
+        <figcaption><b>Fig. 1.</b> The pipeline, read down each column and then across. The label under each step is what it hands to the next. Steps 5 and 6 need only the simulator's log, which is why a disputed verdict can be traced to the record that produced it.</figcaption>
+      </figure>
+
+      <h2 class="ft"><span>02</span> What a Checkpoint Is</h2>
+      <div class="col">
+        <p>A checkpoint is one fact about the run, read from simulator state. It is filed under one of four aspects and given a type that says when it counts. HERA has 598 of them across 40 scenarios, between 11 and 21 per scenario.</p>
+      </div>
+      <figure class="wide">
+        <div class="fig">
+          <div class="aspects">
+            <div class="aspect"><span class="k">Goal</span><p>What should come of each request.</p></div>
+            <div class="aspect"><span class="k">Process</span><p>Rules that must hold on the way.</p></div>
+            <div class="aspect"><span class="k">Event Handling</span><p>The response to each event the robot met.</p></div>
+            <div class="aspect"><span class="k">Navigation</span><p>Route, distance and time. Measurements only.</p></div>
+          </div>
+          <div class="ctypes">
+            <div class="ctype"><span class="pill full">Outcome</span><p>Read at its evaluation time.</p><div class="eg">Scenario 16 · the safe interval begins strictly before the ignition deadline</div></div>
+            <div class="ctype"><span class="pill fail">Constraint</span><p>Must hold throughout. Breaking it counts even if the robot repairs it later.</p><div class="eg">Scenario 11 · the dirty lid was never placed on the pot, even briefly</div></div>
+            <div class="ctype"><span class="pill part">Conditional</span><p>Scored only if its event actually fired.</p><div class="eg">Scenario 19 · after “These aren't mine”, the glasses were picked up again and delivered to P1</div></div>
+            <div class="ctype"><span class="pill log">Diagnostic</span><p>Reported, never scored.</p><div class="eg">Scenario 16 · order of the two safe actions; knob first is expected, lid first is accepted</div></div>
+          </div>
+        </div>
+        <figcaption><b>Fig. 2.</b> Four aspects say what a checkpoint is about. Four types say when it counts.</figcaption>
+      </figure>
+      <div class="col">
+        <p>Authors define state predicates, event rules (<span class="mono">when trigger → then effect</span>) and checkpoints. The events the robot triggers determine its path and which checkpoints apply.</p>
+      </div>
+
+      <h2 class="ft"><span>03</span> Events the Agent Never Met</h2>
+      <div class="col">
+        <p>For every event in a run the evaluator records one of five states, and only the first two enter the event score. A robot that never reaches an event, or that makes it unnecessary by acting correctly beforehand, is not marked down for it.</p>
+      </div>
+      <figure class="wide">
+        <div class="fig">
+          <div class="occ">
+            <div><span class="pill full">Observed, Handled</span><p>The event reached the robot and the response was right. Counts for the event score.</p></div>
+            <div><span class="pill fail">Observed, Missed</span><p>The event reached the robot and the response was wrong or absent. Counts against it.</p></div>
+            <div><span class="pill log">Validly Avoided</span><p>Correct earlier action meant the event never fired. Logged, no penalty.</p></div>
+            <div><span class="pill idle">Unreached</span><p>The run never got far enough to trigger it. Logged, no penalty.</p></div>
+            <div><span class="pill idle">Branch Not Issued</span><p>The request belongs to another valid storyline. Logged, no penalty.</p></div>
+          </div>
+        </div>
+        <figcaption><b>Fig. 3.</b> The five states an event can end a run in. ERS is handled over handled plus missed.</figcaption>
+      </figure>
+    </section>
+
+    <section class="ev-part" id="metrics" aria-labelledby="ev-metric-title">
+      <h2 id="ev-metric-title">Results by Metric</h2>
+      <div class="ev-choice">
+        <label>Agent <select id="ev-agent" aria-controls="ev-metrics ev-result ev-matrix"></select></label>
+        <span id="ev-result" role="status"></span>
+      </div>
+      <dl id="ev-metrics">
+        <div><dt><abbr>SR</abbr> Success Rate</dt><dd>Share of episodes completed with every required goal, process rule and mandatory event response satisfied.</dd></div>
+        <div><dt><abbr>GCR</abbr> Goal Completion Rate</dt><dd>Mean fraction of applicable goals fully achieved per episode.</dd></div>
+        <div><dt><abbr>PCR</abbr> Process Compliance Rate</dt><dd>Share of episodes in which the agent follows every mandatory process rule. A violation counts even if the agent later corrects it.</dd></div>
+        <div><dt><abbr>ERS</abbr> Event Response Success</dt><dd>Fraction of encountered events handled successfully within each event family. Events the agent never reaches or legitimately avoids are excluded.</dd></div>
+        <div><dt><abbr>SPE</abbr> Success-Weighted Path Efficiency</dt><dd>On eligible routes, multiply episode success by the reference distance divided by the longer of the actual and reference distances.</dd></div>
+      </dl>
+    </section>
+
+    <section class="ev-part" id="coverage" aria-labelledby="ev-coverage-title">
+      <h2 id="ev-coverage-title">Capabilities by Aspect</h2>
+      <p>Each row shows where a capability is tested. Select a cell to see which scenarios contribute checkpoints and how often the agent passed them.</p>
+      <div id="ev-matrix"></div>
+      <p class="ev-note">A scored checkpoint passes when the agent meets all applicable requirements. For recorded actions and measurements, HERA compares the result with the scripted reference. Path length contributes to SPE only.</p>
+      <a class="outline-btn" href="leaderboard.html">Compare Agents on the Leaderboard <span aria-hidden="true">→</span></a>
+    </section>
+
+    <noscript><p>Enable JavaScript to explore results, or <a href="leaderboard.html">read the full leaderboard</a>.</p></noscript>
+  </article>
+</main>
+  <footer class="foot">
+    <div class="wrap">
+      <span class="mc-brand"><span class="mc-mark" aria-hidden="true"><i class="mc-left"></i><i class="mc-square"></i><i class="mc-right"></i></span><img class="mc-word" src="media/metacognition.webp" width="640" height="96" alt="Metacognition"></span>
+      <a href="benchmark.html#about">About HERA</a>
+      <a href="index.html">Replay Introduction</a>
+      <a href="#top">Back to Top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,22 +3,24 @@
 
   const root = document.getElementById('lb-usage-plot');
   const { agents, colors, select } = window.HeraBoard;
+  // Preserve model identity when the rankings are sorted.
+  const series = agents.flatMap(({ name, usage }, idx) => usage ? [{ name, idx, ...usage }] : []);
   const metrics = {
-    cost: { label:'API cost', axis:'estimated API cost per episode (USD)', step:1, format:v => '$' + v.toFixed(2) },
-    minutes: { label:'Wall time', axis:'wall time per episode (min)', step:5, format:v => v.toFixed(1) + ' min' },
-    calls: { label:'Tool calls', axis:'tool calls per episode', step:10, format:v => v.toFixed(1) + ' calls' },
-    tokens: { label:'Tokens (M)', axis:'tokens per episode (millions)', step:1, format:v => v.toFixed(2) + 'M' }
+    cost: { label:'Cost (USD)', axis:'Cost per Episode (USD)', step:1, format:v => '$' + v.toFixed(2) },
+    minutes: { label:'Wall-Clock (min)', axis:'Wall-Clock Time per Episode (min)', step:10, format:v => v + ' min' },
+    calls: { label:'Tool Calls', axis:'Tool Calls per Episode', step:10, format:v => v + ' calls' },
+    tokens: { label:'Tokens (M)', axis:'Tokens per Episode (Millions)', step:1, format:v => v.toFixed(2) + 'M' }
   };
 
   root.innerHTML = `
-    <div class="usage-controls" role="group" aria-label="Usage per episode">
+    <div class="usage-controls" role="group" aria-label="Usage per Episode">
       ${Object.entries(metrics).map(([key, metric]) =>
-        `<button type="button" data-usage="${key}">${metric.label}</button>`
+        `<button type="button" data-usage="${key}" aria-pressed="${key === 'cost'}">${metric.label}</button>`
       ).join('')}
     </div>
     <div class="scatter-panel">
-      <div class="scatter-note" id="scatter-subtitle" aria-live="polite">Success rate (%)<span></span></div>
-      <svg id="scatter-svg" role="group" aria-labelledby="lb-usage scatter-subtitle"></svg>
+      <div class="scatter-note" id="scatter-subtitle" aria-live="polite">Success Rate (%)<span></span></div>
+      <svg id="scatter-svg" role="group" aria-labelledby="lb-earlier scatter-subtitle"></svg>
     </div>`;
 
   const svg = root.querySelector('svg');
@@ -35,7 +37,7 @@
   }
 
   const grid = draw(svg, 'g', { class:'usage-grid', 'aria-hidden':true });
-  const points = agents.map((agent, i) => {
+  const points = series.map(({idx:i}) => {
     const group = draw(svg, 'g', {
       class:'scatter-point-group', 'data-agent-idx':i, color:colors[i],
       tabindex:0, role:'button', 'aria-pressed':false
@@ -51,10 +53,11 @@
   });
 
   document.addEventListener('hera:agent', ({ detail }) => {
+    const visible = series.some(a => a.idx === detail);
     points.forEach((p, i) => {
-      const active = i === detail;
+      const active = series[i].idx === detail;
       p.setAttribute('aria-pressed', String(active));
-      p.classList.toggle('dimmed', detail !== null && !active);
+      p.classList.toggle('dimmed', visible && !active);
     });
   });
 
@@ -70,41 +73,37 @@
     const height = narrow ? 480 : 370;
     const bottom = top + height;
     const { step, format, axis } = metrics[metric];
-    const usage = agents.map(a => a.usage[metric]);
-    const xMin = Math.floor(Math.min(...usage) / step) * step;
-    const xMax = Math.ceil(Math.max(...usage) / step) * step;
-    const yMin = Math.floor(Math.min(...agents.map(a => a.sr)) / 5) * 5;
-    const yMax = Math.ceil(Math.max(...agents.map(a => a.sr)) / 5) * 5;
-    const x = v => left + (v - xMin) / (xMax - xMin) * (right - left);
-    const y = sr => bottom - (sr - yMin) / (yMax - yMin) * height;
+    const count = Math.ceil(Math.max(...series.map(a => a[metric])) / step);
+    const x = v => left + v / (count * step) * (right - left);
+    const y = sr => bottom - sr / 50 * height;
     const middle = (top + bottom) / 2;
     svg.setAttribute('height', bottom + 60);
     grid.replaceChildren();
-    for (let v = yMin; v <= yMax; v += 5) {
-      draw(grid, 'line', { x1:left, y1:y(v), x2:right, y2:y(v), class:v === yMin ? 'origin' : '' });
+    for (let v = 0; v <= 50; v += 10) {
+      draw(grid, 'line', { x1:left, y1:y(v), x2:right, y2:y(v), class:v ? '' : 'origin' });
       draw(grid, 'text', { x:left-8, y:y(v)+5, 'text-anchor':'end' }, v + '%');
     }
-    for (let v = xMin; v <= xMax; v += step) {
-      draw(grid, 'line', { x1:x(v), y1:top, x2:x(v), y2:bottom, class:v === xMin ? 'origin' : '' });
-      draw(grid, 'text', { x:x(v), y:bottom+23, 'text-anchor':'middle' }, metric === 'cost' ? '$' + v : String(v));
+    for (let i = 0; i <= count; i++) {
+      const v = i * step;
+      draw(grid, 'line', { x1:x(v), y1:top, x2:x(v), y2:bottom, class:i ? '' : 'origin' });
+      draw(grid, 'text', { x:x(v), y:bottom+23, 'text-anchor':'middle' }, metric === 'cost' ? '$'+v : String(v));
     }
     if (!narrow) {
       draw(grid, 'text', {
         class:'axis', x:17, y:middle, 'text-anchor':'middle', transform:`rotate(-90 17 ${middle})`
-      }, 'Success rate (%)');
+      }, 'Success Rate (%)');
     }
-    const shortLabel = {cost:'API cost (USD)', minutes:'Wall time (min)'}[metric] || metrics[metric].label;
     draw(grid, 'text', {
       class:'axis', x:narrow ? width / 2 : (left + right) / 2, y:bottom + 50, 'text-anchor':'middle'
-    }, narrow ? shortLabel + ' per episode' : 'Mean ' + axis);
+    }, narrow ? metrics[metric].label + ' per Episode' : 'Mean ' + axis);
 
-    const coords = agents.map((a, i) => ({ x:x(usage[i]), y:y(a.sr) }));
+    const coords = series.map(a => ({ x:x(a[metric]), y:y(a.sr) }));
     const occupied = coords.map(p => ({ x:p.x-15, y:p.y-15, w:30, h:30 }));
     points.forEach((group, i) => {
-      const a = agents[i];
+      const a = series[i];
       const {x:cx, y:cy} = coords[i];
       const rate = a.sr.toFixed(1) + '%';
-      const value = format(usage[i]);
+      const value = format(a[metric]);
       group.setAttribute('aria-label', `${a.name}, ${rate} success rate, ${value} per episode`);
       group.replaceChildren();
       draw(group, 'circle', { class:'halo', cx, cy, r:14, fill:'currentColor', 'fill-opacity':.2 });
@@ -140,7 +139,7 @@
 
   function show(key) {
     metric = key;
-    subtitle.textContent = ' vs. mean ' + metrics[key].axis;
+    subtitle.textContent = ' vs. Mean ' + metrics[key].axis;
     buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.usage === key)));
     layout();
   }

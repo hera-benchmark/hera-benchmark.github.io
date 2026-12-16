@@ -60,14 +60,31 @@
       // Local file URLs can disallow query replacement. Filtering still works.
     }
   }
+  // "?view=logic" (or a "-logic" suffix on the fragment) opens a scenario on its logic braid.
+  // The address follows the mode switch, so a copied link reopens the view it was copied from.
+  function setView(showLogic) {
+    const params = new URLSearchParams(location.search);
+    if (showLogic) params.set('view','logic');
+    else params.delete('view');
+    try {
+      history.replaceState(null,'',location.pathname + (params.size ? '?' + params : '') +
+        location.hash.replace(/-logic$/i,''));
+    } catch {
+      // Local file URLs can disallow query replacement. The switch still works.
+    }
+  }
   function route() {
     // Existing bookmarks and internal case keys still resolve.
-    const hash = location.hash.toLowerCase();
+    const hash = location.hash.toLowerCase().replace(/-logic$/,'');
+    const showLogic = hash !== location.hash.toLowerCase() ||
+      new URLSearchParams(location.search).get('view') === 'logic';
     const scene = scenarios.find(s=>scenarioHash(s)===hash || '#'+s.id.toLowerCase()===hash);
     if (player) { player.destroy(); player = null; }
     catalog.hidden = Boolean(scene);
     viewer.hidden = !scene;
     if (!scene) {
+      // Cards in the catalog open the storyboard, as they always have.
+      if (showLogic) setView(false);
       document.title='Scenario Gallery · HERA';
       if (lastCase) {
         const card = entries.find(e=>e.scene.id===lastCase).link;
@@ -83,7 +100,7 @@
     const list = results.includes(scene) ? results : scenarios;
     const index = list.indexOf(scene);
     get('#return-list').href = '#catalog';
-    get('#return-list span:last-child').textContent = list.length===scenarios.length ? 'All scenarios' : 'Results';
+    get('#return-list span:last-child').textContent = list.length===scenarios.length ? 'All Scenarios' : 'Results';
     get('#position').textContent = (index+1)+' / '+list.length;
     get('.return>div').hidden = list.length < 2;
     get('#previous-case').href=scenarioHash(list[(index+list.length-1)%list.length]);
@@ -97,7 +114,7 @@
     get('#layout-info').textContent = 'Isaac Sim · Layout '+scene.layout+' · Room '+scene.room+
       ' · '+scene.shots.length+' moments';
     get('#go-to-route').hidden=scene.number!==33;
-    player = window.mountStoryboard(viewer,scene);
+    player = window.mountStoryboard(viewer,scene,{logic:showLogic, onView:setView});
     title.focus({preventScroll:true});
     window.scrollTo(0,0);
   }

@@ -65,7 +65,7 @@
         const row = document.createElement('div');
         const term = document.createElement('dt');
         const detail = document.createElement('dd');
-        term.textContent = name;
+        term.textContent = window.heraTitleCase(name);
         detail.textContent = value;
         row.append(term, detail);
         if (rule && index === 0) {
@@ -111,7 +111,7 @@
       bubble.textContent = beat.bubble || '';
       bubble.hidden = !beat.bubble;
       for (const {key, list} of groups) showRows(list, beat[key], key === 'requests' && beat.rule);
-      groups[0].list.previousElementSibling.textContent = beat.progress ? 'Request list · ' + beat.progress : 'Request list';
+      groups[0].list.previousElementSibling.textContent = beat.progress ? 'Request List · ' + beat.progress : 'Request List';
       updateClocks(t);
     }
     // Timeupdate handles paused seeks. Match the rapidly advancing clocks to
@@ -176,7 +176,7 @@
     current = entries[index];
     const {scene, label, hash} = current;
     document.title = label + ' · ' + scene.title + ' · HERA';
-    get('#scenario-label').textContent = label + ' · Reference animation · Layout A';
+    get('#scenario-label').textContent = label + ' · Reference Animation · Layout A';
     get('#position').textContent = (index + 1) + ' / ' + entries.length;
     get('#previous-case').href = entries[(index + entries.length - 1) % entries.length].hash;
     get('#next-case').href = entries[(index + 1) % entries.length].hash;

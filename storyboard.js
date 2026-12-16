@@ -72,9 +72,13 @@
     svg.innerHTML = paths;
   }
 
-  window.mountStoryboard = (root, scene) => {
+  // options.logic opens the scenario logic first; options.onView hears each switch the reader makes.
+  window.mountStoryboard = (root, scene, options = {}) => {
     const $ = id => root.querySelector('#'+id);
-    const {shots,from,to} = scene, count=shots.length;
+    const {from,to} = scene;
+    const heading = window.heraTitleCase;
+    const shots = scene.shots.map(shot => ({...shot, title:heading(shot.title), short:heading(shot.short)}));
+    const count = shots.length;
     const controller = new AbortController();
     const on = (el,event,fn) => el.addEventListener(event,fn,{signal:controller.signal});
     const click = (id,fn) => on($(id),'click',fn);
@@ -135,15 +139,15 @@
       cards.push(card);
       strip.append(thumb);
       grid.append(card);
-      if (shot.next) labels.push(make('span','path-tag',shot.next));
+      if (shot.next) labels.push(make('span','path-tag',heading(shot.next)));
     });
-    const connection=make('button','path-tag is-memory',pad(from)+' → '+pad(to)+' · '+scene.link);
+    const connection=make('button','path-tag is-memory',pad(from)+' → '+pad(to)+' · '+heading(scene.link));
     connection.type='button';
-    connection.title=scene.question;
+    connection.title=heading(scene.question);
     labels.push(connection);
     $('braidLabels').append(...labels);
-    $('evidenceBtnText').textContent=$('evidenceHeading').textContent=scene.question;
-    $('evLinkReason').textContent=scene.link;
+    $('evidenceBtnText').textContent=$('evidenceHeading').textContent=connection.title;
+    $('evLinkReason').textContent=heading(scene.link);
     for (const [key,n,copy] of [['Source',from,scene.earlier],['Current',to,scene.later]]) {
       $('ev'+key+'Role').textContent='Moment '+pad(n);
       $('ev'+key+'Time').textContent=stamp(shots[n-1].seconds);
@@ -237,7 +241,7 @@
       root.classList.toggle('show-logic',showLogic);
       logic.hidden=!showLogic;
       $('storyboard').hidden=showLogic;
-      $('mode-switch').textContent=showLogic?'Back to storyboard':'View scenario logic';
+      $('mode-switch').textContent=showLogic?'Back to Storyboard':'View Scenario Logic';
       highlight(false);
       select(current);
       layout();
@@ -250,7 +254,10 @@
       });
     }
     click('enlarged',()=>$('enlarged').close());
-    click('mode-switch',()=>changeView(logic.hidden));
+    click('mode-switch',()=>{
+      changeView(logic.hidden);
+      options.onView?.(!logic.hidden);
+    });
     click('evidenceBtn',()=>compare(!evidence.classList.contains('is-open')));
     function closeEvidence() {
       compare(false);
@@ -294,7 +301,7 @@
     const observer=new ResizeObserver(layout);
     observer.observe(grid);
     document.fonts.ready.then(layout);
-    changeView(false);
+    changeView(Boolean(options.logic));
     return {destroy() {
       pause();
       $('enlarged').close();
