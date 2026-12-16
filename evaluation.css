@@ -125,7 +125,7 @@
   padding:14px 20px; border-left:3px solid var(--blaze); background:var(--navy);
   display:grid; grid-template-columns:minmax(150px,24%) 1fr; gap:10px; align-items:baseline;
 }
-.ev-evidence span { color:var(--apricot); font-size:13px }
+.ev-evidence span { color:var(--apricot); font-size:13px; text-transform:none }
 .ev-evidence p { font-size:15px; text-wrap:pretty }
 .ev-counts { background:var(--navy); border-top:1px solid var(--line) }
 .ev-counts span { color:var(--muted); font-size:14px; padding:14px 20px }

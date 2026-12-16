@@ -73,7 +73,7 @@
       <a href="#about">About</a>
       <a href="#h01">A scenario in HERA</a>
       <a href="#setup">Setup</a>
-      <a href="#scenario-design">Scenario design</a>
+      <a href="#scenario-design">Scenario Design</a>
       <a href="#evaluation">Evaluation</a>
       <a href="#resources">Resources</a>
     </div>
@@ -150,21 +150,21 @@
   </section>
 
   <section id="scenario-design" class="chapter" aria-labelledby="sd-title">
-    <p class="eyebrow">Scenario design</p>
-    <h2 id="sd-title" class="section-title">12 reasoning motifs</h2>
+    <p class="eyebrow">Scenario Design</p>
+    <h2 id="sd-title" class="section-title">12 Reasoning Motifs</h2>
     <div class="research-intro">
       <p>In HERA, there are 12 <strong>reasoning motifs</strong> embedded across 40 scenarios. When events alter task condition, goal and world state, a policy must infer what to do from the scene, earlier observations or common sense.</p>
       <p>Motifs are <em>causally woven</em> when progress on one request triggers an event that introduces another. They are <em>cross-bound</em> when they share an object or resource. A decision about one request can therefore constrain how the robot fulfils the next.</p>
     </div>
-    <nav class="section-tabs" aria-label="Scenario design">
-      <a class="tab-btn" href="#matrix" aria-current="location"><span class="tab-num">01</span> Motif coverage</a>
+    <nav class="section-tabs" aria-label="Scenario Design">
+      <a class="tab-btn" href="#matrix" aria-current="location"><span class="tab-num">01</span> Motif Coverage</a>
       <a class="tab-btn" href="#workload"><span class="tab-num">02</span> Workload</a>
     </nav>
 
     <section id="matrix" class="matrix-section" aria-labelledby="sd-matrix-title">
       <div class="section-head">
         <div>
-          <h3 class="sd-section-title" id="sd-matrix-title">Motif coverage</h3>
+          <h3 class="sd-section-title" id="sd-matrix-title">Motif Coverage</h3>
           <p class="section-sub">The 12 coordination patterns describe how a policy schedules requests from multiple users with varying priorities. Select a motif or pattern for its definition, or combine rows to find matching scenarios.</p>
         </div>
         <div class="matrix-controls">
@@ -186,18 +186,18 @@
       </div>
       <details id="sd-filters" open>
         <summary>Filter by motif or pattern</summary>
+        <div class="matrix-header">
+          <div class="col-group-row" aria-hidden="true">
+            <span class="group-span group-span--1"><span>1 user (18)</span></span>
+            <span class="group-span group-span--2"><span>2 users (14)</span></span>
+            <span class="group-span group-span--3"><span>3+ users (8)</span></span>
+          </div>
+          <div class="col-num-row" role="group" aria-label="Pin a scenario">
+            <span class="col-num-label">Select a number to compare</span>
+          </div>
+        </div>
         <div class="matrix-scroll" id="sd-scroll">
           <div class="matrix-grid-shell">
-            <div class="matrix-header">
-              <div class="col-group-row" aria-hidden="true">
-                <span class="group-span group-span--1">1 user (18)</span>
-                <span class="group-span group-span--2">2 users (14)</span>
-                <span class="group-span group-span--3">3+ users (8)</span>
-              </div>
-              <div class="col-num-row" role="group" aria-label="Pin a scenario">
-                <span class="col-num-label">Select a number to compare</span>
-              </div>
-            </div>
             <div id="sd-rows"></div>
           </div>
         </div>
@@ -233,15 +233,24 @@
     </div>
   </section>
 
-  <section id="resources" class="chapter">
-    <p class="eyebrow">Resources</p>
-    <h2 class="section-title">Research resources</h2>
-    <p>Links will be enabled here when the paper, dataset and code are available.</p>
-    <dl class="resources">
-      <div><dt>Paper on arXiv</dt><dd><button type="button" class="outline-btn" disabled>Coming soon</button></dd></div>
-      <div><dt>Dataset on Hugging Face</dt><dd><button type="button" class="outline-btn" disabled>Coming soon</button></dd></div>
-      <div><dt>Source code</dt><dd><button type="button" class="outline-btn" disabled>Coming soon</button></dd></div>
-    </dl>
+  <section id="resources" class="chapter resources-section" aria-labelledby="research-resources-heading">
+    <div class="heading-mask">
+      <h2 id="research-resources-heading" class="section-title">Research Resources</h2>
+    </div>
+    <ul class="resource-list">
+      <li class="resource-row">
+        <span class="resource-label">Paper on arXiv</span>
+        <span class="resource-status">Coming Soon</span>
+      </li>
+      <li class="resource-row">
+        <span class="resource-label">Dataset on Hugging Face</span>
+        <span class="resource-status">Coming Soon</span>
+      </li>
+      <li class="resource-row">
+        <span class="resource-label">Source Code</span>
+        <span class="resource-status">Coming Soon</span>
+      </li>
+    </ul>
   </section>
 </main>
   <footer class="foot">

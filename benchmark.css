@@ -212,9 +212,204 @@
 .distribution li span { background:var(--line); height:8px; border-radius:8px }
 .distribution li span::after { content:''; display:block; background:var(--blaze); width:var(--amount); height:100%; border-radius:inherit }
 .distribution strong { font:400 22px 'Hanken Grotesk',sans-serif; text-align:right }
-.resources { margin-top:28px }
-.resources div { padding:18px 0; border-top:1px solid var(--line); display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between }
-.resources dd { color:var(--muted); font-size:14px; align-self:center }
+/* Research Resources */
+.resources-section {
+  --ink: #f2f6f8;
+  --muted: #8290a4;
+  --hairline: #263449;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  container: resources / inline-size;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 0 48px;
+}
+.heading-mask {
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+#resources .section-title {
+  font-size: 29px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: -0.7px;
+  color: var(--ink);
+  animation: uncover-up 600ms var(--ease-out) both;
+}
+
+.resource-list {
+  list-style: none;
+  padding: 0;
+  position: relative;
+}
+
+.resource-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 99px;
+  cursor: default;
+}
+
+/* Top hairline for each row */
+.resource-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--hairline);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: background-color 200ms ease;
+  animation: draw-rule 700ms var(--ease-out) both;
+}
+
+.resource-row:hover::before {
+  background-color: var(--muted);
+}
+
+/* Closing hairline under the last row */
+.resource-list::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--hairline);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: draw-rule 700ms var(--ease-out) both;
+  animation-delay: 520ms;
+}
+
+.resource-row:nth-child(1)::before {
+  animation-delay: 250ms;
+}
+
+.resource-row:nth-child(2)::before {
+  animation-delay: 340ms;
+}
+
+.resource-row:nth-child(3)::before {
+  animation-delay: 430ms;
+}
+
+.resource-label {
+  text-wrap: balance;
+  font-size: 29px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: -0.7px;
+  color: var(--ink);
+  animation: fade-in 400ms var(--ease-out) both;
+}
+
+.resource-status {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  flex-shrink: 0;
+  animation: fade-in 400ms var(--ease-out) both;
+}
+
+.resource-row:nth-child(1) .resource-label,
+.resource-row:nth-child(1) .resource-status {
+  animation-delay: 390ms;
+}
+
+.resource-row:nth-child(2) .resource-label,
+.resource-row:nth-child(2) .resource-status {
+  animation-delay: 480ms;
+}
+
+.resource-row:nth-child(3) .resource-label,
+.resource-row:nth-child(3) .resource-status {
+  animation-delay: 570ms;
+}
+
+@keyframes uncover-up {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@container resources (max-width: 500px) {
+  .heading-mask {
+    margin-bottom: 28px;
+  }
+
+  #resources .section-title {
+    font-size: 22px;
+    line-height: 30px;
+    letter-spacing: -0.5px;
+  }
+
+  .resource-row {
+    min-height: 82px;
+    gap: 16px;
+  }
+
+  .resource-label {
+    font-size: 22px;
+    line-height: 30px;
+    letter-spacing: -0.5px;
+  }
+
+  .resource-status {
+    font-size: 15px;
+    line-height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #resources .section-title,
+  .resource-row::before,
+  .resource-list::after,
+  .resource-label,
+  .resource-status {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .resource-row::before {
+    transition: background-color 120ms ease;
+  }
+}
+@media (max-width:760px) {
+  #resources { padding:30px 0 36px; width:min(100%,88vw) }
+}
 @media (max-width:940px) {
   .split { gap:48px }
 }

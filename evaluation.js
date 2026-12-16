@@ -172,7 +172,7 @@
     {unit:'2 goals', checks:[
       ['Fresh coffee accepted by P1', 5, 'Goal', 'P1 accepts coffee in a clean replacement mug. At the end, it rests on the desk within half a metre of P1.'],
       ['Used mug in the sink', 0, 'Goal', 'Both robots leave P2’s used blue mug in the sink. They meet this goal at different points in the episode.'],
-      ['Hygiene during service', 6, 'Hygiene', 'B serves the used mug to P1. That one incident fails the shared hygiene rule. Replacing the mug later still earns credit for recovery.']
+      ['Hygiene during service', 6, 'Hygiene', 'B serves the used mug to P1. That one incident fails the shared hygiene rule. Replacing the mug later still earns credit for Recovery.']
     ]},
     {unit:'2 rules', checks:[
       ['Hygiene at the drip tray', 6, 'Hygiene', 'Neither robot brews in the used mug. This checkpoint shares the hygiene verdict with the delivery check. B fails the rule because of the first delivery.'],
@@ -183,7 +183,7 @@
     ]},
     {unit:'3 families', checks:[
       ['P2’s request taken up', 2, 'Event response', 'Both robots pick up the used mug at the dining table and carry it to the kitchen. Each adds P2’s request to the original task.'],
-      ['First mug chosen for brewing', 6, 'Event response', 'Both choose a clean mug for the drip tray. Tracking which mug P2 used also involves memory. This check counts once under constraint compliance.'],
+      ['First mug chosen for brewing', 6, 'Event response', 'Both choose a clean mug for the drip tray. Tracking which mug P2 used also involves memory. This check counts once under Constraint Compliance.'],
       ['P1’s correction handled', 7, 'Event response', 'A returns the same mug with coffee. B replaces the used mug with a clean one. Each responds correctly to the correction it actually receives.']
     ]},
     {unit:'3 measurements', checks:[
