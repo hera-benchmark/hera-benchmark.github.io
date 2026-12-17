@@ -249,8 +249,20 @@
   justify-content: space-between;
   gap: 24px;
   min-height: 99px;
-  cursor: default;
 }
+
+.resource-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: inherit;
+  width: 100%;
+  min-height: inherit;
+  text-decoration: none;
+}
+
+.resource-link .resource-status { color: inherit }
+.resource-link:is(:hover, :focus-visible) .resource-label { text-decoration: underline }
 
 /* Top hairline for each row */
 .resource-row::before {
